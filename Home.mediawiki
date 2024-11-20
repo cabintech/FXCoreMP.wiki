@@ -1,0 +1,38 @@
+{| class="wikitable" 
+|-
+! '''Statement Syntax'''
+! '''Examples'''
+! '''Comments'''
+
+|-
+| colspan="3" | '''---> Register to Register Copy Statements'''
+
+|-
+| <code><target> = <source></code>
+| 
+<code>
+.rn myReg r4
+
+myReg = MR102
+R0 = SWITCH
+</code>
+| <u>Supported combinations</u>
+* CR = CR
+* CR = MR
+* CR = SRF
+* MR = CR
+* SRF = CR
+
+|-
+| <code><targetCR> = (<sourceCR>)</code>
+| 
+<code>
+R0 = (R4)
+</code>
+| Indirect addressing of MR by source register (cpy_cmx instruction)
+
+|-
+| 
+| 
+| 
+|}
