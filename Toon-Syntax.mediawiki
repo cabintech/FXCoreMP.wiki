@@ -11,9 +11,9 @@
 | <code><target> = <source></code>
 | 
 <code>
-.rn myReg r4
+Examples
 
-myReg = MR102
+R2 = MR102
 R0 = SWITCH
 </code>
 | <u>Supported combinations</u>
@@ -32,7 +32,32 @@ R0 = (R4)
 | Indirect addressing of MR by source register (cpy_cmx instruction)
 
 |-
+| colspan="3" | '''---> Math Operations'''
+
+|-
+| <code>acc32 = <op1> <instr> <op2</code>
 | 
+<code>
+; Examples
+acc32 = acc32 xor r5
+acc32 = r5 addi 0x05
+</code>
 | 
-| 
+<u>Supported instructions</u>
+* ADDI
+* ADD
+* ADDS
+* ADDSI
+* SUB
+* SUBS
+* SL
+* SLR
+* SLS
+* SLSR
+* SR
+* SRR
+* SRA
+* SRAR
+
+
 |}
