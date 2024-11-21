@@ -5,23 +5,23 @@
 ! '''Comments'''
 
 |-
-| colspan="3" | '''---> Register to Register Copy Statements'''
+| colspan="3" | '''Register to Register Copy Statements'''
 
 |-
 | <code><target> = <source></code>
 | 
 <code>
-Examples
+; Examples
 
 R2 = MR102
 R0 = SWITCH
 </code>
-| <u>Supported combinations</u>
+| Copy between CR, MR, and SFR.<br><u>Supported combinations</u>
 * CR = CR
 * CR = MR
-* CR = SRF
+* CR = SFR
 * MR = CR
-* SRF = CR
+* SFR = CR
 
 |-
 | <code><targetCR> = (<sourceCR>)</code>
@@ -31,11 +31,30 @@ R0 = (R4)
 </code>
 | Indirect addressing of MR by source register (cpy_cmx instruction)
 
-|-
-| colspan="3" | '''---> Math Operations'''
 
 |-
-| <code>acc32 = <op1> <instr> <op2</code>
+| 
+<code>
+<cr> = ACC64.U
+<cr> = ACC64.L
+ACC64.U = <cr>
+ACC64.L = <cr>
+</code>
+| 
+<code>
+r4 = acc64.u
+</code>
+| Copy upper/lower 32 bits of ACC64 to/from a CR
+
+
+
+
+
+|-
+| colspan="3" | '''32 Bit Math Operations'''
+
+|-
+| <code>ACC32 = <op1> <instr> <op2></code>
 | 
 <code>
 ; Examples
@@ -58,6 +77,88 @@ acc32 = r5 addi 0x05
 * SRR
 * SRA
 * SRAR
+* MULTRR
+* MULTRI
 
+
+|-
+| <code>ACC32 = <instr> <cr></code>
+| 
+<code>
+; Examples
+acc32 = neg R6
+</code>
+| 
+<u>Supported instructions</u>
+* INV
+* ABS
+* NEG
+* LOG2
+* EXP2
+
+
+|-
+| colspan="3" | '''64 Bit Accumulating Math Operations'''
+
+
+|-
+| <code>ACC64 += <op1> <instr> <op2></code>
+| 
+<code>
+; Examples
+acc64 += R0 macrr R1
+acc64 += R8 machri -0.7
+</code>
+| 
+<u>Supported instructions</u>
+* MACRR
+* MACRI
+* MACRD
+* MACID
+* MACHRR
+* MACHRI
+* MACHRD
+* MACHID
+
+|-
+| colspan="3" | '''Bitwise Operations'''
+
+|-
+| <code>acc32 = <op1> <instr> <op2></code>
+| 
+<code>
+; Examples
+acc32 = R0 xor R1
+acc32 = R8 andi 0x0400
+</code>
+| 
+<u>Supported instructions</u>
+* OR
+* ORI
+* AND
+* ANDI
+* XOR
+* XORI
+
+|-
+| colspan="3" | '''Conditional Branching'''
+
+|-
+| <code>IF <cr> <cond> [GOTO] <label></code>
+| 
+<code>
+; Examples
+if r7 >=0 goto mylabel
+if acc32 neg mylabel
+if r0 nz goto mylabel
+</code>
+| 
+GOTO keyword is optional<br>
+<u>Supported conditions and [synonyms]</u>
+* =0 [z] [jz]
+* <>0 [nz] [jnz]
+* >=0 [gez] [jgez]
+* <0 [neg] [jneg]
+* !=acc32.sign [zc] [jzc]
 
 |}
