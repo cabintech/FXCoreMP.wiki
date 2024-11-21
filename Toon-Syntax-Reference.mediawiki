@@ -10,11 +10,8 @@
 |-
 | <code><target> = <source></code>
 | 
-<code>
-; Examples
-
-R2 = MR102
-R0 = SWITCH
+<code>R2 = MR102</code><br>
+<code>R0 = SWITCH</code>
 </code>
 | Copy between CR, MR, and SFR.<br><u>Supported combinations</u>
 * CR = CR
@@ -26,28 +23,35 @@ R0 = SWITCH
 |-
 | <code><targetCR> = (<sourceCR>)</code>
 | 
-<code>
-R0 = (R4)
-</code>
+<code>R0 = (R4)</code>
 | Indirect addressing of MR by source register (cpy_cmx instruction)
 
 
 |-
 | 
-<code>
-<cr> = ACC64.U
-<cr> = ACC64.L
-ACC64.U = <cr>
-ACC64.L = <cr>
-</code>
+<code><cr> = ACC64.U</code><br>
+<code><cr> = ACC64.L</code><br>
+<code>ACC64.U = <cr></code><br>
+<code>ACC64.L = <cr></code><br>
 | 
-<code>
-r4 = acc64.u
-</code>
+<code>r4 = acc64.u</code>
 | Copy upper/lower 32 bits of ACC64 to/from a CR
 
 
+|-
+| colspan="3" | '''Delay Memory Load/Store'''
 
+|-
+| <code>ACC32 = <op1> <instr> <op2></code>
+| 
+<code>acc32 = acc32 xor r5</code><br>
+<code>acc32 = r5 addi 0x05</code>
+| 
+<u>Supported instructions</u>
+* ADDI
+* ADD
+* ADDS
+* ADDSI
 
 
 |-
@@ -56,11 +60,8 @@ r4 = acc64.u
 |-
 | <code>ACC32 = <op1> <instr> <op2></code>
 | 
-<code>
-; Examples
-acc32 = acc32 xor r5
-acc32 = r5 addi 0x05
-</code>
+<code>acc32 = acc32 xor r5</code><br>
+<code>acc32 = r5 addi 0x05</code>
 | 
 <u>Supported instructions</u>
 * ADDI
@@ -84,10 +85,7 @@ acc32 = r5 addi 0x05
 |-
 | <code>ACC32 = <instr> <cr></code>
 | 
-<code>
-; Examples
-acc32 = neg R6
-</code>
+<code>acc32 = neg R6</code>
 | 
 <u>Supported instructions</u>
 * INV
@@ -96,7 +94,6 @@ acc32 = neg R6
 * LOG2
 * EXP2
 
-
 |-
 | colspan="3" | '''64 Bit Accumulating Math Operations'''
 
@@ -104,11 +101,8 @@ acc32 = neg R6
 |-
 | <code>ACC64 += <op1> <instr> <op2></code>
 | 
-<code>
-; Examples
-acc64 += R0 macrr R1
-acc64 += R8 machri -0.7
-</code>
+<code>acc64 += R0 macrr R1</code><br>
+<code>acc64 += R8 machri -0.7</code>
 | 
 <u>Supported instructions</u>
 * MACRR
@@ -126,11 +120,8 @@ acc64 += R8 machri -0.7
 |-
 | <code>acc32 = <op1> <instr> <op2></code>
 | 
-<code>
-; Examples
-acc32 = R0 xor R1
-acc32 = R8 andi 0x0400
-</code>
+<code>acc32 = R0 xor R1</code><br>
+<code>acc32 = R8 andi 0x0400</code>
 | 
 <u>Supported instructions</u>
 * OR
@@ -146,19 +137,25 @@ acc32 = R8 andi 0x0400
 |-
 | <code>IF <cr> <cond> [GOTO] <label></code>
 | 
-<code>
-; Examples
-if r7 >=0 goto mylabel
-if acc32 neg mylabel
-if r0 nz goto mylabel
-</code>
+<code>if r7 >=0 goto mylabel</code><br>
+<code>if acc32 neg mylabel</code><br>
+<code>if r0 nz goto mylabel</code>
 | 
 GOTO keyword is optional<br>
 <u>Supported conditions and [synonyms]</u>
-* =0 [z] [jz]
-* <>0 [nz] [jnz]
-* >=0 [gez] [jgez]
-* <0 [neg] [jneg]
-* !=acc32.sign [zc] [jzc]
+* <code>=0</code> [z] [jz]
+* <code><>0</code> [nz] [jnz]
+* <code>>=0</code> [gez] [jgez]
+* <code><0</code> [neg] [jneg]
+* <code>!=acc32.sign</code> [zc] [jzc]
 
-|}
+|-
+| 
+<code>JMP <label></code><br>
+<code>GOTO <label></code>
+| 
+<code>goto mylabel</code>
+| 
+Unconditional branch.<br>JMP and GOTO are synonyms.
+|
+}
