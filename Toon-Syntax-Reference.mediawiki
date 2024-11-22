@@ -1,19 +1,30 @@
+<u>Syntax Reference Notes</u><br>
+* <code><abc></code> substitute with an appropriate value (register, renamed symbol, constant, etc)
+* <code>(x)</code> indirect addressing of delay memory, including address counter (AGU)
+* <code>@(x)</code> absolute indirect addressing of delay memory (no AGU)
+* <code>[x]</code> indirect addressing of memory registers
+* Use of all CAPS in the syntax indicate literals, e.g. <code>ACC32</code> means it must be exactly that text
+* <code>CR</code> Core Register - R0-R15, ACC32, FLAGS (does not include ACC64)
+* <code>MR</code> Memory Register - MR0-MR127
+* <code>SFR</code> Special Function Register - INx, OUTx, BOOTSTAT, etc. FXCore documentation
+* Some statements infer the proper mnemonic based on the types of the operands
 {| class="wikitable" 
-|-
-! '''Statement Syntax'''
-! '''Examples'''
-! '''Comments'''
 
 |-
 | colspan="3" | '''Register to Register Copy Statements'''
 
 |-
-| <code><target> = <source></code>
+| <code><targetReg> = <sourceReg></code>
 | 
-<code>R2 = MR102</code><br>
-<code>R0 = SWITCH</code>
-</code>
-| Copy between CR, MR, and SFR.<br><u>Supported combinations</u>
+<code>acc32 = r8</code><br>
+<code>r2 = mr102</code><br>
+<code>r0 = switch</code><br>
+<code>mr106 = acc32</code>
+
+| 
+Copy between CR, MR, and SFR<br>
+Proper cpy_xx instruction will be inferred<br>
+<u>Supported combinations</u>
 * CR = CR
 * CR = MR
 * CR = SFR
@@ -23,8 +34,8 @@
 |-
 | <code><targetCR> = (<sourceCR>)</code>
 | 
-<code>R0 = (R4)</code>
-| Indirect addressing of MR by source register (cpy_cmx instruction)
+<code>r0 = (acc32)</code>
+| Indirect addressing of MR by source register<br>(cpy_cmx instruction)
 
 
 |-
@@ -34,7 +45,8 @@
 <code>ACC64.U = <cr></code><br>
 <code>ACC64.L = <cr></code><br>
 | 
-<code>r4 = acc64.u</code>
+<code>r4 = acc64.u</code><br>
+<code>acc64.l = acc32</code>
 | Copy upper/lower 32 bits of ACC64 to/from a CR
 
 
@@ -142,6 +154,7 @@
 <code>if r0 nz goto mylabel</code>
 | 
 GOTO keyword is optional<br>
+Must have blanks around condition, not r4>=0<br>
 <u>Supported conditions and [synonyms]</u>
 * <code>=0</code> [z] [jz]
 * <code><>0</code> [nz] [jnz]
@@ -157,5 +170,4 @@ GOTO keyword is optional<br>
 <code>goto mylabel</code>
 | 
 Unconditional branch.<br>JMP and GOTO are synonyms.
-|
-}
+|}
