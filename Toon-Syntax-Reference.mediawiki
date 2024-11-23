@@ -9,6 +9,7 @@ __TOC__
 * <code>MR</code> Memory Register - MR0-MR127
 * <code>SFR</code> Special Function Register - INx, OUTx, BOOTSTAT, etc. FXCore documentation
 * Some statements infer the proper mnemonic based on the types of the operands
+* Currently statement tokens must be space or tab separated, e.g. <code>if r6>=0 goto label</code> is not valid
 
 === Register Based Copy Statements ===
 {| class="wikitable" 
