@@ -1,4 +1,5 @@
-<u>Syntax Reference Notes</u><br>
+__TOC__
+=== Syntax Reference Notes ===
 * <code><abc></code> substitute with an appropriate value (register, renamed symbol, constant, etc)
 * <code>(x)</code> indirect addressing of delay memory, including address counter (AGU)
 * <code>@(x)</code> absolute indirect addressing of delay memory (no AGU)
@@ -8,10 +9,10 @@
 * <code>MR</code> Memory Register - MR0-MR127
 * <code>SFR</code> Special Function Register - INx, OUTx, BOOTSTAT, etc. FXCore documentation
 * Some statements infer the proper mnemonic based on the types of the operands
-{| class="wikitable" 
 
-|-
-| colspan="4" | '''Register Based Copy Statements'''
+=== Register Based Copy Statements ===
+{| class="wikitable" 
+! Syntax !! Examples !! Notes !! Generated 
 
 |-
 | <pre><targetReg> = <sourceReg></pre>
@@ -76,69 +77,74 @@ sat64
 ldacc64u
 ldacc64l
 </code>
+|}
 
 
-|-
-| colspan="4" | '''Delay Memory Load/Store'''
+
+=== Delay Memory Load/Store ===
+{|
+! Syntax !! Examples !! Notes !! Generated 
 
 |-
 |
-<code>
+<pre>
 <cr> = (<const>)
 (<const>) = <cr>
 <cr> = (<cr>)
 (<cr>) = <cr>
 <cr> = @(<cr>)
 @(<cr>) = <cr>
-</code>
+</pre>
 | 
-<code>
+<pre>
 r4 = (2487)
 (2487) = r4
 r0 = (r5)
 (r5) = r0
 r0 = @(r5)
 @(r5) = r0
-</code>
+</pre>
 | 
 Load/store delay memory
 * By address (const)
 * By indirect reg (cr)
 * By absolute indirect reg @(cr)
-| <u>Generated</u><br>
-<code>
+| 
+<pre>
 rddel
 wrdel
 rddelx
 wrdelx
 rddirx
 wrdirx
-</code>
+</pre>
+|}
+
+=== 32 Bit Operations ===
+{|
+! Syntax !! Examples !! Notes
 
 |-
-| colspan="4" | '''32 Bit Operations'''
-
-|-
-| <code>ACC32 = <op1> <instr> <op2></code>
+| <pre>ACC32 = <op1> <instr> <op2></pre>
 | 
-<code>
+<pre>
 ACC32 = r0 xor r0
 ACC32 = r0 and r1
 ACC32 = r0 andi 0x7
 ACC32 = r10 and 5 + 2
 ACC32 = r1 multri 0.4
 ACC32 = r1 mult r2
-</code><br>
+</pre>
 ----
 Immediate or Register inferred<br>
-by operand type<br><br>
-<code>
+by operand type
+<pre>
 ACC32 = r0 or 0x7
 ACC32 = r0 sl r7
-</code>
+</pre>
 | 
-<u>Math instructions</u><br>
-<code>
+<u>Math instructions</u>
+<pre>
 ADDI
 ADD
 ADDS
@@ -147,9 +153,9 @@ SUB
 SUBS
 MULTRR
 MULTRI
-</code>
-<u>Shift instructions</u><br>
-<code>
+</pre>
+<u>Shift instructions</u>
+<pre>
 SL
 SLR
 SLS
@@ -158,55 +164,60 @@ SR
 SRR
 SRA
 SRAR
-</code>
-<u>Logic instructions</u><br>
-<code>
+</pre>
+<u>Logic instructions</u>
+<pre>
 OR
 ORI
 AND
 ANDI
 XOR
 XORI
-</code>
-<u>''Inferred''</u><br>
-<code>
+</pre>
+<u>''Inferred''</u>
+<pre>
 OR
 AND
 XOR
 SL
 SR
 MULT
-</code>
-|
+</pre>
+
 
 
 |-
-| <code>ACC32 = <instr> <cr></code>
+| <pre>ACC32 = <instr> <cr></pre>
 | 
-<code>acc32 = neg R6</code>
+<pre>
+acc32 = neg R6
+acc32 = inv acc32
+</pre>
 | 
 <u>Supported instructions</u><br>
-<code>
+<pre>
 INV
 ABS
 NEG
 LOG2
 EXP2
-</code>
-|
+</pre>
+|}
+
+=== 64 Bit Summing Math Operations ===
+{|
+! Syntax !! Examples !! Notes
 
 |-
-| colspan="4" | '''64 Bit Summing Math Operations'''
-
-
-|-
-| <code>ACC64 += <op1> <instr> <op2></code>
+| <pre>ACC64 += <op1> <instr> <op2></pre>
 | 
-<code>acc64 += R0 macrr R1</code><br>
-<code>acc64 += R8 machri -0.7</code>
+<pre>
+acc64 += R0 macrr R1
+acc64 += R8 machri -0.7
+</pre>
 | Use '+=' or '=' assignment operator<br>
-<u>Supported instructions</u><br>
-<code>
+<u>Supported instructions</u>
+<pre>
 MACRR
 MACRI
 MACRD
@@ -215,23 +226,26 @@ MACHRR
 MACHRI
 MACHRD
 MACHID
-</code>
-<u>''Inferred''</u><br>
-<code>
+</pre>
+<u>''Inferred''</u>
+<pre>
 macr
 machr
-</code>
-|
+</pre>
+|}
+
+=== Conditional Branching ===
+{|
+! Syntax !! Examples !! Notes !! Generated
 
 |-
-| colspan="4" | '''Conditional Branching'''
-
-|-
-| <code>IF <cr> <cond> [GOTO] <label></code>
+| <pre>IF <cr> <cond> [GOTO] <label></pre>
 | 
-<code>if r7 >=0 goto mylabel</code><br>
-<code>if acc32 neg mylabel</code><br>
-<code>if r0 nz goto mylabel</code>
+<pre>
+if r7 >=0 goto mylabel
+if acc32 neg mylabel
+if r0 nz goto mylabel
+</pre>
 | 
 GOTO keyword is optional<br>
 Must have blanks around condition, not <code>r4>=0</code><br>
@@ -241,22 +255,41 @@ Must have blanks around condition, not <code>r4>=0</code><br>
 * <code>>=0</code> [gez] [jgez]
 * <code><0</code> [neg] [jneg]
 * <code>!=acc32.sign</code> [zc] [jzc]
-| <u>Generates instructions</u><br>
-<code>
+| 
+<pre>
 jz
 jnz
 jgez
 jneg
 jzc
-</code>
+</pre>
 
 |-
 | 
-<code>JMP <label></code><br>
-<code>GOTO <label></code>
+<pre>
+JMP <label>
+GOTO <label>
+</pre>
 | 
-<code>goto mylabel</code>
+<pre>goto mylabel</pre>
 | 
 Unconditional branch.<br>JMP and GOTO are synonyms.
 |
 |}
+
+=== Other Instructions ===
+There are not currently TOON statements for the remainder of the FXCore instruction
+set. The following instructions should be coded in regular FXCore assembler format.
+<pre>
+apa -0.1, 200
+apb 0.1, 0
+apra r0, 200
+aprb r0, 0
+aprra r0, r1
+aprrb r0, r1
+apma r0, mr10
+apmb r0, mr10
+chr lfo0|SIN, 200
+pitch rmp0|L4096, 4096
+set user0|15, r0
+</pre>
