@@ -32,7 +32,7 @@ Proper cpy_xx instruction will be inferred<br>
 * CR = SFR
 * MR = CR
 * SFR = CR
-| <u>Generated</u><br>
+|
 <pre>
 cpy_cc
 cpy_cm
@@ -46,15 +46,15 @@ cpy_sc
 | 
 <pre>r0 = [acc32]</pre>
 | Indirect addressing of MR by source register<br>
-| <u>Generated</u><br>
+| 
 <pre>cpy_cmx</pre>
 
 |-
-| <code><cr>.U = <const></code>
+| <pre><cr>.U = <const></pre>
 | 
 <code>r0.u = 0xFF</code>
 | Copy 16 bit immediate value to upper half of CR
-| <u>Generated</u><br><code>wrdld</code>
+| <pre>wrdld</pre>
 
 |-
 | 
@@ -69,7 +69,7 @@ ACC64.L = <cr>
 <code>r4 = acc64.u</code><br>
 <code>acc64.l = acc32</code>
 | Copy upper/lower 32 bits of ACC64 to/from a CR
-| <u>Generated</u><br>
+|
 <code>
 rdacc64u
 rdacc64l
