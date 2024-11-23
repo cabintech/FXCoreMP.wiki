@@ -14,7 +14,7 @@
 | colspan="4" | '''Register Based Copy Statements'''
 
 |-
-| <code><targetReg> = <sourceReg></code>
+| <pre><targetReg> = <sourceReg></pre>
 | 
 <code>acc32 = r8</code><br>
 <code>r2 = mr102</code><br>
