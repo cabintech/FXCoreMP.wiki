@@ -12,6 +12,8 @@ Note that FXCoreMP *complements* the FXCore toolset, it does not replace it or d
 Programs written using FXCoreMP macros (and/or [TOON](TOON-Alternative-Assembler-Syntax) syntax) can also leverage all of the capabilities of the FXCore
 preprocessor (library functions) and the assembler itself.
 
+The [Macro Language Usage](Macro-Language-Usage) page shows how to define and use macros in FXCore assembler programs
+and features of the macro language.
 In general our goal has been improve the FXCore text-based programming experience. We have found it useful for
 creation of constructs that are a bit closer to
 higher level language programming while abstracting away details when possible. For example it is possible to
@@ -31,10 +33,6 @@ so much duplicated code. FXCoreMP macros are ideally suited to these scenarios. 
 block can be written and tested, then easily turned into a macro by adding 2 lines of code, and then
 invoked multiple times to create multiple expansions of the code block with customizations as needed by
 macro arguments. All this is can be done in a single source file with minimal extra syntax.
-
-
-The [Macro Language Usage](Macro-Language-Usage) page shows how to define and use macros in FXCore assembler programs
-and features of the macro language.
 
 There are other programming language macro processors, why create a new one? The first version of 
 this project used the C language preprocessor (CPP) which is well known in the software community. However
