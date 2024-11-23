@@ -16,10 +16,10 @@
 |-
 | <pre><targetReg> = <sourceReg></pre>
 | 
-<code>acc32 = r8</code><br>
-<code>r2 = mr102</code><br>
-<code>r0 = switch</code><br>
-<code>mr106 = acc32</code>
+<pre>acc32 = r8</code>
+r2 = mr102</code>
+r0 = switch</code>
+mr106 = acc32</pre>
 | 
 Copy between CR, MR, and SFR<br>
 Proper cpy_xx instruction will be inferred<br>
@@ -30,13 +30,13 @@ Proper cpy_xx instruction will be inferred<br>
 * MR = CR
 * SFR = CR
 | <u>Generated</u><br>
-<code>
+<pre>
 cpy_cc
 cpy_cm
 cpy_cs
 cpy_mc
 cpy_sc
-</code>
+</pre>
 
 |-
 | <code><targetCR> = [<sourceCR>]</code>
@@ -55,11 +55,13 @@ cpy_sc
 
 |-
 | 
-<code><cr> = ACC64.U</code><br>
-<code><cr> = ACC64.L</code><br>
-<code><cr> = ACC64.SAT</code><br>
-<code>ACC64.U = <cr></code><br>
-<code>ACC64.L = <cr></code><br>
+<pre>
+<cr> = ACC64.U</code>
+<cr> = ACC64.L</code>
+<cr> = ACC64.SAT</code>
+ACC64.U = <cr>
+ACC64.L = <cr>
+</pre>
 | 
 <code>r4 = acc64.u</code><br>
 <code>acc64.l = acc32</code>
