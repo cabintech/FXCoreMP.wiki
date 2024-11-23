@@ -11,7 +11,7 @@
 {| class="wikitable" 
 
 |-
-| colspan="3" | '''Register to Register Copy Statements'''
+| colspan="4" | '''Register Based Copy Statements'''
 
 |-
 | <code><targetReg> = <sourceReg></code>
@@ -20,7 +20,6 @@
 <code>r2 = mr102</code><br>
 <code>r0 = switch</code><br>
 <code>mr106 = acc32</code>
-
 | 
 Copy between CR, MR, and SFR<br>
 Proper cpy_xx instruction will be inferred<br>
@@ -30,68 +29,151 @@ Proper cpy_xx instruction will be inferred<br>
 * CR = SFR
 * MR = CR
 * SFR = CR
+| <u>Generated</u><br>
+<code>
+cpy_cc
+cpy_cm
+cpy_cs
+cpy_mc
+cpy_sc
+</code>
 
 |-
-| <code><targetCR> = (<sourceCR>)</code>
+| <code><targetCR> = [<sourceCR>]</code>
 | 
-<code>r0 = (acc32)</code>
-| Indirect addressing of MR by source register<br>(cpy_cmx instruction)
+<code>r0 = [acc32]</code>
+| Indirect addressing of MR by source register<br>
+| <u>Generated</u><br>
+<code>cpy_cmx</code>
 
+|-
+| <code><cr>.U = <const></code>
+| 
+<code>r0.u = 0xFF</code>
+| Copy 16 bit immediate value to upper half of CR
+| <u>Generated</u><br><code>wrdld</code>
 
 |-
 | 
 <code><cr> = ACC64.U</code><br>
 <code><cr> = ACC64.L</code><br>
+<code><cr> = ACC64.SAT</code><br>
 <code>ACC64.U = <cr></code><br>
 <code>ACC64.L = <cr></code><br>
 | 
 <code>r4 = acc64.u</code><br>
 <code>acc64.l = acc32</code>
 | Copy upper/lower 32 bits of ACC64 to/from a CR
+| <u>Generated</u><br>
+<code>
+rdacc64u
+rdacc64l
+sat64
+ldacc64u
+ldacc64l
+</code>
 
 
 |-
-| colspan="3" | '''Delay Memory Load/Store'''
+| colspan="4" | '''Delay Memory Load/Store'''
+
+|-
+|
+<code>
+<cr> = (<const>)
+(<const>) = <cr>
+<cr> = (<cr>)
+(<cr>) = <cr>
+<cr> = @(<cr>)
+@(<cr>) = <cr>
+</code>
+| 
+<code>
+r4 = (2487)
+(2487) = r4
+r0 = (r5)
+(r5) = r0
+r0 = @(r5)
+@(r5) = r0
+</code>
+| 
+Load/store delay memory
+* By address (const)
+* By indirect reg (cr)
+* By absolute indirect reg @(cr)
+| <u>Generated</u><br>
+<code>
+rddel
+wrdel
+rddelx
+wrdelx
+rddirx
+wrdirx
+</code>
+
+|-
+| colspan="4" | '''32 Bit Operations'''
 
 |-
 | <code>ACC32 = <op1> <instr> <op2></code>
 | 
-<code>acc32 = acc32 xor r5</code><br>
-<code>acc32 = r5 addi 0x05</code>
+<code>
+ACC32 = r0 xor r0
+ACC32 = r0 and r1
+ACC32 = r0 andi 0x7
+ACC32 = r10 and 5 + 2
+ACC32 = r1 multri 0.4
+ACC32 = r1 mult r2
+</code><br>
+----
+Immediate or Register inferred<br>
+by operand type<br><br>
+<code>
+ACC32 = r0 or 0x7
+ACC32 = r0 sl r7
+</code>
 | 
-<u>Supported instructions</u>
-* ADDI
-* ADD
-* ADDS
-* ADDSI
-
-
-|-
-| colspan="3" | '''32 Bit Math Operations'''
-
-|-
-| <code>ACC32 = <op1> <instr> <op2></code>
-| 
-<code>acc32 = acc32 xor r5</code><br>
-<code>acc32 = r5 addi 0x05</code>
-| 
-<u>Supported instructions</u>
-* ADDI
-* ADD
-* ADDS
-* ADDSI
-* SUB
-* SUBS
-* SL
-* SLR
-* SLS
-* SLSR
-* SR
-* SRR
-* SRA
-* SRAR
-* MULTRR
-* MULTRI
+<u>Math instructions</u><br>
+<code>
+ADDI
+ADD
+ADDS
+ADDSI
+SUB
+SUBS
+MULTRR
+MULTRI
+</code>
+<u>Shift instructions</u><br>
+<code>
+SL
+SLR
+SLS
+SLSR
+SR
+SRR
+SRA
+SRAR
+</code>
+<u>Logic instructions</u><br>
+<code>
+OR
+ORI
+AND
+ANDI
+XOR
+XORI
+</code>
+<u>''Inferred''</u><br>
+<code>
+OR
+AND
+XOR
+SL
+SR
+MULT
+</code>
+|
 
 
 |-
@@ -99,15 +181,18 @@ Proper cpy_xx instruction will be inferred<br>
 | 
 <code>acc32 = neg R6</code>
 | 
-<u>Supported instructions</u>
-* INV
-* ABS
-* NEG
-* LOG2
-* EXP2
+<u>Supported instructions</u><br>
+<code>
+INV
+ABS
+NEG
+LOG2
+EXP2
+</code>
+|
 
 |-
-| colspan="3" | '''64 Bit Accumulating Math Operations'''
+| colspan="4" | '''64 Bit Summing Math Operations'''
 
 
 |-
@@ -115,36 +200,27 @@ Proper cpy_xx instruction will be inferred<br>
 | 
 <code>acc64 += R0 macrr R1</code><br>
 <code>acc64 += R8 machri -0.7</code>
-| 
-<u>Supported instructions</u>
-* MACRR
-* MACRI
-* MACRD
-* MACID
-* MACHRR
-* MACHRI
-* MACHRD
-* MACHID
+| Use '+=' or '=' assignment operator<br>
+<u>Supported instructions</u><br>
+<code>
+MACRR
+MACRI
+MACRD
+MACID
+MACHRR
+MACHRI
+MACHRD
+MACHID
+</code>
+<u>''Inferred''</u><br>
+<code>
+macr
+machr
+</code>
+|
 
 |-
-| colspan="3" | '''Bitwise Operations'''
-
-|-
-| <code>acc32 = <op1> <instr> <op2></code>
-| 
-<code>acc32 = R0 xor R1</code><br>
-<code>acc32 = R8 andi 0x0400</code>
-| 
-<u>Supported instructions</u>
-* OR
-* ORI
-* AND
-* ANDI
-* XOR
-* XORI
-
-|-
-| colspan="3" | '''Conditional Branching'''
+| colspan="4" | '''Conditional Branching'''
 
 |-
 | <code>IF <cr> <cond> [GOTO] <label></code>
@@ -154,13 +230,21 @@ Proper cpy_xx instruction will be inferred<br>
 <code>if r0 nz goto mylabel</code>
 | 
 GOTO keyword is optional<br>
-Must have blanks around condition, not r4>=0<br>
+Must have blanks around condition, not <code>r4>=0</code><br>
 <u>Supported conditions and [synonyms]</u>
 * <code>=0</code> [z] [jz]
 * <code><>0</code> [nz] [jnz]
 * <code>>=0</code> [gez] [jgez]
 * <code><0</code> [neg] [jneg]
 * <code>!=acc32.sign</code> [zc] [jzc]
+| <u>Generates instructions</u><br>
+<code>
+jz
+jnz
+jgez
+jneg
+jzc
+</code>
 
 |-
 | 
@@ -170,4 +254,5 @@ Must have blanks around condition, not r4>=0<br>
 <code>goto mylabel</code>
 | 
 Unconditional branch.<br>JMP and GOTO are synonyms.
+|
 |}
