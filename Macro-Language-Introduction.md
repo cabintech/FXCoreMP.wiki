@@ -32,6 +32,10 @@ block can be written and tested, then easily turned into a macro by adding 2 lin
 invoked multiple times to create multiple expansions of the code block with customizations as needed by
 macro arguments. All this is can be done in a single source file with minimal extra syntax.
 
+
+The [Macro Language Usage](Macro-Language-Usage) page shows how to define and use macros in FXCore assembler programs
+and features of the macro language.
+
 There are other programming language macro processors, why create a new one? The first version of 
 this project used the C language preprocessor (CPP) which is well known in the software community. However
 after extensive use it was determined to have too many idiosyncratic behaviors that did not fit well
