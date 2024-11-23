@@ -9,7 +9,7 @@ has improved in many areas, but we still find this macro capability very useful 
 This processor is currently used extensively in a project of about 10K lines of code.
 
 Note that FXCoreMP *complements* the FXCore toolset, it does not replace it or disable any of its features.
-Programs written using FXCoreMP macros (and [TOON](TOON-Alternative-Assembler-Syntax) syntax) can also leverage all of the capabilities of the FXCore
+Programs written using FXCoreMP macros (and/or [TOON](TOON-Alternative-Assembler-Syntax) syntax) can also leverage all of the capabilities of the FXCore
 preprocessor (library functions) and the assembler itself.
 
 In general our goal has been improve the FXCore text-based programming experience. We have found it useful for
