@@ -4,9 +4,9 @@ how the C/C++ preprocessor adds macro capabilities to C and C++ language files. 
 of this processor, an attempt was made to leverage the C preprocessor for this purpose. Shortcomings of that
 approach inspired the creation of this preprocessor specifically designed for the FXCore assembly language.
 
-As of V1.1, the FXCoreMP processor also supports an optional [Target Of Operation Notation (TOON)](doc/toon.md) alternative assembler syntax.
+As of V1.1, the FXCoreMP processor also supports an optional [Target Of Operation Notation (TOON)](TOON-Alternative-Assembler-Syntax) alternative assembler syntax.
 The TOON syntax can be freely mixed with FXCore assembler syntax and can greatly increase the
-readability and intuitive understanding of FXCore assembler source code. See the [TOON](doc/toon.md) page for details.
+readability and intuitive understanding of FXCore assembler source code. See the [TOON](TOON-Alternative-Assembler-Syntax) page for details.
 
 FXCoreMP reads an FXCore assembler source file (usually named "*.fxc") and writes an output file which is
 a modified version of the input. Modifications are made by the processing of macro statements in the source
