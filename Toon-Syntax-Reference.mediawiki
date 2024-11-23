@@ -16,10 +16,12 @@
 |-
 | <pre><targetReg> = <sourceReg></pre>
 | 
-<pre>acc32 = r8</code>
-r2 = mr102</code>
-r0 = switch</code>
-mr106 = acc32</pre>
+<pre>
+acc32 = r8
+r2 = mr102
+r0 = switch
+mr106 = acc32
+</pre>
 | 
 Copy between CR, MR, and SFR<br>
 Proper cpy_xx instruction will be inferred<br>
@@ -39,12 +41,12 @@ cpy_sc
 </pre>
 
 |-
-| <code><targetCR> = [<sourceCR>]</code>
+| <pre><targetCR> = [<sourceCR>]</pre>
 | 
-<code>r0 = [acc32]</code>
+<pre>r0 = [acc32]</pre>
 | Indirect addressing of MR by source register<br>
 | <u>Generated</u><br>
-<code>cpy_cmx</code>
+<pre>cpy_cmx</pre>
 
 |-
 | <code><cr>.U = <const></code>
