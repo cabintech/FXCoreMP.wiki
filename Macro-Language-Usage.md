@@ -16,6 +16,8 @@ The FXCoreMP macro language supports the following statements: <!-- https://www.
 | Set env value          | ```$set <envparm>=<value>```                           |
 | Conditional processing | ```$if (<envparm>=<value>)```<br>```$if (<envparm>!=<value>)```<br>```$endif```     |
 
+Each of these are described in the following sections.
+
 # Macro Definitions
 A macro definition specifies the name of the macro, the number and names of any arguments, and 1 or more lines of macro text.
 A macro starts with `$macro`, followed by a name, optional arguments, and macro (substitution) text.
