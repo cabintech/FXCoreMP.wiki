@@ -1,6 +1,6 @@
 # Target Of Operations Notation (TOON)
 
-The FXCoreMP macro processor enables an alternative assembler language syntax that is more
+The FXCoreMP macro processor enables an alternative assembler language syntax "TOON" that is more
 expressive, simplifies common operations, and makes it easier to understand the 
 sequence of operations and branching that makes up an FXCore program.
 
