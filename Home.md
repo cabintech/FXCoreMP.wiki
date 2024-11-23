@@ -17,4 +17,4 @@ Documentation:
 [TOON Syntax Reference](Toon-Syntax-Reference)<br>
 [Installation]()<br>
 
-[Why another macro preprocessor?](../../wiki/Why-FXCoreMP)
+[Why another macro preprocessor?](Why-FXCoreMP)
