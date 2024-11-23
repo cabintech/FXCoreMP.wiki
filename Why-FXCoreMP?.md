@@ -1,5 +1,3 @@
-# Why FXCoreMP?
-
 *FXCoreMP* was created to make some FXCore programming tasks easier. The FXCore preprocessor and assembler
 supplied by [Experimental Noize](https://www.experimentalnoize.com/product_FXCore.php) have a lot of useful 
 features, but to some degree they are oriented around
