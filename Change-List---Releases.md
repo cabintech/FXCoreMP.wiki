@@ -9,4 +9,4 @@ extension to the syntax that is optional, backward compatibility is maintained.
 - Added an optional alternative assembler statement syntax denoted as [TOON (Target Of Operations Notation)](TOON-Alternative-Assembler-Syntax).
 This alternative syntax may be freely mixed with traditional FXCore assembly language. The macro
 processor will translate the TOON syntax to valid FXCore assembler statements, including inference
-of assignment operators and generation of appropriate copy mnemonics.
+of assignment operators and generation of appropriate assembler mnemonics.
