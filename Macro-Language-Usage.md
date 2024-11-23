@@ -65,7 +65,7 @@ the argument name. The postfix indicators are:
 
 Direction indicators are very useful when macro arguments are registers because it clarifies if the register
 is expected to have a value which is used in the macro, or it will contain a value returned from the macro
-(e.g. the executed of the macro code leaves a result in the output register). 
+(e.g. the execution of the macro code leaves a result in the register). 
 
 ```
 $macro COPY_CMX_TO_MR(mrTarget=>, crMRSource<=, crTemp=>) ++
