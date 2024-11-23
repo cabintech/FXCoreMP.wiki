@@ -108,3 +108,5 @@ symbol VALUE1 has disappeared from the source code).
 In general, for substitution of mathematical expressions and simple values, it is preferred to use the assembler `.equ`
 statements instead of one-line macros. FXCoreMP macros may be preferred when the substitution requires
 arguments or multiple lines of code.
+
+For more details on how to use the macro language see the [Macro Language Usage](Macro-Language-Usage) page.
