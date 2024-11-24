@@ -239,7 +239,7 @@ instead of parens:
 ```
 r5 = [r1]
 ```
-This load the memory register addressed by the content of R1 into register R5. Note that
+This loads the memory register addressed by the content of R1 into register R5. Note that
 the reverse is not supported:
 ```
 [r5] = r1 ; NOT supported by FXCore
