@@ -196,7 +196,7 @@ java -jar FXCoreMP.jar <input-file> <output-file> -Eenvparm1=value1 -Eenvparm2=v
 ```
 
 ## Run TOON Standalone
-To run just the TOON processor without macro expansion, use the following command:
+To run just the [TOON processor](TOON-Alternative-Assembler-Syntax) without macro expansion, use the following command:
 ```
 java -jar fxcoremp.jar -cp com.cabintech.toon.Toon "input file name" "output file name" --noannotate
 ```
