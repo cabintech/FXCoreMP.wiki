@@ -221,12 +221,17 @@ acc64 += R8 machri -0.7
 <pre>
 MACRR
 MACRI
+MACR (infers MACRR or MACRI)
 MACRD
 MACID
+MACD (infers MACID or MACRD)
 MACHRR
 MACHRI
+MACHR (infers MACHRR or MACHRI)
 MACHRD
 MACHID
+MACHD (infers MACHRD or MACHID)
+
 </pre>
 <u>''Inferred''</u>
 <pre>
