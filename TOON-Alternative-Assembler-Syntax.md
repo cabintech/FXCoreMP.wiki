@@ -388,7 +388,7 @@ resolved value.
 TOON will not attempt to process any text between block comment delimiters `/* ... */` on a single line or
 when such comments span multiple lines.
 
-By default TOON will include the oringal TOON statement text in generated assebler statements as an
+By default TOON will include the oringal TOON statement text in generated assembler statements as an
 inline comment. This may be disabled with the `--noannotate` command line argument.
 
 ## Standalone execution
