@@ -397,7 +397,7 @@ By default the TOON translator runs as the last step of the macro processor (e.g
 have been expanded). The TOON translator can also be run stand alone without the macro processor
 using the following command:
 ```
-java -jar fxcoremp.jar -cp com.cabintech.fxcoremp.Toon "input file name" "output file name" --noannotate
+java -jar fxcoremp.jar -cp com.cabintech.toon.Toon "input file name" "output file name" --noannotate
 ```
 The `--noannotate` command line argument is optional. By default TOON will write the original TOON 
 statement as an inline `/* comment */` in the generated output. Specifing this option will disable generation of those comments.
