@@ -53,7 +53,7 @@ understood without consulting the details of the <code>xor</code> machine instru
   incorrect because it is using the <code>xor</code> instruction when the right-hand operand is an immediate (constant)
   value - the <code>xori</code> instruction would be expected. The TOON processor analyizes the
   operand types and infers the correct instruction. TOON will generate the <code>xori</code> instruction
-  for the above assignment. See the [syntax reference] for other instructions that can
+  for the above assignment. See the [syntax reference](Toon-Syntax-Reference) for other instructions that can
   be inferred.
 </blockquote>
 
