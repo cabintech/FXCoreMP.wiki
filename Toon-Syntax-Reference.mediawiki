@@ -119,6 +119,22 @@ wrdelx
 rddirx
 wrdirx
 </pre>
+
+|-
+|
+<pre>
+ACC32 = interp (<cr>+<const>)
+</pre>
+| 
+<pre>
+acc32 = interp (r5+200)
+</pre>
+| 
+Operand is indirect address from CR plus a constant
+| 
+<pre>
+interp
+</pre>
 |}
 
 === 32 Bit Operations ===
