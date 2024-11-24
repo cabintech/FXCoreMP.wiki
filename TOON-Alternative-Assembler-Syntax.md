@@ -49,14 +49,12 @@ more natural language form "R8 is XOR'ed with 0x0F and assigned to ACC32". This 
 more like a high level computer language and the operation and results can be fully
 understood without consulting the details of the <code>xor</code> machine instruction.
 
-<blockquote>
-  The experienced FXCore programer will notice that the TOON statement appears to be
-  incorrect because it is using the <code>xor</code> instruction when the right-hand operand is an immediate (constant)
-  value - the <code>xori</code> instruction would be expected. The TOON processor analyizes the
-  operand types and infers the correct instruction. TOON will generate the <code>xori</code> instruction
-  for the above assignment. See the [syntax reference](Toon-Syntax-Reference) for other instructions that can
-  be inferred.
-</blockquote>
+> The experienced FXCore programer will notice that the TOON statement appears to be
+> incorrect because it is using the <code>xor</code> instruction when the right-hand operand is an immediate (constant)
+> value - the <code>xori</code> instruction would be expected. The TOON processor analyizes the
+> operand types and infers the correct instruction. TOON will generate the <code>xori</code> instruction
+> for the above assignment. See the [syntax reference](Toon-Syntax-Reference) for other instructions that can
+> be inferred.
 
 See [32-Bit Operations](#32-bit-math-shift-logic-functions) for more details on these types of TOON statements.
 
