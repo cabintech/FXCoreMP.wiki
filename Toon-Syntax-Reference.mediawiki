@@ -247,13 +247,8 @@ MACHR (infers MACHRR or MACHRI)
 MACHRD
 MACHID
 MACHD (infers MACHRD or MACHID)
+</pre>
 
-</pre>
-<u>''Inferred''</u>
-<pre>
-macr
-machr
-</pre>
 |}
 
 === Conditional Branching ===
