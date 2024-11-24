@@ -82,7 +82,7 @@ ldacc64l
 
 
 
-=== Delay Memory Load/Store ===
+=== Delay Memory Load/Store/Interpolate ===
 {|
 ! Syntax !! Examples !! Notes !! Generated 
 
