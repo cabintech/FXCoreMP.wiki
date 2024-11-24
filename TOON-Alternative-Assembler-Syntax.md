@@ -296,7 +296,7 @@ code clarity, a `+=` assignment operator can be used as a reminder that the oper
 the expression results, but it is also a summation (add) of the current ACC64 value. This type of syntax is common
 in high level languages as a shorthand for writing `a = a + b`. Many languags allow this to be written as `a += b`.
 
-These statement are written as assignments with the target of ACC64. The `+=` notation is optional, they can also
+These statements are written as assignments with the target of ACC64. The `+=` notation is optional, they can also
 be written with just the `=` symbol:
 ```
 acc64 += R0 macrr R1
