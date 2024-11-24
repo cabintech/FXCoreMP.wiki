@@ -336,7 +336,7 @@ if r9 >=0 goto save_range
 if r9 gez save_range
 if r9 jgez goto save_range
 ```
-Of couse the choice of condition operators is limited to those directly supported by FXCore branch
+Of course the choice of condition operators is limited to those directly supported by FXCore branch
 instructions, so the only allowed operators are:
 * <code>=0</code> The register is zero
 * <code><>0</code> or <code>!=0</code> The regsiter is not equal to zero
