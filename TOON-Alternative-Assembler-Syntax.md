@@ -167,7 +167,7 @@ The example also show some other features of the TOON syntax.
 * The assignment in line 1 is from an SFR (IN0) to a core
 register (ACC32). TOON determins that the assembler instruction `cpy_cs` is required and generates the approprate
 assembler statement. See [Assignment Statements](#Assignments) section below. The TOON assignment statement has
-addtional capabilities:
+additional capabilities:
   + In line 4, ACC32 is written to delay memory by an ''indirect'' constant address. Delay memory addressing is indicated by the parens.
   + In line 6, a 16 bit constant value is assigned to the upper part of register temp1. The ".U" postfix makes the semantics of
 this special assignment clear.
