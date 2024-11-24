@@ -341,7 +341,7 @@ instructions, so the only allowed operators are:
 * <code>=0</code> The register is zero
 * <code><>0</code> or <code>!=0</code> The regsiter is not equal to zero
 * <code>>=0</code> The register is greater than or equal to zero
-* <code><=</code> The register is less than zero (e.g.negative)
+* <code><0</code> The register is less than zero (e.g.negative)
 * <code>!=acc32.sign></code> The register does not have the same sign as ACC32
   
 Note the operators are single glyphs (tokens) and must be space/tab separated from surrounding text. The following will not
