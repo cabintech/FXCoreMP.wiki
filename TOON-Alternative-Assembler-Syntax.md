@@ -48,6 +48,7 @@ ACC32 register, and by placing the opcode (mnemonic) between the operands the st
 more natural language form "R8 is XOR'ed with 0x0F and assigned to ACC32". This reads
 more like a high level computer language and the operation and results can be fully
 understood without consulting the details of the <code>xor</code> machine instruction.
+
 <blockquote>
   The experienced FXCore programer will notice that the TOON statement appears to be
   incorrect because it is using the <code>xor</code> instruction when the right-hand operand is an immediate (constant)
