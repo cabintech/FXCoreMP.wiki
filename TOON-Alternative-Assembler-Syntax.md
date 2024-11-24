@@ -221,7 +221,7 @@ Parens are used indicate indirect delay memory operations such as:
 ```
 (r0) = acc32
 ```
-This assignment write the contents of the register ACC32 to the delay memory location
+This assignment writes the contents of the register ACC32 to the delay memory location
 contained in R0. E.g. R0 is an indirect reference to a delay memory location. TOON will
 generate a `wrdelx` instruction for this assigment. TOON supports all the FXCore delay
 addressing modes:
