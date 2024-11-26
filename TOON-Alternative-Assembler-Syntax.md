@@ -23,7 +23,7 @@ back to FXCore development after being away from it for a while).
 ## Target of an instruction
 
 The original goal of TOON (and from which it derives its name) was to make the assembly language more explicit about the target of
-machine operations. The FXCore architecture is "[accumulator-centric](https://www.techtarget.com/whatis/definition/accumulator#:~:text=A%20CPU%20with%20an%20accumulator,perform%20these%20write/read%20functions.)", most operations on data result in an implicit assignment of
+machine operations. The FXCore architecture is "[accumulator-centric](https://www.techtarget.com/whatis/definition/accumulator)", most operations on data result in an implicit assignment of
 the results to the ACC32 register. For developers not working in this style on a regular basis, it can be difficult to get
 used to. It's like working in a high level language that has only one writable variable for expressions - instead of writing `x = y + z` you have
 to write two statements, `acc = y + z` followed by `x = acc`. A lot of FXCore code is moving data in and out of the ACC32 register.
