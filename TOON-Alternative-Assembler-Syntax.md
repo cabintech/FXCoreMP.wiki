@@ -23,8 +23,13 @@ back to FXCore development after being away from it for a while).
 ## Target of an instruction
 
 The original goal of TOON (and from which it derives its name) was to make the assembly language more explicit about the target of
-machine operations. Many FXCore instructions have implied side effects that are not
-evident in the assembler statement, in particular the target of the operation. For example:
+machine operations. The FXCore architecture is "accumulator-centric", most operations on data result in an implicit assignment of
+the results to the ACC32 register. For developers not working in this style on a regular basis, it can be difficult to get
+used to. It's like working in a high level language that has only one writable variable for expressions - instead of writing `x = y + z` you have
+to write two statements, `acc = y + z` followed by `x = acc`. A lot of FXCore code is moving data in and out of the ACC32 register.
+
+This accumulator-centric programming style is made even more difficult because this accumulator side effect is not
+evident in the assembler statement. For example:
 ```
 xori r8,0x0F
 ```
