@@ -51,16 +51,16 @@ that run the FXCoreMP tools (macro processor and TOON processor).
 
 The FXCoreMP program can be invoked from the command line or by using shell script (.cmd file on Windows for example). The following
 Windows .CMD scripts are provided in the /build directory of the repository:
-* `macro.cmd <input-file> <output-file>` This runs the macro processor followed by the TOON processor on the given input file. The
+* `macro <input-file> <output-file>` This runs the macro processor followed by the TOON processor on the given input file. The
 final resulting source code is written to the output file. If file names do not include a path, the current directory is assumed. It
 is recommended that the file names be enclosed in double quotes.
-* `toon2asm.cmd <input-file> <output-file>` This translate any TOON statements in the input file to FXCore assembler statements in the output
+* `toon2asm <input-file> <output-file>` This translate any TOON statements in the input file to FXCore assembler statements in the output
 file. Any line that is not a TOON statement is passed to the output file unchanged.
-* 'asm2toon.cmd <input-file> <output-file>` This run the TOON translator in "reverse" mode. It translates any FXCore assembler statements
+* `asm2toon <input-file> <output-file>` This run the TOON translator in "reverse" mode. It translates any FXCore assembler statements
 in the input file to equivalent TOON statements in the output file. Any input line that has no TOON translation or is otherwise not 
 recognized is passed to the output unchanged.
 file unmodified.
-* `assemble.cmd <args>` This script runs the complete tool chain of macro processor, TOON processor, FXCore preprocessor, and FXCore assembler. The result is a HEX file ready for programming the FXCore. See the comments in the script for the list of arguments. This script is similar to that provided in the FXCore toolset, but places all build files in a /bin directory so the source directory remains unmodified. This can be helpful when using a source management system like `git` because you can easily exclude the entire /bin directory from version control.
+* `assemble <args>` This script runs the complete tool chain of macro processor, TOON processor, FXCore preprocessor, and FXCore assembler. The result is a HEX file ready for programming the FXCore. See the comments in the script for the list of arguments. This script is similar to that provided in the FXCore toolset, but places all build files in a /bin directory so the source directory remains unmodified. This can be helpful when using a source management system like `git` because you can easily exclude the entire /bin directory from version control.
 
 Example:
 <pre>
