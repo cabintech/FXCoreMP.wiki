@@ -403,36 +403,8 @@ inline comment. This may be disabled with the `--noannotate` command line argume
 ## Standalone execution
 
 By default the TOON translator runs as the last step of the macro processor (e.g. after all macros
-have been expanded). The TOON translator can also be run stand alone without the macro processor
-using the following command:
-```
-java -jar FXCoreMP.jar "input-file" "output-file" --nomacro --notoon --annotate --reversetoon --debug=info
-```
-The `--` arguments are optional:
-* `--nomacro` Do not run the macro processor. If not specified, macro processing is run.
-* `--notoon` Do not run the TOON processor. If not specified, TOON processing is run.
-* `--reversetoon` This options runs a reverse-toon translation, that is, it reads in FXCore assembler statements and writes out equivalent TOON statements. This can be used to quickly convert existing assembler programs into the TOON format without manual recoding. This option cannot be used
-with the `--macro` option.
-* `--debug=info` Causes the program to output a summary of the translation when it completes, otherwise there is no console output unless an error occurs. 
-
-If no options are specified, the macro processor is run first, followed by the TOON processor to produce assembler-ready source. Nothing is written to the console.
-
-To run this in a tool chain and detect failures, the TOON translator will set a process exit code as follows:
-- `0` No errors, output file has been written
-- `1` Input files are not specified or not found
-- `2` Syntax error in the input file
-- `3` An unexpected failure
-
-## Tool chain
-
-Generally the macro processor (and TOON) are run as the first step in the assembler tool
-chain, followed by the FXCore preprocessor (which expands FXCore library references). If
-TOON statements are used in FXCore libraries they would not be translated and the assembler
-would flag them as syntax errors. 
-
-If it is desired to use TOON syntax in
-FXCore assembler libraries, the TOON translator can be run a 2nd time in the chain (stand-alone) after the FXCore preprocessor
-and before the assembler as an additional step in the tool chain.
+have been expanded). The TOON translator can also be run without the macro processor, see the [Usage
+section of the Installation page](Installation#installation-and-usage).
 
 ## Background
 
