@@ -58,7 +58,6 @@ file. Any line that is not a TOON statement is passed to the output file unchang
 * `asm2toon <input-file> <output-file>` This run the TOON translator in "reverse" mode. It translates any FXCore assembler statements
 in the input file to equivalent TOON statements in the output file. Any input line that has no TOON translation or is otherwise not 
 recognized is passed to the output unchanged.
-file unmodified.
 * `assemble <args>` This script runs the complete tool chain of macro processor, TOON processor, FXCore preprocessor, and FXCore assembler. The result is a HEX file ready for programming the FXCore. See the comments in the script for the list of arguments. This script is similar to that provided in the FXCore toolset, but places all build files in a /bin directory so the source directory remains unmodified. This can be helpful when using a source management system like `git` because you can easily exclude the entire /bin directory from version control.
 
 Example:
