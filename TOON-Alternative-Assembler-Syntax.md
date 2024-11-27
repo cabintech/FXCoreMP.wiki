@@ -406,15 +406,16 @@ By default the TOON translator runs as the last step of the macro processor (e.g
 have been expanded). The TOON translator can also be run stand alone without the macro processor
 using the following command:
 ```
-java -jar FXCoreMP.jar "input-file" "output-file" --macro --toon --annotate --reversetoon --debug=info
+java -jar FXCoreMP.jar "input-file" "output-file" --nomacro --notoon --annotate --reversetoon --debug=info
 ```
 The `--` arguments are optional:
-* `--macro` Run the macro processor. If not specified, macro processing is skipped.
-* `--toon` Run the TOON processor. If not specified, TOON processing is skipped. If both `--macro` and `--toon` are specified, the macro
-processor is run first, and then the TOON processor runs on the macro-expanded source.
+* `--nomacro` Do not run the macro processor. If not specified, macro processing is run.
+* `--notoon` Do not run the TOON processor. If not specified, TOON processing is run.
 * `--reversetoon` This options runs a reverse-toon translation, that is, it reads in FXCore assembler statements and writes out equivalent TOON statements. This can be used to quickly convert existing assembler programs into the TOON format without manual recoding. This option cannot be used
 with the `--macro` option.
 * `--debug=info` Causes the program to output a summary of the translation when it completes, otherwise there is no console output unless an error occurs. 
+
+If no options are specified, the macro processor is run first, followed by the TOON processor to produce assembler-ready source. Nothing is written to the console.
 
 To run this in a tool chain and detect failures, the TOON translator will set a process exit code as follows:
 - `0` No errors, output file has been written
