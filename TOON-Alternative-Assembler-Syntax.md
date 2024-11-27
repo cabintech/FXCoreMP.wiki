@@ -404,7 +404,7 @@ inline comment. This may be disabled with the `--noannotate` command line argume
 
 By default the TOON translator runs as the last step of the macro processor (e.g. after all macros
 have been expanded). The TOON translator can also be run without the macro processor, see the [Usage
-section of the Installation page](Installation#installation-and-usage).
+section of the Installation page](Installation#using-fxcoremp).
 
 ## Background
 
