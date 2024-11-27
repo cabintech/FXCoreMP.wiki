@@ -1,4 +1,4 @@
-# Installation
+# Installation and Usage
 
 In general the macro processor is used as part of a sequence of tools (the "tool chain") to completely assemble
 source code into a HEX file suitable for loading into the FXCore. The tool chain consists of several programs
