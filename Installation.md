@@ -53,7 +53,7 @@ The FXCoreMP program can be invoked from the command line or by using shell scri
 Windows .CMD scripts are provided in the /build directory of the repository:
 * `macro <input-file> <output-file>` This runs the macro processor followed by the TOON processor on the given input file. The
 final resulting source code is written to the output file. 
-* `toon2asm <input-file> <output-file>` This translate any TOON statements in the input file to FXCore assembler statements in the output
+* `toon2asm <input-file> <output-file>` This translates any TOON statements in the input file to FXCore assembler statements in the output
 file. Any line that is not a TOON statement is passed to the output file unchanged.
 * `asm2toon <input-file> <output-file>` This run the TOON translator in "reverse" mode. It translates any FXCore assembler statements
 in the input file to equivalent TOON statements in the output file. Any input line that has no TOON translation or is otherwise not 
