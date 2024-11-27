@@ -28,7 +28,7 @@ assembler scripts to run FXCoreMP as the first step in the tool chain.
 The FXCoreMP program is written in Java and requires a Java runtime to be installed. Any Java version 17 or above
 should work (see the [OpenJDK site](https://jdk.java.net/) for current Java version downloads for most platforms).
 To verify your Java installation run the command `java --version` from a command line. If the command is not
-found you need to install Java on your system. If it is, verify the version is at least 17. For example:
+found you need to add it to your PATH or install Java on your system. If it is found, verify the version is at least 17. For example:
 
 ```
 > java --version
@@ -44,9 +44,58 @@ the [repository release page](/cabintech/FXCoreMP/releases) into the FXCore tool
 contain the FXCore executables (FXCoreCmdAsm, FXCorePreroc, etc). You do not need to download the
 source zip/gzip files.
 
+You may choose to also download the Windows .cmd files in the /build directory of the repository for some simple scripts
+that run the FXCoreMP tools (macro processor and TOON processor).
+
+## Using FXCoreMP
+
+The FXCoreMP program can be invoked from the command line or by using shell script (.cmd file on Windows for example). The following
+Windows .CMD scripts are provided in the /build directory of the repository:
+* `macro.cmd <input-file> <output-file>` This runs the macro processor followed by the TOON processor on the given input file. The
+final resulting source code is written to the output file. If file names do not include a path, the current directory is assumed. It
+is recommended that the file names be enclosed in double quotes.
+* `toon2asm.cmd <input-file> <output-file>` This translate any TOON statements in the input file to FXCore assembler statements in the output
+file. Any line that is not a TOON statement is passed to the output file unchanged.
+* 'asm2toon.cmd <input-file> <output-file>` This run the TOON translator in "reverse" mode. It translates any FXCore assembler statements
+in the input file to equivalent TOON statements in the output file. Any input line that has no TOON translation or is otherwise not 
+recognized is passed to the output unchanged.
+file unmodified.
+* `assemble.cmd <args>` This script runs the complete tool chain of macro processor, TOON processor, FXCore preprocessor, and FXCore assembler. The result is a HEX file ready for programming the FXCore. See the comments in the script for the list of arguments. This script is similar to that provided in the FXCore toolset, but places all build files in a /bin directory so the source directory remains unmodified. This can be helpful when using a source management system like `git` because you can easily exclude the entire /bin directory from version control.
+
+Example:
+<pre>
+C:\temp>macro "ToonToAsmTest.fxc" "output.fxc"
+FXCoreMP processing completed (macros, toon [TOON-->ASM])
+  Errors:             0
+  Included files:     0
+  Macro definitions:  2
+  Output lines:       214 (C:\temp\output.fxc)
+</pre>
+
+For all the above commands it is recommended that the file names be enclosed in double quotes `"`.
+
+It is also possible to directly invoke the program without a script. This invocation may be preferred when integrating FXCoreMP into a toolchain. 
+```
+java -jar FXCoreMP.jar "input-file" "output-file" --nomacro --notoon --annotate --reversetoon --debug=info
+```
+The `--` arguments are optional:
+* `--nomacro` Do not run the macro processor. If not specified, macro processing is run.
+* `--notoon` Do not run the TOON processor. If not specified, TOON processing is run.
+* `--reversetoon` This options runs a reverse-toon translation, that is, it reads in FXCore assembler statements and writes out equivalent TOON statements. This can be used to quickly convert existing assembler programs into the TOON format without manual recoding. This option cannot be used
+with the `--macro` option.
+* `--debug=info` Causes the program to output a summary of the translation when it completes, otherwise there is no console output unless an error occurs. 
+
+If no options are specified, the macro processor is run first, followed by the TOON processor to produce assembler-ready source. Nothing is written to the console.
+
+To run this in a tool chain and detect failures, the TOON translator will set a process exit code as follows:
+- `0` No errors, output file has been written
+- `1` Input files are not specified or not found
+- `2` Syntax error in the input file
+- `3` An unexpected failure
+
 ## Update Command Line Build Tools
 
-Modify the FXCore "assemble.cmd" script to run the macro processor as the first step. The lines that have
+You can modify the FXCore "assemble.cmd" script (part of the FXCore tools distribution) to run the macro processor as the first step. The lines that have
 been added or modified are noted in the comments: 
 
 ```winbatch
@@ -87,116 +136,4 @@ if not %errorlevel% EQU 0 (
 		pause
 	)
 )
-```
-
-You can also completely replace the assemble.cmd file with the version shown below (and
-provided in the build directory of this repo). This 
-version puts all build artifacts in a bin/ subdirectory, outputs more status information,
-and can be called from another .cmd file for batch builds.
-
-By placing
-output files in the bin subdirectory, generated files are kept separate from source files
-which makes for easier management by version control tools like git. The modified command
-file also returns a status code so if it is called by other batch tools they can know
-when the assembly has failed.
-
-```winbatch
-@echo off
-rem --- Modified version of assemble.cmd from the FXCore tools distribution
-rem passed order is: 
-rem   %1="batch" (optional)
-rem   %1=full_current_path
-rem   %2=current_directory
-rem   %3=name_part
-rem   %4=preproc_library_path
-rem   %5=output_path
-rem   %6=assembler_directive
-rem   %7=preprocessor_directive
-
-set mypath=%~dp0
-set batch=no
-if %1.==batch. (
-	set batch=yes
-	shift
-)
-
-rem ... useful for debugging ...
-rem echo 1=%1
-rem echo 2=%2
-rem echo 3=%3
-rem echo 4=%4
-rem echo 5=%5
-rem echo 6=%6
-rem echo 7=%7
-rem echo batch=%batch%
-rem echo mypath=%mypath%
-
-rem if old .fxo exists delete it
-echo -- Removing output files
-IF EXIST %5\%3.fxo (
- del %5\%3.fxo
-)
-rem if old .fxc-mp exists delete it
-IF EXIST %5\%3.fxc-mp (
- del %5\%3.fxc-mp
-)
-
-rem Macro processor: reads .fxc and outputs bin\.fxc-mp
-echo -- Running FXCore Macro Preprocessor
-java -jar "%mypath%FXCoreMP.jar" "%~2\%3.fxc" "%~5\%3.fxc-mp"
-if not %errorlevel% EQU 0 (
-	echo ERROR running macro preprocessor
-	color 4F
-	if %batch%==yes exit /b 1
-	pause
-	exit /b 1
-)
-
-rem FXCore Preprocessor: read .fxc-mp and outputs .fxo
-echo -- Running FXCore Preprocessor
-"%mypath%FXCorePreProc.exe" -l %4 %5\%3.fxc-mp
-
-if not %errorlevel% EQU 0 (
-	echo ERROR running FXCore preprocessor see %5\%3.fpl
-	color 4F
-	if %batch%==yes exit /b 1
-	pause
-	exit /b 1
-)
-
-rem preprocessor ran fine now assemble the new .fxo file
-echo -- Running Assembler
-"%mypath%FXCoreCmdAsm.exe" %6 %5\%3.fxo
-if not %errorlevel% EQU 0 (
-	echo ERROR running FXCore assembler
-	color 4F
-	if %batch%==yes exit /b 1
-	pause
-	exit /b 1
-)
-
-echo Assembly complete, no errors detected
-if %batch%==no pause
-exit /b 0
-```
-
-As can be seen in the above scripts, the basic command to run the FXCoreMP processor is:
-
-```
-java -jar FXCoreMP.jar <input-file> <output-file>
-```
-
-This will read source code (with macro statements) from the named input file, and write the expanded
-source code to the named output file. Optionally, one or more macro environment variables can be
-assigned a value by adding "-E" arguments to the end of the command line (see the `$set` macro statement
-description):
-
-```
-java -jar FXCoreMP.jar <input-file> <output-file> -Eenvparm1=value1 -Eenvparm2=value2 ...
-```
-
-## Run TOON Standalone
-To run just the [TOON processor](TOON-Alternative-Assembler-Syntax) without macro expansion, use the following command:
-```
-java -jar fxcoremp.jar -cp com.cabintech.toon.Toon "input file name" "output file name" --noannotate
 ```
