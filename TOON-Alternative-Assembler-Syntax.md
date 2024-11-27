@@ -20,6 +20,10 @@ time consulting the FXCore instruction set documentation. Data movement and code
 branching become more apparent which makes the code easier to understand (especially when coming
 back to FXCore development after being away from it for a while).
 
+As of V1.1.2 the processor supports a 'reverse' translation mode to automatically convert existing
+FXCore assembler statements into the TOON syntax. This can greatly speed the conversion of existing
+projects and allow a quick assessment of the TOON syntax on your own source code.
+
 ## Target of an instruction
 
 The original goal of TOON (and from which it derives its name) was to make the assembly language more explicit about the target of
