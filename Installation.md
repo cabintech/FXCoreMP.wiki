@@ -39,13 +39,10 @@ Java HotSpot(TM) 64-Bit Server VM (build 18+36-2087, mixed mode, sharing)
 
 ## FXCoreMP Installation
 
-FXCoreMP is fully contains in a single JAR file. Download the latest FXCoreMP.jar file from 
+FXCoreMP is fully contained in a single JAR file. Download the latest FXCoreMP.jar file from 
 the [repository release page](/cabintech/FXCoreMP/releases) into the FXCore tools directory that
-contain the FXCore executables (FXCoreCmdAsm, FXCorePreroc, etc). You do not need to download the
-source zip/gzip files.
-
-You may choose to also download the Windows .cmd files in the /build directory of the repository for some simple scripts
-that run the FXCoreMP tools (macro processor and TOON processor).
+contain the FXCore executables (FXCoreCmdAsm, FXCorePreroc, etc). You may also choose to download
+the sample Windows .CMD files from the release page. You do not need to download the source zip/tar files.
 
 ## Using FXCoreMP
 
