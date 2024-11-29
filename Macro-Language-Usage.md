@@ -93,7 +93,8 @@ $endmacro
 
 In this macro definition the first argument is an output, the second is an input, and the third is
 considered an output. Not only does this document the intent of the arguments, it can be used to validate
-the macro invocation (see the invocation section below).
+the macro invocation (see the invocation section below). In this example the `crTemp` argument is shown
+as an output because as a temporary scratch register its value will be updated by the macro, it is just not a *useful* output.
 
 Note that the TOON processor does not enforce or validate the direction indicators with the actual macro code. 
 It is up to the macro developer to insure the argument direction indicators are accurate and represent the
