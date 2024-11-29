@@ -56,6 +56,23 @@ $macro MAKE_LABEL(prefix, name, postfix)  ${prefix}${name}${postfix}
 ```
 If this macro were invoked with the argument values "a", "b", and "c" the result would be "abc".
 
+## Multi-Line Macro Definitions
+
+A macro definition may define a *multi-line* (as opposed to *inline*) macro. A multi-line macro replaces the entire
+source line with one or more macro lines. A multi-line macro starts with `$macro` followed by the macro name,
+optional list of arguments, and a `++` continuation indicator. The subsequent source lines, up to `$endmacro`
+constitute the macro text.
+
+```
+$macro MULT_16(cr1, cr2, crTemp) ++
+sl       ${cr1},16          ; Move arg1 to upper 32 bits 
+cpy_cc   ${crTemp},acc32    ; Save in temp 
+sl       ${cr2},15          ; Move arg 2, not sure why 15 instead of 16 bits 
+multrr   acc32,${crTemp}    ; acc32 = upper 32 bits of 64 bit result
+$endmacro
+```
+## Macro Argument In/Out Indicators
+
 A macro definition argument may optionally include a direction indicator. This indicates to the user of the
 macro if the argument is an input, an output, or bidirectional. The direction indicator immediately follows
 the argument name. The postfix indicators are:
@@ -76,31 +93,15 @@ $endmacro
 
 In this macro definition the first argument is an output, the second is an input, and the third is
 considered an output. Not only does this document the intent of the arguments, it can be used to validate
-the macro invocation (see the invoication section below).
+the macro invocation (see the invocation section below).
 
 Note that the TOON processor does not enforce or validate the direction indicators with the actual macro code. 
-The expanded macro code can update
-an input register or read from an output register. It is up to the macro developer to insure the argument
-direction indicators are accurate.
+It is up to the macro developer to insure the argument direction indicators are accurate and represent the
+actual use of the arguments in the expanded macro.
 
 If a macro definition argument has no direction indicator, it is presumed to have no defined direction and
 may be used as an input, output, or both.
 
-## Multi-Line Macro Definitions
-
-A macro definition may define a *multi-line* (as opposed to *inline*) macro. A multi-line macro replaces the entire
-source line with one or more macro lines. A multi-line macro starts with `$macro` followed by the macro name,
-optional list of arguments, and a `++` continuation indicator. The subsequent source lines, up to `$endmacro`
-constitute the macro text.
-
-```
-$macro MULT_16(cr1, cr2, crTemp) ++
-sl       ${cr1},16          ; Move arg1 to upper 32 bits 
-cpy_cc   ${crTemp},acc32    ; Save in temp 
-sl       ${cr2},15          ; Move arg 2, not sure why 15 instead of 16 bits 
-multrr   acc32,${crTemp}    ; acc32 = upper 32 bits of 64 bit result
-$endmacro
-```
 ## Virtual Macro Arguments
 
 In addition to the arguments defined in the macro definition, all macros have access to a set
