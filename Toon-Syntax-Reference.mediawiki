@@ -2,7 +2,7 @@ __TOC__
 === Syntax Reference Notes ===
 * <code><abc></code> substitute with an appropriate value (register, renamed symbol, constant, etc)
 * <code>(x)</code> indirect addressing of delay memory, including address counter (AGU)
-* <code>@(x)</code> absolute indirect addressing of delay memory (no AGU)
+* <code>#(x)</code> absolute indirect addressing of delay memory (no AGU)
 * <code>[x]</code> indirect addressing of memory registers
 * Use of all CAPS in the syntax indicate literals, e.g. <code>ACC32</code> means it must be exactly that text
 * <code>CR</code> Core Register - R0-R15, ACC32, FLAGS (does not include ACC64)
@@ -93,8 +93,8 @@ ldacc64l
 (<const>) = <cr>
 <cr> = (<cr>)
 (<cr>) = <cr>
-<cr> = @(<cr>)
-@(<cr>) = <cr>
+<cr> = #(<cr>)
+#(<cr>) = <cr>
 </pre>
 | 
 <pre>
@@ -102,14 +102,14 @@ r4 = (2487)
 (2487) = r4
 r0 = (r5)
 (r5) = r0
-r0 = @(r5)
-@(r5) = r0
+r0 = #(r5)
+#(r5) = r0
 </pre>
 | 
 Load/store delay memory
 * By address (const)
 * By indirect reg (cr)
-* By absolute indirect reg @(cr)
+* By absolute indirect reg #(cr)
 | 
 <pre>
 rddel
