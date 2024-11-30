@@ -88,6 +88,17 @@ To run this in a tool chain and detect failures, the TOON translator will set a 
 - `2` Syntax error in the input file
 - `3` An unexpected failure
 
+## Notepad++ Syntax Highlighting
+
+The [FXCore assembler tools from Experimental Noize](https://www.experimentalnoize.com/product_FXCore.php) include configuration files for Notepad++ on Windows for editing assembler files. The configuration files
+supply syntax highlighting instructions for the editor. This project's release files include an updated configuration file `FXCoreAsmUDL.xml` which adds
+syntax highlighting support for TOON statements. The XML file should be copied into the FXCore tools `userDefinedLangs' subdirectory and replaces the one supplied by Experimental Noize. This allows Notepad++ to properly syntax color TOON and macro statements:
+* $macro and $endmacro are colored brown and can be collapsed with +/- markers in the left gutter of the editor
+* Macro argument substitutions in the body of a macro definition (e.g. `${argname}`) are italicized 
+* Macro invocations (e.g. `$MYMACRO(a, b,c)` are colored violet
+* TOON conditional branching expression operators (e.g. `>=0`) are colored red
+* TOON `IF` and `GOTO` keywords, and the `=` assignment operator are colored red
+
 ## Update Command Line Build Tools
 
 You can modify the FXCore "assemble.cmd" script (part of the FXCore tools distribution) to run the macro processor as the first step. The lines that have
