@@ -153,7 +153,7 @@ noted as an output because its value will be altered by the macro.
 This substitutes the name of the source file where this macro definition was
 created. This is only the file name and does not include the path.
 
-### ${:sourcefile:root}
+### ${:sourcefile_root}
 This substitutes the name of root source file being processed (e.g. the
 first file on the command line). This is only the file name and does not include the path.
 
