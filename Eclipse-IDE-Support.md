@@ -7,7 +7,7 @@ The FXCore tooling comes with some customizations for the Notepad++ Windows edit
 
 The FXCoreMP repo contains a number of Eclipse configuration files to support FXCore programing in Eclipse. It is highly recommended to use a current version of Eclipse (2024.5 or later) as support for these configurations was significantly improved. These instructions will assume a fresh Eclipse install, but this can also be done on a existing installation. This will not disturb any Eclipse support for other languages, this only adds support for FXCore assembler, macro, and TOON syntax files. These steps are shown on Windows, but should work on any OS supported by Eclipse.
 
-== Step 1: Install Eclipse
+## Step 1: Install Eclipse
 Download and install the most recent stable version of Eclipse from [https://www.eclipse.org/downloads/packages/installer](https://www.eclipse.org/downloads/packages/installer).
 
 You can use any of the Eclipse IDE packages for FXCore development (Eclipse for Java, Eclipse for C++, etc).
