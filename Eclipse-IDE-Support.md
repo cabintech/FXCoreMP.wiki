@@ -6,9 +6,27 @@ The FXCore tooling comes with some customizations for the Notepad++ Windows edit
 * Running the assembler is smoother with output visible in the IDE itself. No additional window is opened.
 * Eclipse has an entire ecosystem of plugins and support tools for software development tasks.
 
-The FXCoreMP repo contains a number of Eclipse configuration files to support FXCore programing in Eclipse. It is highly recommended to use a current version of Eclipse (2024.5 or later) as support for these configurations was significantly improved. These instructions will assume a fresh Eclipse install, but this can also be done on a existing installation. This will not disturb any Eclipse support for other languages, this only adds support for FXCore assembler, macro, and TOON syntax files. These steps are shown on Windows, but should work on any OS supported by Eclipse.
+The FXCoreMP repo contains a number of Eclipse configuration files to support FXCore programing in the /eclipse directory. Installing them is described in the following sections. It is highly recommended to use a current version of Eclipse (2024.5 or later) as support for these configurations was significantly improved. These instructions will assume a fresh Eclipse install, but this can also be done on a existing installation (adding FXCore support will not disturb any Eclipse support for other languages). These steps are shown on Windows, but should work on any OS supported by Eclipse.
 
-## Step 1: Install Eclipse
+When completed, Eclipse support for FXCore development consists of the following features:
+* Recognition of FXCore assembler source file types `*.fxc`, `*.fxc-mp`, `*.fxm`, `*.fxo`, and `*.toon`.
+* Syntax coloring of FXCore assembler code including macro statements and TOON syntax.
+* Start/end bracket highlighting for `{...}` , `(...)` , and `[...]`
+* Quick launching of the toolchain to run the assembler
+* Viewing of toolchain output directly in the Console window of Eclipse
+* Build artifacts are created in a /bin directory of the project so the source directory does not get cluttered with intermediate files and simplifies version control with tools like GitHub.
+
+## Step 0: Install Eclipse
 Download and install the most recent stable version of Eclipse from [https://www.eclipse.org/downloads/packages/installer](https://www.eclipse.org/downloads/packages/installer).
 
-You can use any of the Eclipse IDE packages for FXCore development (Eclipse for Java, Eclipse for C++, etc).
+You can use any of the Eclipse IDE packages for FXCore development (Eclipse for Java, Eclipse for C++, etc). Once installed launch Eclipse and select a directory for the Eclipse workspace.
+
+## Step 1: Configure Content Types
+Eclipse contains many editors for different types of files. This step will associate FXCore files with the editor that (in a later step) will be customized to understand FXCore assembly language syntax. 
+
+Navigate to _Window -> Preferences -> General -> Content Types_
+Expand the **Text** node and then click **Add Child**:
+![image](https://github.com/user-attachments/assets/d65276e0-9958-4fab-a21b-faaa26ff93c4)
+Give the new content type the name “FXCore” and click OK.
+
+
