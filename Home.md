@@ -13,7 +13,7 @@ TOON (Target Of Operations Notation) is an alternative assembler language syntax
 ## Eclipse IDE Support
 This feature provides support for writing FXCore assembler code in the [Eclipse IDE](https://eclipseide.org/). This includes integration into the Eclipse project/folder mechanisms, syntax coloring, and running the assembler toolchain (including macro and TOON processing) inside the IDE. Developing FXCode assembler in Eclipse provides access to a wide range of development tools such as version control, project organization, etc.
 
-# Documentation:
+# Documentation
 
 [Macro Language Introduction](Macro-Language-Introduction)<br>
 [Macro Language Usage](Macro-Language-Usage)<br>
