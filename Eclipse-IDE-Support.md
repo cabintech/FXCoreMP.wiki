@@ -16,6 +16,12 @@ When completed, Eclipse support for FXCore development consists of the following
 * Viewing of toolchain output directly in the Console window of Eclipse
 * Build artifacts are created in a /bin directory of the project so the source directory does not get cluttered with intermediate files and simplifies version control with tools like GitHub.
 
+# Installation
+
+## Step -1: Clone This Repo
+
+TBD: (Download ZIP from release page?)
+
 ## Step 0: Install Eclipse
 Download and install the most recent stable version of Eclipse from [https://www.eclipse.org/downloads/packages/installer](https://www.eclipse.org/downloads/packages/installer).
 
@@ -102,9 +108,73 @@ Note that due to a (bug or limitation) of Eclipse, the preview on the Theme page
 
 ![image](https://github.com/user-attachments/assets/4181489d-2765-4d3d-9113-cf53aabcc897)
 
+Click “Apply and Close” to save the grammar and theme settings.
+
+== Step 4: Assembler Integration
+
+In this step we will configure some menus to run (“launch”) the FXCoreMP macro processor and assembler. In Eclipse terminology the FXCore tools are _External Tools_ and are configured separately from built-in language tools like Java.
+
+The FXCoreMP repo has Eclipse `*.launch` files that can be imported to automatically configure the proper external tools run configurations. These are configured to run the `build/assemble.cmd` file which in turn runs each step of the process (macro/TOON processor, FXCore preprocessor, and finally the FXCore assembler).
+
+Navigate to _File -> Import -> Run/Debug -> Launch Configurations_. 
+
+Click _Next >_ and then _Browse_ to and locate the `/eclipse` directory of this repo. This selects the directory that contains the `.launch` files. The directory name will appear with a checkbox next to it in the _Import Launch Configurations_ dialog:
+
+![image](https://github.com/user-attachments/assets/5ec28ca9-3c4c-4e56-8f7a-fc3a57c5bdc2)
+
+Check the box by the folder icon and all the launch configurations in that directory will be shown and selected for import:
+
+![image](https://github.com/user-attachments/assets/1e959075-0426-4c4f-a32d-5f4ee369547c)
+
+Click _Finish_ to complete the import of the launch configurations.
+
+Now make those 3 external tool launch configurations easy to access on the toolbar:
+
+Select the drop-arrow next to the _External Tools_ icon on the toolbar. Note it is the icon with the red toolbox (the run icon without the toolbox is for built-in Eclipse tools):
+
+![image](https://github.com/user-attachments/assets/d51aeaca-41e3-4d4b-9867-68aed1579c16)
+
+From the drop menu select _Organize Favorites_. On the Favorites dialog click the _Add..._ button. The 3 launch configurations that were imported are displayed. Click _Select All_ to add them all to the favorites list:
+
+![image](https://github.com/user-attachments/assets/a6a311d6-e836-4a37-8e49-35336bc35c67)
+
+Click _OK_ to add the configurations to the favorites list. Now use the up/down buttons to put the most used at the top. We prefer this sequence of favorites:
+
+![image](https://github.com/user-attachments/assets/35caa730-806c-45e5-9558-34f4ba90d368)
+
+Click OK to save the favorites list.
+
+Verify the favorites list by again selecting the pulldown arrow on the _External Tools_ toolbar icon and observe that the 3 launches are now available directly on the droplist:
+
+![image](https://github.com/user-attachments/assets/0c3d5373-a837-4a45-8730-83ff41de085e)
+
+### Modify Launch Configurations
+The provided `.launch` files make some assumptions about project and directory names. It is likely you will need to update them to work on your specific system.
+
+From the _External Tools_ pulldown toolbar icon, select _External Tools Configuration..._:
+
+![image](https://github.com/user-attachments/assets/880a177d-0bdf-4c5e-bdac-831b9cca891e)
+
+The external tools launch configuration dialog will be shown. You many need to update file system directory names in the _Location_ and _Working Directory_ fields. You many need to update those fields for your specific project names or directory locations. Note that the _Location_ must resolve to the full path and name of the `assemble.cmd` file as supplied in the /build directory of this repo.
+
+![image](https://github.com/user-attachments/assets/8810590c-ccfa-4e83-961a-db91f2d3fb54)
+
+You will need to make the same changes in all 3 FXCore launch configurations (they are identical except for the last argument passed to the assembler).
 
 
 
+Use of these launch menu items is described in the **Using Eclipse** section below.
+
+== Step 5: Keep Grammar and Theme Files
+This is not an installation step, but a reminder that the configuration of the grammar and color themes done in the prior steps simply instructs Eclipse to load those from the files that were specified. Every time Eclipse is started it will expect to find those files in the same place, so do not move or rename those files.
+
+Unlike the grammar and themes, the launch configurations were “imported” meaning they were copied into the Eclipse internal configuration files and the `.launch` files are no longer needed after being imported.
+
+# Using Eclipse for FXCore Development
+
+If you are already familiar with Eclipse most of this will be obvious to you. The configuration steps above have setup a default editor with syntax coloring for FXCore assembler files and has defines some launch configurations for running the assembler in 3 different ways. You may need to modify the launch configurations depending on where files are installed on your system.
+
+## Using Launch Configurations
 
 
 
