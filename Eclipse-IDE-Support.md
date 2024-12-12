@@ -100,6 +100,9 @@ The FXCore theme is now shown in the list of TextMate themes:
 
 Note that due to a (bug or limitation) of Eclipse, the preview on the Theme page will not work, but you can switch back to the Grammar page, select the `source.fx.core` grammar and type or paste some FXCore assembly code into the preview window to see the syntax coloring:
 
+![image](https://github.com/user-attachments/assets/4181489d-2765-4d3d-9113-cf53aabcc897)
+
+
 
 
 
