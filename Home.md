@@ -22,5 +22,3 @@ This feature provides support for writing FXCore assembler code in the [Eclipse 
 [TOON Syntax Reference](Toon-Syntax-Reference)<br>
 [Eclipse IDE Support](Eclipse-IDE-Support)<br>
 [Installation](Installation)<br>
-
-[Why another macro preprocessor?](Why-FXCoreMP)
