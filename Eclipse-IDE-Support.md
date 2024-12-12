@@ -43,11 +43,12 @@ Notice the FXCore content type now appears under the Text node:
 
 ![image](https://github.com/user-attachments/assets/3129d30f-84f1-4316-b301-876c3278ce98)
 
-With the FXCore content type selected, add the following file associations by clicking the “Add…” button in the File Associations section. Add them one at a time until all the following are in the associations list:
+With the FXCore content type selected, add the following file associations by clicking the _Add..._ button in the File Associations section. Add them one at a time until all the following are in the associations list:
 * `*.fxc`
 * `*.fxc-mp`
 * `*.fxm`
 * `*.fxo`
+* `*.lst`
 * `*.toon`
 
 ![image](https://github.com/user-attachments/assets/e64a335c-f17a-4728-a467-8125b52ca60c)
@@ -59,7 +60,7 @@ Now tell Eclipse to use the _Generic Editor_ for all FXCore files.
 
 Navigate to _Window -> Preferences -> General -> Editors -> File Associations_
 
-**(Repeat the following for all 5 file types)** 
+**(Repeat the following for all 6 file types)** 
 
 Click the “Add…” button to add a new file type:
 
@@ -73,7 +74,7 @@ Click OK and notice that Eclipse automatically associated 2 editors to the type 
 
 ![image](https://github.com/user-attachments/assets/11936f09-352b-4035-b51d-d2bf66bccc20)
 
-Repeat the above steps for all 5 file types.
+Repeat the above steps for all 6 file types.
 
 When all file types have been added and their default editors set to _Generic Editor_ click _Apply and Close_ to save the changes.
 
