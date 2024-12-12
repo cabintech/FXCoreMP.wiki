@@ -131,7 +131,7 @@ Click _Finish_ to complete the import of the launch configurations.
 
 Now make those 3 external tool launch configurations easy to access on the toolbar:
 
-Select the drop-arrow next to the _External Tools_ icon on the toolbar. Note it is the icon with the red toolbox (the run icon without the toolbox is for built-in Eclipse tools):
+Select the drop-arrow next to the _External Tools_ icon ![image](https://github.com/user-attachments/assets/6c78a683-d3fa-458a-abe2-4c0bcca97a82) on the toolbar. Note it is the icon with the red toolbox (the run icon without the toolbox is for built-in Eclipse tools):
 
 ![image](https://github.com/user-attachments/assets/d51aeaca-41e3-4d4b-9867-68aed1579c16)
 
@@ -145,14 +145,14 @@ Click _OK_ to add the configurations to the favorites list. Now use the up/down 
 
 Click OK to save the favorites list.
 
-Verify the favorites list by again selecting the pulldown arrow on the _External Tools_ toolbar icon and observe that the 3 launches are now available directly on the droplist:
+Verify the favorites list by again selecting the pulldown arrow on the _External Tools_ toolbar icon ![image](https://github.com/user-attachments/assets/6c78a683-d3fa-458a-abe2-4c0bcca97a82) and observe that the 3 launches are now available directly on the droplist:
 
 ![image](https://github.com/user-attachments/assets/0c3d5373-a837-4a45-8730-83ff41de085e)
 
 ### Modify Launch Configurations
 The provided `.launch` files make some assumptions about project and directory names. It is likely you will need to update them to work on your specific system.
 
-From the _External Tools_ pulldown toolbar icon, select _External Tools Configuration..._:
+From the _External Tools_ pulldown toolbar icon ![image](https://github.com/user-attachments/assets/6c78a683-d3fa-458a-abe2-4c0bcca97a82), select _External Tools Configuration..._:
 
 ![image](https://github.com/user-attachments/assets/880a177d-0bdf-4c5e-bdac-831b9cca891e)
 
@@ -209,7 +209,46 @@ Before running the assembler, verify that the _Console_ view is visible in one o
 To run the assembler, click anywhere in the SamplePgm source code (this ensures that the source file is the currently selected resource). Then select _Run -> External Tools -> FXCore – Assemble Only_. You can also use the convenient _External Tools_ pulldown menu 
 ![image](https://github.com/user-attachments/assets/6c78a683-d3fa-458a-abe2-4c0bcca97a82)
  from the toolbar at the top. 
-The _Console_ view will show the messages produced by all the tools in the chain (macro expander, TOON processor, FXCore preprocessosr, and FXCore assembler).
-Also notice that a /bin directory was created in the project folder. All the files created by the tool chain are placed in this directory.
+
+The _Console_ view will show the messages produced by all the tools in the chain (macro expander, TOON processor, FXCore preprocessosr, and FXCore assembler). Also notice that a `/bin` directory was created in the project folder. All the files created by the tool chain are placed in this directory.
+
+![image](https://github.com/user-attachments/assets/9878e4e1-1490-4ee9-b1d3-0d4ceb815cc6)
+
+A number of files files of interest are created in the `/bin` directory, some are useful for debugging:
+* `.hex` - This is the assembler output containing the basic machine code to program the FXCore.
+* `.lst` – This file contains the assembler output listing. The FXCore assembler does not, in general, output error messages to the console. The console will just indicate “assembly failed”. Examine this listing file to locate the actual assembler error messages.
+* `.fxc-mp` – This the source code after macro expansion and TOON translation. This can be useful to understand how macros were expanded and debug macro problems.
+* `.fxo` – This is the source code after macro expansion, TOON translation, and FXCore preprocessor (library) expansion. This is the ultimate input source file to the assembler. Assembler errors that give line numbers are referenced to this file.
+
+There are two additional ways to run the assembler in Eclipse. These require that an FXCore chip be connected to the computer running Eclipse via a USB connection (see the [FXCore ICP]( https://cabintechglobal.com/fxcore-icp) (In Circuit Programmer) device for details).
+
+## Assemble + Run
+Instead of (just) producing a HEX file, the assembler can load the assembled program into an attached FXCore memory and run it. This is the “FXCore – Assemble + Run in memory” option. 
+
+Make sure the source file is selected in the Eclipse window, then _Run -> External Tools -> FXCore – Assemble + Run in memory_. 
+
+The usual tool chain will be run, then the assembler will load the program into the attached FXCore and execute it. Note the messages in the _Console_ window:
+
+![image](https://github.com/user-attachments/assets/c5643c0e-54f9-43cb-998e-55eac22c601e)
+
+The assembler will keep the program running in the FXCore until a key is pressed in the _Console_ window. To end the program, click anywhere in the _Console_ window and press RETURN. The assembler will close the connection to the FXCore (which will then resume running the program currently selected by the hardware):
+
+![image](https://github.com/user-attachments/assets/5744206a-6794-494c-94de-8ed1b3dba678)
+
+## Assemble + Program
+
+This will run the tool chain and then instruct the assembler to save the assembled program into one of 16 possible program locations in the FXCore chip. 
+
+To save a program into an FXCore program location, _Run -> External Tools -> FXCore – Assemble + Program_.
+
+A dialog will be displayed to ask which of the 16 memory locations (0-15) are to be used. Enter a number between 0 and 15:
+
+![image](https://github.com/user-attachments/assets/c8c4b198-a221-421c-af98-b461fb49845a)
+
+Click OK and the tool chain will be run and the selected memory location will be updated with the newly assembled program:
+
+![image](https://github.com/user-attachments/assets/badfb98f-2b02-4a96-bb7a-de252a6c2863)
+
+The assembler terminates after the programming is complete.
 
 
