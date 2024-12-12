@@ -54,7 +54,7 @@ With the FXCore content type selected, add the following file associations by cl
 
 Click “Apply and Close” to save the new content type and associations.
 
-== Step 2: Associate File Type to Generic Editor
+## Step 2: Associate File Type to Generic Editor
 Now tell Eclipse to use the _Generic Editor_ for all FXCore files.
 
 Navigate to _Window -> Preferences -> General -> Editors -> File Associations_
@@ -77,7 +77,7 @@ Repeat the above steps for all 5 file types.
 
 When all file types have been added and their default editors set to _Generic Editor_ click _Apply and Close_ to save the changes.
 
-== Step 3: Customize the Generic Editor
+## Step 3: Customize the Generic Editor
 These steps will configure the Generic Editor to recognize the syntax (“grammar”) of FXCore assembly code including FXCoreMP macros and TOON statements. Once the grammar is understood by the editor, a “theme” is used to color various parts of the syntax to make the code more readable. The FXCoreMP project supplies two themes to choose from, one which is very similar to the Notepad++ coloring supplied by the FXCore toolset, and another that more closely resembles common coloring themes used in other Eclipse editors (e.g. Java code). You can use whichever you prefer, and you can modify them to your own preferences.
 
 Navigate to _Window -> Preferences -> TextMate -> Grammar_
@@ -110,7 +110,7 @@ Note that due to a (bug or limitation) of Eclipse, the preview on the Theme page
 
 Click “Apply and Close” to save the grammar and theme settings.
 
-== Step 4: Assembler Integration
+## Step 4: Assembler Integration
 
 In this step we will configure some menus to run (“launch”) the FXCoreMP macro processor and assembler. In Eclipse terminology the FXCore tools are _External Tools_ and are configured separately from built-in language tools like Java.
 
@@ -165,7 +165,7 @@ You will need to make the same changes in all 3 FXCore launch configurations (th
 
 Use of these launch menu items is described in the **Using Eclipse** section below.
 
-== Step 5: Keep Grammar and Theme Files
+## Step 5: Keep Grammar and Theme Files
 This is not an installation step, but a reminder that the configuration of the grammar and color themes done in the prior steps simply instructs Eclipse to load those from the files that were specified. Every time Eclipse is started it will expect to find those files in the same place, so do not move or rename those files.
 
 Unlike the grammar and themes, the launch configurations were “imported” meaning they were copied into the Eclipse internal configuration files and the `.launch` files are no longer needed after being imported.
