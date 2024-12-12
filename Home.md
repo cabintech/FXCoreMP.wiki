@@ -5,7 +5,7 @@ This project implements 3 major tools to enhance [FXCore DSP](https://www.experi
 This is a macro-substitution language for the FXCore DSP assembler similar to
 how the C/C++ preprocessor adds macro capabilities to C and C++ language files. Before the development
 of this processor, an attempt was made to leverage the C preprocessor for this purpose. Shortcomings of that
-approach inspired the creation of this preprocessor specifically designed for the FXCore assembly language. See the [Macro Processor Introduction](Macro-Language-Introduction) page for more details.
+approach inspired the creation of this preprocessor specifically designed for the FXCore assembly language. See the [Macro Language Introduction](Macro-Language-Introduction) page for more details.
 
 ## TOON Alternative Assembler Syntax
 TOON (Target Of Operations Notation) is an alternative assembler language syntax that is more expressive, simplifies common operations, and makes it easier to understand the sequence of operations and branching that makes up an FXCore program. The TOON syntax can be freely mixed with FXCore assembler syntax and can greatly increase the readability and intuitive understanding of FXCore assembler source code. See the [TOON](TOON-Alternative-Assembler-Syntax) page for details.
