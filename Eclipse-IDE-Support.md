@@ -44,4 +44,64 @@ With the FXCore content type selected, add the following file associations by cl
 * `*.fxo`
 * `*.toon`
 
+![image](https://github.com/user-attachments/assets/e64a335c-f17a-4728-a467-8125b52ca60c)
+
+Click “Apply and Close” to save the new content type and associations.
+
+== Step 2: Associate File Type to Generic Editor
+Now tell Eclipse to use the _Generic Editor_ for all FXCore files.
+
+Navigate to _Window -> Preferences -> General -> Editors -> File Associations_
+
+**(Repeat the following for all 5 file types)** 
+
+Click the “Add…” button to add a new file type:
+
+![image](https://github.com/user-attachments/assets/173b2832-bfb1-4e78-b919-7549eeaf8059)
+
+Enter the file type as a pattern, the same as was done in the Content Type configuration:
+
+![image](https://github.com/user-attachments/assets/1317f6ae-1eb2-4ba7-9db2-8f4621b673e2)
+
+Click OK and notice that Eclipse automatically associated 2 editors to the type (because the FXCore content type is a subtype of “Text” which has 2 editors). The 2 editors are shown in the _Associated Editors_ section of the dialog. Select the **Generic Code Editor** and click the _Default_ button so that this editor will be used to open files of this type. The Generic Editor will move to the top of the list:
+
+![image](https://github.com/user-attachments/assets/11936f09-352b-4035-b51d-d2bf66bccc20)
+
+Repeat the above steps for all 5 file types.
+
+When all file types have been added and their default editors set to _Generic Editor_ click _Apply and Close_ to save the changes.
+
+== Step 3: Customize the Generic Editor
+These steps will configure the Generic Editor to recognize the syntax (“grammar”) of FXCore assembly code including FXCoreMP macros and TOON statements. Once the grammar is understood by the editor, a “theme” is used to color various parts of the syntax to make the code more readable. The FXCoreMP project supplies two themes to choose from, one which is very similar to the Notepad++ coloring supplied by the FXCore toolset, and another that more closely resembles common coloring themes used in other Eclipse editors (e.g. Java code). You can use whichever you prefer, and you can modify them to your own preferences.
+
+Navigate to _Window -> Preferences -> TextMate -> Grammar_
+
+Click the _Add…_ button and then _Browse Flesystem..._ to select the `FXCore.tmLanguage` grammar file from the `/eclipse` directory of this repo. Note the Name, Scope, and File types fields get filled in on the grammar file dialog:
+
+![image](https://github.com/user-attachments/assets/42122e8a-73f5-4700-aa77-ee7497fb0b1f)
+
+Click _Finish_ to complete the import of the FXCore grammar definition.
+
+Now we add the **theme** to color the FXCore syntax in the Generic Editor.
+
+Navigate to the _Theme_ section of the _TextMate_ preferences:
+
+![image](https://github.com/user-attachments/assets/0b060563-5a0e-4a3c-a812-3c654df01885)
+
+Click the _Add..._ button and select one of the `.css` files from the `/eclipse` subdirectory of this repo, e.g. one of:
+* `FXCore-NPP-TextMate-Theme.css`
+* `FXCore-TextMate-Theme.css`
+
+The first file (`...-NPP-...`) emulates the coloring of Notepad++, the second file is more typical Eclipse syntax colors, similar to the Eclipse Java editor.
+
+The FXCore theme is now shown in the list of TextMate themes:
+
+![image](https://github.com/user-attachments/assets/5a3f1610-8a5e-4f18-a0a2-bfcee7184a1a)
+
+Note that due to a (bug or limitation) of Eclipse, the preview on the Theme page will not work, but you can switch back to the Grammar page, select the `source.fx.core` grammar and type or paste some FXCore assembly code into the preview window to see the syntax coloring:
+
+
+
+
+
 
