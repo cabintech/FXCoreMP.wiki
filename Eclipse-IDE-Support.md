@@ -24,10 +24,21 @@ You can use any of the Eclipse IDE packages for FXCore development (Eclipse for 
 ## Step 1: Configure Content Types
 Eclipse contains many editors for different types of files. This step will associate FXCore files with the editor that (in a later step) will be customized to understand FXCore assembly language syntax. 
 
-Navigate to _Window -> Preferences -> General -> Content Types_
+Navigate to _Window -> Preferences -> General -> Content Types_. 
 Expand the **Text** node and then click **Add Child**:
 ![image](https://github.com/user-attachments/assets/99fc4843-ce86-4857-8e59-299a582c6065)
 
 Give the new content type the name “FXCore” and click OK.
+![image](https://github.com/user-attachments/assets/d3e1d5c6-efe2-413f-95de-1db3747185a4)
+
+Notice the FXCore content type now appears under the Text node:
+![image](https://github.com/user-attachments/assets/3129d30f-84f1-4316-b301-876c3278ce98)
+
+With the FXCore content type selected, add the following file associations by clicking the “Add…” button in the File Associations section. Add them one at a time until all the following are in the associations list:
+* `*.fxc`
+* `*.fxc-mp`
+* `*.fxm`
+* `*.fxo`
+* `*.toon`
 
 
