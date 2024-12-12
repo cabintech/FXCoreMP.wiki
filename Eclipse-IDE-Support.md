@@ -12,7 +12,7 @@ When completed, Eclipse support for FXCore development consists of the following
 * Recognition of FXCore assembler source file types `*.fxc`, `*.fxc-mp`, `*.fxm`, `*.fxo`, and `*.toon`.
 * Syntax coloring of FXCore assembler code including macro statements and TOON syntax.
 * Start/end bracket highlighting for `{...}` , `(...)` , and `[...]`
-* Quick launching of the toolchain to run the assembler
+* Quick launching of the toolchain to run the assembler (and optionally run or program a USB attached FXCore)
 * Viewing of toolchain output directly in the Console window of Eclipse
 * Build artifacts are created in a /bin directory of the project so the source directory does not get cluttered with intermediate files and simplifies version control with tools like GitHub.
 
