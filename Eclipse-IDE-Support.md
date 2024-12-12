@@ -173,9 +173,43 @@ Unlike the grammar and themes, the launch configurations were “imported” mea
 
 # Using Eclipse for FXCore Development
 
-If you are already familiar with Eclipse most of this will be obvious to you. The configuration steps above have setup a default editor with syntax coloring for FXCore assembler files and has defines some launch configurations for running the assembler in 3 different ways. You may need to modify the launch configurations depending on where files are installed on your system.
+The best way to understand how to use Eclipse for FXCore development is to walk through creating a sample Eclipse project, create a sample FXCore program, and then run the tool chain to assemble that code and produce a HEX file (or directly load into an attached FXCore device).
 
-## Using Launch Configurations
+## Create a New Eclipse Project
 
+Navigate to _File -> New -> Project..._
+
+In the list of project types select _General -> Project_ and click _Next_.
+
+![image](https://github.com/user-attachments/assets/cfe923be-de1e-415a-8b61-fb0f10535978)
+
+Enter a project name such as `FXCTest` and click _Finish_ to create the new project. It will now appear in the _Project Explorer_ pane of Eclipse.
+
+Right-click on the FXCTest project and select _New -> File_
+
+The File dialog will have the FXCTest project selected as the location for the new file. Enter a file name such as `SamplePgm.fxc` (note the filename must end in `.fxc` for it to be recognized by Eclipse as an FXCore assembler file).
+
+The new file appears in the Project Explorer under the FXCTest project, and the editor window is opened on the new (empty) file.
+Notice that the icon for the new file looks like the one shown (a document with braces). This verifies that Eclipse has opened the file with the _Generic Editor_ as required for FXCore syntax support.
+
+![image](https://github.com/user-attachments/assets/56ce46bb-7926-4445-b2d5-d2c8f331ec6e)
+
+Copy and paste the following code into the editor window: [SamplePgm.fxc](https://github.com/cabintech/FXCoreMP/blob/main/test/SamplePgm.fxc)
+
+Notice the syntax coloring (comments are in green, assembler directives are purple, etc.).
+
+![image](https://github.com/user-attachments/assets/98877c67-187b-48b1-b001-30f856782693)
+
+## Assemble the Sample Program
+
+Before running the assembler, verify that the _Console_ view is visible in one of the Eclipse window panes (tab groups). Depending on the arrangement of panes in the Eclipse window there may or may not be a _Console_ tab. This is where the assembler message will be shown so you will want that tab available. If there is no _Console_ tab visible, use the Window -> Show View -> Console option to show a console tab. You can drag/drop it between panes to place it where you want. This is our preferred view layout. Notice the _Console_ tab in the lower right pane. The only views you need for FXCore development are _Project Explorer_ and _Console_. The rest are optional and you may or may not find them useful depending on your development needs.
+
+![image](https://github.com/user-attachments/assets/645b58cc-8037-4a8b-afdf-13276b03d6f0)
+
+To run the assembler, click anywhere in the SamplePgm source code (this ensures that the source file is the currently selected resource). Then select _Run -> External Tools -> FXCore – Assemble Only_. You can also use the convenient _External Tools_ pulldown menu 
+![image](https://github.com/user-attachments/assets/6c78a683-d3fa-458a-abe2-4c0bcca97a82)
+ from the toolbar at the top. 
+The _Console_ view will show the messages produced by all the tools in the chain (macro expander, TOON processor, FXCore preprocessosr, and FXCore assembler).
+Also notice that a /bin directory was created in the project folder. All the files created by the tool chain are placed in this directory.
 
 
