@@ -1,13 +1,13 @@
-## [Macro Language Introduction](Macro-Language-Introduction)
+### [Macro Language Introduction](Macro-Language-Introduction)
 
-[Macro Language Usage](Macro-Language-Usage)
+### [Macro Language Usage](Macro-Language-Usage)
 
-[Example Macros](Example-Macros)
+### [Example Macros](Example-Macros)
 
-[TOON Alternative Syntax](https://github.com/cabintech/FXCoreMP/wiki/TOON-Alternative-Assembler-Syntax)
+### [TOON Alternative Syntax](https://github.com/cabintech/FXCoreMP/wiki/TOON-Alternative-Assembler-Syntax)
 
-[TOON Syntax Reference](Toon-Syntax-Reference)
+### [TOON Syntax Reference](Toon-Syntax-Reference)
 
-[Eclipse IDE Support](Eclipse-IDE-Support)
+### [Eclipse IDE Support](Eclipse-IDE-Support)
 
-[Installation](Installation)
+### [Installation](Installation)
