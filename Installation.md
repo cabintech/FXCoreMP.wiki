@@ -1,5 +1,6 @@
 <!-- TOC start (generated with https://github.com/derlin/bitdowntoc) -->
 
+- [FXCoreMP ZIP File Installation](#fxcoremp-zip-file-installation)
 - [Configuring the Macro/TOON Processor](#configuring-the-macrotoon-processor)
    * [Java Installation](#java-installation)
    * [Macro/TOON Processor Configuration](#macrotoon-processor-configuration)
@@ -15,6 +16,7 @@
    * [Step 5: Keep Grammar and Theme Files](#step-5-keep-grammar-and-theme-files)
 
 <!-- TOC end -->
+# FXCoreMP ZIP File Installation
 
 The FXCoreMP tools enhance the function of the FXCore assembler tools supplied by Experimental Noize. It is required
 that those base assembler tools be installed before installing and configuring FXCoreMP. Verify that the assembler
