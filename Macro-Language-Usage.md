@@ -1,3 +1,23 @@
+**Content**
+- [Overview](#overview)
+- [Macro Definitions](#macro-definitions)
+   * [Inline Macro Definitions](#inline-macro-definitions)
+   * [Multi-Line Macro Definitions](#multi-line-macro-definitions)
+   * [Macro Argument In/Out Indicators](#macro-argument-inout-indicators)
+   * [Virtual Macro Arguments](#virtual-macro-arguments)
+      + [${:unique}](#unique)
+      + [${:sourcefile}](#sourcefile)
+      + [${:sourcefile_root}](#sourcefile_root)
+      + [${:outputfile}](#outputfile)
+- [Macro Invocation (Evaluation) <a id="macro-invocation"></a>](#macro-invocation-evaluation)
+   * [Positional and Named Argument Values <a id="named-args"></a>](#positional-and-named-argument-values)
+- [SET/IF Conditional Processing](#setif-conditional-processing)
+- [INCLUDE Statement](#include-statement)
+- [Limitations](#limitations)
+
+<!-- TOC end -->
+
+# Overview
 
 FXCoreMP reads an FXCore assembler source file (usually named "*.fxc") and writes an output file which is
 a modified version of the input. Modifications are made by the processing of macro statements in the source
