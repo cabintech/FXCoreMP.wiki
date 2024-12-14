@@ -2,7 +2,7 @@ __TOC__
 
 = Download and Unzip =
 
-![image](https://github.com/user-attachments/assets/56d4c55b-ec17-477c-8770-2f154c0f9d8a)
+[[image:https://github.com/user-attachments/assets/56d4c55b-ec17-477c-8770-2f154c0f9d8a]]
 
 
 The FXCoreMP tools enhance the function of the FXCore assembler tools supplied by Experimental Noize. It is required
