@@ -1,6 +1,6 @@
-### [Home]()
+### [Home](https://github.com/cabintech/FXCoreMP/wiki)
 
-### [Macro Language Introduction](https://github.com/cabintech/FXCoreMP/wiki)
+### [Macro Language Introduction]
 
 ### [Macro Language Usage](Macro-Language-Usage)
 
