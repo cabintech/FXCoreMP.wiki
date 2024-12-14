@@ -1,5 +1,7 @@
 __TOC__
 
+= Download and Unzip =
+
 The FXCoreMP tools enhance the function of the FXCore assembler tools supplied by Experimental Noize. It is required
 that those base assembler tools be installed before installing and configuring FXCoreMP. Verify that the assembler
 tools are working before proceeding with this installation.
@@ -7,7 +9,7 @@ tools are working before proceeding with this installation.
 Installing the FXCoreMP tools begins with unzipping the `install.zip` file found on the latest release page into an
 empty directory. This will unpack several files and subdirectories that are used in the following configuration steps.
 
-== Configuring the Macro/TOON Processor ==
+= Configuring the Macro/TOON Processor =
 
 In general the macro (and TOON) processor is used as part of a sequence of tools (the "tool chain") to completely assemble
 source code into a HEX file suitable for loading into the FXCore. The tool chain consists of several programs
@@ -32,7 +34,7 @@ it should be possible to run it on any platform that supports Java including Win
 The following sections describe how to install the Java runtime environment, FXCoreMP, and modify the
 assembler scripts to run FXCoreMP as the first step in the tool chain.
 
-## Java Installation
+== Java Installation ==
 
 The FXCoreMP program is written in Java and requires a Java runtime to be installed. Any Java version 17 or above
 should work (see the [OpenJDK site](https://jdk.java.net/) for current Java version downloads for most platforms).
@@ -46,7 +48,7 @@ Java(TM) SE Runtime Environment (build 18+36-2087)
 Java HotSpot(TM) 64-Bit Server VM (build 18+36-2087, mixed mode, sharing)
 ```
 
-## Macro/TOON Processor Configuration
+== Macro/TOON Processor Configuration ==
 
 The macro and TOON processor is fully contained in a single JAR file (FXCoreMP.jar). Several Windows CMD files are provided
 to run it, or it can be invoked as part of the tool chain (recommended) from the assemble.cmd script supplied with the Experimental Noize tools.
@@ -92,7 +94,7 @@ To run this in a tool chain and detect failures, the TOON translator will set a 
 - `2` Syntax error in the input file
 - `3` An unexpected failure
 
-## Notepad++ Syntax Highlighting for Macros and TOON
+== Notepad++ Syntax Highlighting for Macros and TOON ==
 
 The [FXCore assembler tools from Experimental Noize](https://www.experimentalnoize.com/product_FXCore.php) include configuration files for Notepad++ on Windows for editing assembler files. The configuration files
 supply syntax highlighting instructions for the editor. This project includes an updated configuration file `notepadpp/FXCoreAsmUDL.xml` which adds
@@ -103,7 +105,7 @@ syntax highlighting support for macros and TOON statements. This XML file should
 * TOON conditional branching expression operators (e.g. `>=0`) are colored red
 * TOON `IF` and `GOTO` keywords, and the `=` assignment operator are colored red
 
-## Update Command Line Build Tools
+== Update Command Line Build Tools ==
 
 You can modify the FXCore `assemble.cmd` script (part of the FXCore tools distribution) to run the macro processor as the first step. The lines that have
 been added or modified are noted in the comments: 
