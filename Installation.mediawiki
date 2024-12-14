@@ -61,7 +61,7 @@ to run it, or it can be invoked as part of the tool chain (recommended) from the
 
 The following
 Windows .CMD scripts are provided in the root directory of the install ZIP:
-* `macro <input-file> <output-file>` This runs the macro processor followed by the TOON processor on the given input file. The
+* <code>macro <input-file> <output-file></code> This runs the macro processor followed by the TOON processor on the given input file. The
 final resulting source code is written to the output file. 
 * `toon2asm <input-file> <output-file>` This translates any TOON statements in the input file to FXCore assembler statements in the output
 file. Any line that is not a TOON statement is passed to the output file unchanged.
