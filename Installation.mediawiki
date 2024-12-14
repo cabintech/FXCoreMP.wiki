@@ -6,7 +6,7 @@ The FXCoreMP tools enhance the function of the FXCore assembler tools supplied b
 that those base assembler tools be installed before installing and configuring FXCoreMP. Verify that the assembler
 tools are working before proceeding with this installation.
 
-Installing the FXCoreMP tools begins with unzipping the `install.zip` file found on the latest release page into an
+Installing the FXCoreMP tools begins with unzipping the <code>install.zip</code> file found on the latest release page into an
 empty directory. This will unpack several files and subdirectories that are used in the following configuration steps.
 
 = Configuring the Macro/TOON Processor =
@@ -44,7 +44,7 @@ assembler scripts to run FXCoreMP as the first step in the tool chain.
 
 The FXCoreMP program is written in Java and requires a Java runtime to be installed. Any Java version 17 or above
 should work (see the [OpenJDK site](https://jdk.java.net/) for current Java version downloads for most platforms).
-To verify your Java installation run the command `java --version` from a command line. If the command is not
+To verify your Java installation run the command <code>java --version</code> from a command line. If the command is not
 found you need to add it to your PATH or install Java on your system. If it is found, verify the version is at least 17. For example:
 
 <pre>
@@ -61,13 +61,13 @@ to run it, or it can be invoked as part of the tool chain (recommended) from the
 
 The following
 Windows .CMD scripts are provided in the root directory of the install ZIP:
-* <pre>macro <input-file> <output-file></pre> This runs the macro processor followed by the TOON processor on the given input file. The final resulting source code is written to the output file. 
-* `toon2asm <input-file> <output-file>` This translates any TOON statements in the input file to FXCore assembler statements in the output
+* <code>macro <input-file> <output-file></code> This runs the macro processor followed by the TOON processor on the given input file. The final resulting source code is written to the output file. 
+* <code>toon2asm <input-file> <output-file></code> This translates any TOON statements in the input file to FXCore assembler statements in the output
 file. Any line that is not a TOON statement is passed to the output file unchanged.
-* `asm2toon <input-file> <output-file>` This runs the TOON translator in "reverse" mode. It translates any FXCore assembler statements
+* <code>asm2toon <input-file> <output-file></code> This runs the TOON translator in "reverse" mode. It translates any FXCore assembler statements
 in the input file to equivalent TOON statements in the output file. Any input line that has no TOON translation or is otherwise not 
 recognized is passed to the output unchanged.
-* `fxcoremp-assemble <args>` This script runs the complete tool chain of macro processor, TOON processor, FXCore preprocessor, and FXCore assembler. The result is a HEX file ready for programming the FXCore. See the comments in the script for the list of arguments. This script is similar to that provided in the FXCore toolset, but places all build files in a /bin directory so the source directory remains unmodified. This can be helpful when using a source management system like `git` because you can easily exclude the entire /bin directory from version control. This is the preferred way to run the tool chain if using the [Eclipse IDE](Eclipse-IDE-Support) for development.
+* <code>fxcoremp-assemble <args></code> This script runs the complete tool chain of macro processor, TOON processor, FXCore preprocessor, and FXCore assembler. The result is a HEX file ready for programming the FXCore. See the comments in the script for the list of arguments. This script is similar to that provided in the FXCore toolset, but places all build files in a /bin directory so the source directory remains unmodified. This can be helpful when using a source management system like <code>git</code> because you can easily exclude the entire /bin directory from version control. This is the preferred way to run the tool chain if using the [Eclipse IDE](Eclipse-IDE-Support) for development.
 
 Example:
 <pre>
@@ -79,43 +79,43 @@ FXCoreMP processing completed (macros, toon [TOON-->ASM])
   Output lines:       214 (C:\temp\MyPgm.fxc-mp)
 </pre>
 
-If file names do not include a path, the current directory is assumed. For all the above commands it is recommended that the file names be enclosed in double quotes `"`. 
+If file names do not include a path, the current directory is assumed. For all the above commands it is recommended that the file names be enclosed in double quotes <code>"</code>. 
 
 It is also possible to directly invoke the program without a script. This invocation may be preferred when integrating into an existing toolchain. 
-```
+<pre>
 java -jar FXCoreMP.jar "input-file" "output-file" --nomacro --notoon --annotate --reversetoon --debug=info
-```
-The `--` arguments are optional:
-* `--nomacro` Do not run the macro processor. If not specified, macro processing is run.
-* `--notoon` Do not run the TOON processor. If not specified, TOON processing is run.
-* `--reversetoon` This options runs a reverse-toon translation, that is, it reads in FXCore assembler statements and writes out equivalent TOON statements. This can be used to quickly convert existing assembler programs into the TOON format without manual recoding. 
-* `--debug=info` Causes the program to output a summary of the translation when it completes, otherwise there is no console output unless an error occurs. 
+</pre>
+The <code>--</code> arguments are optional:
+* <code>--nomacro</code> Do not run the macro processor. If not specified, macro processing is run.
+* <code>--notoon</code> Do not run the TOON processor. If not specified, TOON processing is run.
+* <code>--reversetoon</code> This options runs a reverse-toon translation, that is, it reads in FXCore assembler statements and writes out equivalent TOON statements. This can be used to quickly convert existing assembler programs into the TOON format without manual recoding. 
+* <code>--debug=info</code> Causes the program to output a summary of the translation when it completes, otherwise there is no console output unless an error occurs. 
 
 If no options are specified, the macro processor is run first, followed by the TOON processor to produce assembler-ready source. Nothing is written to the console.
 
 To run this in a tool chain and detect failures, the TOON translator will set a process exit code as follows:
-- `0` No errors, output file has been written
-- `1` Input files are not specified or not found
-- `2` Syntax error in the input file
-- `3` An unexpected failure
+- <code>0</code> No errors, output file has been written
+- <code>1</code> Input files are not specified or not found
+- <code>2</code> Syntax error in the input file
+- <code>3</code> An unexpected failure
 
 == Notepad++ Syntax Highlighting for Macros and TOON ==
 
 The [FXCore assembler tools from Experimental Noize](https://www.experimentalnoize.com/product_FXCore.php) include configuration files for Notepad++ on Windows for editing assembler files. The configuration files
-supply syntax highlighting instructions for the editor. This project includes an updated configuration file `notepadpp/FXCoreAsmUDL.xml` which adds
-syntax highlighting support for macros and TOON statements. This XML file should be copied into the FXCore tools `userDefinedLangs' subdirectory and replaces the one supplied by Experimental Noize. This allows Notepad++ to properly syntax color TOON and macro statements:
+supply syntax highlighting instructions for the editor. This project includes an updated configuration file <code>notepadpp/FXCoreAsmUDL.xml</code> which adds
+syntax highlighting support for macros and TOON statements. This XML file should be copied into the FXCore tools <code>userDefinedLangs</code> subdirectory and replaces the one supplied by Experimental Noize. This allows Notepad++ to properly syntax color TOON and macro statements:
 * $macro and $endmacro are colored brown and can be collapsed with +/- markers in the left gutter of the editor
-* Macro argument substitutions in the body of a macro definition (e.g. `${argname}`) are italicized 
-* Macro invocations (e.g. `$MYMACRO(a, b,c)` are colored violet
-* TOON conditional branching expression operators (e.g. `>=0`) are colored red
-* TOON `IF` and `GOTO` keywords, and the `=` assignment operator are colored red
+* Macro argument substitutions in the body of a macro definition (e.g. <code>${argname}</code>) are italicized 
+* Macro invocations (e.g. <code>$MYMACRO(a, b,c)</code> are colored violet
+* TOON conditional branching expression operators (e.g. <code>>=0</code>) are colored red
+* TOON <code>IF</code> and <code>GOTO</code> keywords, and the <code>=</code> assignment operator are colored red
 
 == Update Command Line Build Tools ==
 
-You can modify the FXCore `assemble.cmd` script (part of the FXCore tools distribution) to run the macro processor as the first step. The lines that have
+You can modify the FXCore <code>assemble.cmd</code> script (part of the FXCore tools distribution) to run the macro processor as the first step. The lines that have
 been added or modified are noted in the comments: 
 
-```winbatch
+<pre>
 @rem passed order is: full_current_path current_directory name_part preproc_library_path assembler_directive assembler_directive
 @echo off
 rem if old .fxo exists delete it
@@ -153,7 +153,7 @@ if not %errorlevel% EQU 0 (
 		pause
 	)
 )
-```
+</pre>
 = Eclipse IDE Configuration =
 
 The FXCoreMP project contains a number of Eclipse configuration files to support FXCore programing in the Eclipse IDE (Integrated Development Environment). Installing these configuration files into Eclipse is described in the following sections. It is highly recommended to use a current version of Eclipse (2024.5 or later) as support for these configurations was significantly improved. These instructions will assume a fresh Eclipse install, but this can also be done on a existing installation (adding FXCore support will not disturb any Eclipse support for other languages). These steps are shown on Windows, but should work on any OS supported by Eclipse.
@@ -182,12 +182,12 @@ Notice the FXCore content type now appears under the Text node:
 ![image](https://github.com/user-attachments/assets/3129d30f-84f1-4316-b301-876c3278ce98)
 
 With the FXCore content type selected, add the following file associations by clicking the _Add..._ button in the File Associations section. Add them one at a time until all the following are in the associations list:
-* `*.fxc`
-* `*.fxc-mp`
-* `*.fxm`
-* `*.fxo`
-* `*.lst`
-* `*.toon`
+* <code>*.fxc</code>
+* <code>*.fxc-mp</code>
+* <code>*.fxm</code>
+* <code>*.fxo</code>
+* <code>*.lst</code>
+* <code>*.toon</code>
 
 ![image](https://github.com/user-attachments/assets/e64a335c-f17a-4728-a467-8125b52ca60c)
 
@@ -221,7 +221,7 @@ These steps will configure the Generic Editor to recognize the syntax (“gramma
 
 Navigate to _Window -> Preferences -> TextMate -> Grammar_
 
-Click the _Add…_ button and then _Browse Flesystem..._ to select the `FXCore.tmLanguage` grammar file from the `/eclipse` directory of this repo. Note the Name, Scope, and File types fields get filled in on the grammar file dialog:
+Click the _Add…_ button and then _Browse Flesystem..._ to select the <code>FXCore.tmLanguage</code> grammar file from the <code>/eclipse</code> directory of this repo. Note the Name, Scope, and File types fields get filled in on the grammar file dialog:
 
 ![image](https://github.com/user-attachments/assets/42122e8a-73f5-4700-aa77-ee7497fb0b1f)
 
@@ -233,17 +233,17 @@ Navigate to the _Theme_ section of the _TextMate_ preferences:
 
 ![image](https://github.com/user-attachments/assets/0b060563-5a0e-4a3c-a812-3c654df01885)
 
-Click the _Add..._ button and select one of the `.css` files from the `/eclipse` subdirectory of this repo, e.g. one of:
-* `FXCore-NPP-TextMate-Theme.css`
-* `FXCore-TextMate-Theme.css`
+Click the _Add..._ button and select one of the <code>.css</code> files from the <code>/eclipse</code> subdirectory of this repo, e.g. one of:
+* <code>FXCore-NPP-TextMate-Theme.css</code>
+* <code>FXCore-TextMate-Theme.css</code>
 
-The first file (`...-NPP-...`) emulates the coloring of Notepad++, the second file is more typical Eclipse syntax colors, similar to the Eclipse Java editor.
+The first file (<code>...-NPP-...</code>) emulates the coloring of Notepad++, the second file is more typical Eclipse syntax colors, similar to the Eclipse Java editor.
 
 The FXCore theme is now shown in the list of TextMate themes:
 
 ![image](https://github.com/user-attachments/assets/5a3f1610-8a5e-4f18-a0a2-bfcee7184a1a)
 
-Note that due to a (bug or limitation) of Eclipse, the preview on the Theme page will not work, but you can switch back to the Grammar page, select the `source.fx.core` grammar and type or paste some FXCore assembly code into the preview window to see the syntax coloring:
+Note that due to a (bug or limitation) of Eclipse, the preview on the Theme page will not work, but you can switch back to the Grammar page, select the <code>source.fx.core</code> grammar and type or paste some FXCore assembly code into the preview window to see the syntax coloring:
 
 ![image](https://github.com/user-attachments/assets/4181489d-2765-4d3d-9113-cf53aabcc897)
 
@@ -253,11 +253,11 @@ Click “Apply and Close” to save the grammar and theme settings.
 
 In this step we will configure some menus to run (“launch”) the FXCoreMP macro processor and assembler. In Eclipse terminology the FXCore tools are _External Tools_ and are configured separately from built-in language tools like Java.
 
-The FXCoreMP repo has Eclipse `*.launch` files that can be imported to automatically configure the proper external tools run configurations. These are configured to run the `build/assemble.cmd` file which in turn runs each step of the process (macro/TOON processor, FXCore preprocessor, and finally the FXCore assembler).
+The FXCoreMP repo has Eclipse <code>*.launch</code> files that can be imported to automatically configure the proper external tools run configurations. These are configured to run the <code>build/assemble.cmd</code> file which in turn runs each step of the process (macro/TOON processor, FXCore preprocessor, and finally the FXCore assembler).
 
 Navigate to _File -> Import -> Run/Debug -> Launch Configurations_. 
 
-Click _Next >_ and then _Browse_ to and locate the `/eclipse` directory of this repo. This selects the directory that contains the `.launch` files. The directory name will appear with a checkbox next to it in the _Import Launch Configurations_ dialog:
+Click _Next >_ and then _Browse_ to and locate the <code>/eclipse</code> directory of this repo. This selects the directory that contains the <code>.launch</code> files. The directory name will appear with a checkbox next to it in the _Import Launch Configurations_ dialog:
 
 ![image](https://github.com/user-attachments/assets/5ec28ca9-3c4c-4e56-8f7a-fc3a57c5bdc2)
 
@@ -288,13 +288,13 @@ Verify the favorites list by again selecting the pulldown arrow on the _External
 ![image](https://github.com/user-attachments/assets/0c3d5373-a837-4a45-8730-83ff41de085e)
 
 === Modify Launch Configurations ===
-The provided `.launch` files make some assumptions about project and directory names. It is likely you will need to update them to work on your specific system.
+The provided <code>.launch</code> files make some assumptions about project and directory names. It is likely you will need to update them to work on your specific system.
 
 From the _External Tools_ pulldown toolbar icon ![image](https://github.com/user-attachments/assets/6c78a683-d3fa-458a-abe2-4c0bcca97a82), select _External Tools Configuration..._:
 
 ![image](https://github.com/user-attachments/assets/880a177d-0bdf-4c5e-bdac-831b9cca891e)
 
-The external tools launch configuration dialog will be shown. You many need to update file system directory names in the _Location_ and _Working Directory_ fields. You many need to update those fields for your specific project names or directory locations. Note that the _Location_ must resolve to the full path and name of the `assemble.cmd` file as supplied in the /build directory of this repo.
+The external tools launch configuration dialog will be shown. You many need to update file system directory names in the _Location_ and _Working Directory_ fields. You many need to update those fields for your specific project names or directory locations. Note that the _Location_ must resolve to the full path and name of the <code>assemble.cmd</code> file as supplied in the /build directory of this repo.
 
 ![image](https://github.com/user-attachments/assets/8810590c-ccfa-4e83-961a-db91f2d3fb54)
 
@@ -305,4 +305,4 @@ Use of these launch menu items is described in the **Using Eclipse** section bel
 == Step 5: Keep Grammar and Theme Files ==
 This is not an installation step, but a reminder that the configuration of the grammar and color themes done in the prior steps simply instructs Eclipse to load those from the files that were specified. Every time Eclipse is started it will expect to find those files in the same place, so do not move or rename those files.
 
-Unlike the grammar and themes, the launch configurations were “imported” meaning they were copied into the Eclipse internal configuration files and the `.launch` files are no longer needed after being imported.
+Unlike the grammar and themes, the launch configurations were “imported” meaning they were copied into the Eclipse internal configuration files and the <code>.launch</code> files are no longer needed after being imported.
