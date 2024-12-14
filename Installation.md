@@ -1,19 +1,26 @@
-# Installation and Usage
+The FXCoreMP tools enhance the function of the FXCore assembler tools supplied by Experimental Noize. It is required
+that those base assembler tools be installed before installing and configuring FXCoreMP. Verify that the assembler
+tools are working before proceeding with this installation.
 
-In general the macro processor is used as part of a sequence of tools (the "tool chain") to completely assemble
+Installing the FXCoreMP tools begins with unzipping the `install.zip` file found on the latest release page into an
+empty directory. This will unpack several files and subdirectories that are used in the following configuration steps.
+
+= Configuring the Macro/TOON Processor
+
+In general the macro (and TOON) processor is used as part of a sequence of tools (the "tool chain") to completely assemble
 source code into a HEX file suitable for loading into the FXCore. The tool chain consists of several programs
 each of which takes an input file, performs some transformation on it, and writes an output file, which is then
 the input for the next program in the chain.
 
-It is recommended that the macro processor be the first tool in the chain as it allows macros to expand into
+It is recommended that the macro processor be the first tool in the chain as it allows macros (and TOON syntax statements) to expand into
 code that could use FXCore library functions. The sequence of tools to complete an assembly process is shown
-below. The file extensions shown are by convention and helps identify files that are built at each stage of
+below. The file extensions shown are only by convention but helps identify files that are built at each stage of
 the process. This can aid debugging assembler errors.
 
 | Step | Input File | Program | Output File |
 |------|------------|---------|-------------|
 | 1 | myfile.xfc | Text Editor<br>Notepad++ | myfile.xfc |
-| 2 | myfile.xfc | Macro Processor<br>FXCoreMP | myfile.xfc-mp |
+| 2 | myfile.xfc | Macro+TOON Processor<br>FXCoreMP | myfile.xfc-mp |
 | 3 | myfile.xfc-mp | FXCore Preprocessor<br>FXCorePreProc | myfile.fxo |
 | 4 | myfile.fxo | Assembler<br>FXCoreCmdAsm | myfile.hex |
 
@@ -37,47 +44,42 @@ Java(TM) SE Runtime Environment (build 18+36-2087)
 Java HotSpot(TM) 64-Bit Server VM (build 18+36-2087, mixed mode, sharing)
 ```
 
-## FXCoreMP Installation
+## Macro/TOON Processor Configuration
 
-FXCoreMP is fully contained in a single JAR file. Download the latest FXCoreMP.jar file from 
-the [repository release page](/cabintech/FXCoreMP/releases) into the FXCore tools directory that
-contain the FXCore executables (FXCoreCmdAsm, FXCorePreroc, etc). You may also choose to download
-the sample Windows .CMD files from the release page. You do not need to download the source zip/tar files.
+The macro and TOON processor is fully contained in a single JAR file (FXCoreMP.jar). Several Windows CMD files are provided
+to run it, or it can be invoked as part of the tool chain (recommended) from the assemble.cmd script supplied with the Experimental Noize tools.
 
-## Using FXCoreMP
-
-The FXCoreMP program can be invoked from the command line or by using shell script (.cmd file on Windows for example). The following
-Windows .CMD scripts are provided in the /build directory of the repository:
+The following
+Windows .CMD scripts are provided in the root directory of the install ZIP:
 * `macro <input-file> <output-file>` This runs the macro processor followed by the TOON processor on the given input file. The
 final resulting source code is written to the output file. 
 * `toon2asm <input-file> <output-file>` This translates any TOON statements in the input file to FXCore assembler statements in the output
 file. Any line that is not a TOON statement is passed to the output file unchanged.
-* `asm2toon <input-file> <output-file>` This run the TOON translator in "reverse" mode. It translates any FXCore assembler statements
+* `asm2toon <input-file> <output-file>` This runs the TOON translator in "reverse" mode. It translates any FXCore assembler statements
 in the input file to equivalent TOON statements in the output file. Any input line that has no TOON translation or is otherwise not 
 recognized is passed to the output unchanged.
-* `assemble <args>` This script runs the complete tool chain of macro processor, TOON processor, FXCore preprocessor, and FXCore assembler. The result is a HEX file ready for programming the FXCore. See the comments in the script for the list of arguments. This script is similar to that provided in the FXCore toolset, but places all build files in a /bin directory so the source directory remains unmodified. This can be helpful when using a source management system like `git` because you can easily exclude the entire /bin directory from version control.
+* `fxcoremp-assemble <args>` This script runs the complete tool chain of macro processor, TOON processor, FXCore preprocessor, and FXCore assembler. The result is a HEX file ready for programming the FXCore. See the comments in the script for the list of arguments. This script is similar to that provided in the FXCore toolset, but places all build files in a /bin directory so the source directory remains unmodified. This can be helpful when using a source management system like `git` because you can easily exclude the entire /bin directory from version control. This is the preferred way to run the tool chain if using the [Eclipse IDE](Eclipse-IDE-Support) for development.
 
 Example:
 <pre>
-C:\temp>macro "ToonToAsmTest.fxc" "output.fxc"
+C:\temp>macro "MyPgm.fxc" "MyPgm.fxc-mp"
 FXCoreMP processing completed (macros, toon [TOON-->ASM])
   Errors:             0
   Included files:     0
   Macro definitions:  2
-  Output lines:       214 (C:\temp\output.fxc)
+  Output lines:       214 (C:\temp\MyPgm.fxc-mp)
 </pre>
 
 If file names do not include a path, the current directory is assumed. For all the above commands it is recommended that the file names be enclosed in double quotes `"`. 
 
-It is also possible to directly invoke the program without a script. This invocation may be preferred when integrating FXCoreMP into a toolchain. 
+It is also possible to directly invoke the program without a script. This invocation may be preferred when integrating into an existing toolchain. 
 ```
 java -jar FXCoreMP.jar "input-file" "output-file" --nomacro --notoon --annotate --reversetoon --debug=info
 ```
 The `--` arguments are optional:
 * `--nomacro` Do not run the macro processor. If not specified, macro processing is run.
 * `--notoon` Do not run the TOON processor. If not specified, TOON processing is run.
-* `--reversetoon` This options runs a reverse-toon translation, that is, it reads in FXCore assembler statements and writes out equivalent TOON statements. This can be used to quickly convert existing assembler programs into the TOON format without manual recoding. This option cannot be used
-with the `--macro` option.
+* `--reversetoon` This options runs a reverse-toon translation, that is, it reads in FXCore assembler statements and writes out equivalent TOON statements. This can be used to quickly convert existing assembler programs into the TOON format without manual recoding. 
 * `--debug=info` Causes the program to output a summary of the translation when it completes, otherwise there is no console output unless an error occurs. 
 
 If no options are specified, the macro processor is run first, followed by the TOON processor to produce assembler-ready source. Nothing is written to the console.
@@ -88,11 +90,11 @@ To run this in a tool chain and detect failures, the TOON translator will set a 
 - `2` Syntax error in the input file
 - `3` An unexpected failure
 
-## Notepad++ Syntax Highlighting
+## Notepad++ Syntax Highlighting for Macros and TOON
 
 The [FXCore assembler tools from Experimental Noize](https://www.experimentalnoize.com/product_FXCore.php) include configuration files for Notepad++ on Windows for editing assembler files. The configuration files
-supply syntax highlighting instructions for the editor. This project's release files include an updated configuration file `FXCoreAsmUDL.xml` which adds
-syntax highlighting support for macros and TOON statements. The XML file should be copied into the FXCore tools `userDefinedLangs' subdirectory and replaces the one supplied by Experimental Noize. This allows Notepad++ to properly syntax color TOON and macro statements:
+supply syntax highlighting instructions for the editor. This project includes an updated configuration file `notepadpp/FXCoreAsmUDL.xml` which adds
+syntax highlighting support for macros and TOON statements. This XML file should be copied into the FXCore tools `userDefinedLangs' subdirectory and replaces the one supplied by Experimental Noize. This allows Notepad++ to properly syntax color TOON and macro statements:
 * $macro and $endmacro are colored brown and can be collapsed with +/- markers in the left gutter of the editor
 * Macro argument substitutions in the body of a macro definition (e.g. `${argname}`) are italicized 
 * Macro invocations (e.g. `$MYMACRO(a, b,c)` are colored violet
@@ -103,6 +105,8 @@ syntax highlighting support for macros and TOON statements. The XML file should 
 
 You can modify the FXCore "assemble.cmd" script (part of the FXCore tools distribution) to run the macro processor as the first step. The lines that have
 been added or modified are noted in the comments: 
+
+<code style="color:red:>abd in red</code>
 
 ```winbatch
 @rem passed order is: full_current_path current_directory name_part preproc_library_path assembler_directive assembler_directive
