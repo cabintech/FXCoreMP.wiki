@@ -151,7 +151,9 @@ if not %errorlevel% EQU 0 (
 ```
 = Eclipse IDE Configuration =
 
-intro here
+The FXCoreMP project contains a number of Eclipse configuration files to support FXCore programing in the Eclipse IDE (Integrated Development Environment). Installing these configuration files into Eclipse is described in the following sections. It is highly recommended to use a current version of Eclipse (2024.5 or later) as support for these configurations was significantly improved. These instructions will assume a fresh Eclipse install, but this can also be done on a existing installation (adding FXCore support will not disturb any Eclipse support for other languages). These steps are shown on Windows, but should work on any OS supported by Eclipse.
+
+See the [Eclipse Support](Eclipse-IDE-Support) page for instructions on how to use Eclipse for FXCore development.
 
 == Step 0: Install Eclipse ==
 Download and install the most recent stable version of Eclipse from [https://www.eclipse.org/downloads/packages/installer](https://www.eclipse.org/downloads/packages/installer).
