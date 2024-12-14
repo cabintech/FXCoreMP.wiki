@@ -171,7 +171,7 @@ Eclipse contains many editors for different types of files. This step will assoc
 Navigate to _Window -> Preferences -> General -> Content Types_. 
 Expand the **Text** node and then click **Add Child**:
 
-[[/user-attachments/assets/99fc4843-ce86-4857-8e59-299a582c6065]]
+[[user-attachments/assets/99fc4843-ce86-4857-8e59-299a582c6065]]
 
 Give the new content type the name “FXCore” and click OK.
 
