@@ -106,7 +106,7 @@ syntax highlighting support for macros and TOON statements. This XML file should
 You can modify the FXCore "assemble.cmd" script (part of the FXCore tools distribution) to run the macro processor as the first step. The lines that have
 been added or modified are noted in the comments: 
 
-<code style="color:red:>abd in red</code>
+<code style="color:red">abd in red</code>
 
 ```winbatch
 @rem passed order is: full_current_path current_directory name_part preproc_library_path assembler_directive assembler_directive
