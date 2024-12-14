@@ -145,18 +145,18 @@ if not %errorlevel% EQU 0 (
 	)
 )
 ```
-= Eclipse IDE Configuration =
+# Eclipse IDE Configuration
 
 The FXCoreMP project contains a number of Eclipse configuration files to support FXCore programing in the Eclipse IDE (Integrated Development Environment). Installing these configuration files into Eclipse is described in the following sections. It is highly recommended to use a current version of Eclipse (2024.5 or later) as support for these configurations was significantly improved. These instructions will assume a fresh Eclipse install, but this can also be done on a existing installation (adding FXCore support will not disturb any Eclipse support for other languages). These steps are shown on Windows, but should work on any OS supported by Eclipse.
 
 See the [Eclipse Support](Eclipse-IDE-Support) page for instructions on how to use Eclipse for FXCore development.
 
-== Step 0: Install Eclipse ==
+## Step 0: Install Eclipse
 Download and install the most recent stable version of Eclipse from [https://www.eclipse.org/downloads/packages/installer](https://www.eclipse.org/downloads/packages/installer).
 
 You can use any of the Eclipse IDE packages for FXCore development (Eclipse for Java, Eclipse for C++, etc). Once installed launch Eclipse and select a directory for the Eclipse workspace.
 
-== Step 1: Configure Content Types ==
+## Step 1: Configure Content Types
 Eclipse contains many editors for different types of files. This step will associate FXCore files with the editor that (in a later step) will be customized to understand FXCore assembly language syntax. 
 
 Navigate to _Window -> Preferences -> General -> Content Types_. 
@@ -184,7 +184,7 @@ With the FXCore content type selected, add the following file associations by cl
 
 Click “Apply and Close” to save the new content type and associations.
 
-== Step 2: Associate File Type to Generic Editor ==
+## Step 2: Associate File Type to Generic Editor
 Now tell Eclipse to use the _Generic Editor_ for all FXCore files.
 
 Navigate to _Window -> Preferences -> General -> Editors -> File Associations_
@@ -207,7 +207,7 @@ Repeat the above steps for all 6 file types.
 
 When all file types have been added and their default editors set to _Generic Editor_ click _Apply and Close_ to save the changes.
 
-== Step 3: Customize the Generic Editor ==
+## Step 3: Customize the Generic Editor
 These steps will configure the Generic Editor to recognize the syntax (“grammar”) of FXCore assembly code including FXCoreMP macros and TOON statements. Once the grammar is understood by the editor, a “theme” is used to color various parts of the syntax to make the code more readable. The FXCoreMP project supplies two themes to choose from, one which is very similar to the Notepad++ coloring supplied by the FXCore toolset, and another that more closely resembles common coloring themes used in other Eclipse editors (e.g. Java code). You can use whichever you prefer, and you can modify them to your own preferences.
 
 Navigate to _Window -> Preferences -> TextMate -> Grammar_
@@ -240,7 +240,7 @@ Note that due to a (bug or limitation) of Eclipse, the preview on the Theme page
 
 Click “Apply and Close” to save the grammar and theme settings.
 
-== Step 4: Assembler Integration ==
+## Step 4: Assembler Integration
 
 In this step we will configure some menus to run (“launch”) the FXCoreMP macro processor and assembler. In Eclipse terminology the FXCore tools are _External Tools_ and are configured separately from built-in language tools like Java.
 
@@ -278,7 +278,7 @@ Verify the favorites list by again selecting the pulldown arrow on the _External
 
 ![image](https://github.com/user-attachments/assets/0c3d5373-a837-4a45-8730-83ff41de085e)
 
-=== Modify Launch Configurations ===
+### Modify Launch Configurations
 The provided <code>.launch</code> files make some assumptions about project and directory names. It is likely you will need to update them to work on your specific system.
 
 From the _External Tools_ pulldown toolbar icon ![image](https://github.com/user-attachments/assets/6c78a683-d3fa-458a-abe2-4c0bcca97a82), select _External Tools Configuration..._:
@@ -293,7 +293,7 @@ You will need to make the same changes in all 3 FXCore launch configurations (th
 
 Use of these launch menu items is described in the **Using Eclipse** section below.
 
-== Step 5: Keep Grammar and Theme Files ==
+## Step 5: Keep Grammar and Theme Files
 This is not an installation step, but a reminder that the configuration of the grammar and color themes done in the prior steps simply instructs Eclipse to load those from the files that were specified. Every time Eclipse is started it will expect to find those files in the same place, so do not move or rename those files.
 
 Unlike the grammar and themes, the launch configurations were “imported” meaning they were copied into the Eclipse internal configuration files and the <code>.launch</code> files are no longer needed after being imported.
