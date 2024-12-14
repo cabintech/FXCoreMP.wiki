@@ -1,3 +1,13 @@
+**Content**
+<!-- TOC start (generated with https://github.com/derlin/bitdowntoc) -->
+
+- [Overview](#overview)
+- [When FXCoreMP?](#when-fxcoremp)
+   * [.EQU or inline macro?](#equ-or-inline-macro)
+
+<!-- TOC end -->
+
+# Overview
 *FXCoreMP* was created to make some FXCore programming tasks easier. The FXCore preprocessor and assembler
 supplied by [Experimental Noize](https://www.experimentalnoize.com/product_FXCore.php) have a lot of useful 
 features, but to some degree they are oriented around
@@ -42,7 +52,7 @@ with the FXCore toolset or assembler language. Since the FXCore assembler syntax
 and line-oriented, it was not difficult to implement a macro language on top of it without
 elaborate parsing and still preserve the functionality of the FXCore preprocessor (library functions).
 
-## When FXCoreMP?
+# When FXCoreMP?
 
 There is some overlap in function between the FXCore preprocessor and it's library functions, the
 assembler and it's .equ statement, and FXCoreMP macros. All of them can do some form of 
@@ -66,7 +76,7 @@ programmers.
 in on the command line or from `$set` statements. This makes it easy to support different build
 scenarios (debug/test/prod) or control inclusion of optional features or experimental code.
 
-### .EQU or inline macro?
+## .EQU or inline macro?
 
 For simple substitution, FXCoreMP inline macros and the FXCore assembler `.equ` statements differ in the syntax
 and in how/when the substitution is done. The assembler `.equ` statement can evaluate
