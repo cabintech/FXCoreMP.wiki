@@ -21,12 +21,15 @@ code that could use FXCore library functions. The sequence of tools to complete 
 below. The file extensions shown are only by convention but helps identify files that are built at each stage of
 the process. This can aid debugging assembler errors.
 
-| Step | Input File | Program | Output File |
-|------|------------|---------|-------------|
-| 1 | myfile.xfc | Text Editor<br>Notepad++ | myfile.xfc |
-| 2 | myfile.xfc | Macro+TOON Processor<br>FXCoreMP | myfile.xfc-mp |
-| 3 | myfile.xfc-mp | FXCore Preprocessor<br>FXCorePreProc | myfile.fxo |
-| 4 | myfile.fxo | Assembler<br>FXCoreCmdAsm | myfile.hex |
+{|
+|-
+! Step !! Input File !! Program !! Output File
+|-
+| 1 || myfile.xfc || Text Editor<br>Notepad++ || myfile.xfc
+| 2 || myfile.xfc || Macro+TOON Processor<br>FXCoreMP || myfile.xfc-mp
+| 3 || myfile.xfc-mp || FXCore Preprocessor<br>FXCorePreProc || myfile.fxo
+| 4 || myfile.fxo || Assembler<br>FXCoreCmdAsm || myfile.hex 
+|}
 
 At this time FXCoreMP has been tested only on Windows. Since there is nothing inherently platform specific about it,
 it should be possible to run it on any platform that supports Java including Windows, MacOS, and Linux.
