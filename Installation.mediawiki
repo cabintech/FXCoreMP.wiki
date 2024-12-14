@@ -101,7 +101,7 @@ To run this in a tool chain and detect failures, the TOON translator will set a 
 
 == Notepad++ Syntax Highlighting for Macros and TOON ==
 
-The [FXCore assembler tools from Experimental Noize](https://www.experimentalnoize.com/product_FXCore.php) include configuration files for Notepad++ on Windows for editing assembler files. The configuration files
+The [https://www.experimentalnoize.com/product_FXCore.php FXCore assembler tools from Experimental Noize] include configuration files for Notepad++ on Windows for editing assembler files. The configuration files
 supply syntax highlighting instructions for the editor. This project includes an updated configuration file <code>notepadpp/FXCoreAsmUDL.xml</code> which adds
 syntax highlighting support for macros and TOON statements. This XML file should be copied into the FXCore tools <code>userDefinedLangs</code> subdirectory and replaces the one supplied by Experimental Noize. This allows Notepad++ to properly syntax color TOON and macro statements:
 * $macro and $endmacro are colored brown and can be collapsed with +/- markers in the left gutter of the editor
@@ -158,10 +158,10 @@ if not %errorlevel% EQU 0 (
 
 The FXCoreMP project contains a number of Eclipse configuration files to support FXCore programing in the Eclipse IDE (Integrated Development Environment). Installing these configuration files into Eclipse is described in the following sections. It is highly recommended to use a current version of Eclipse (2024.5 or later) as support for these configurations was significantly improved. These instructions will assume a fresh Eclipse install, but this can also be done on a existing installation (adding FXCore support will not disturb any Eclipse support for other languages). These steps are shown on Windows, but should work on any OS supported by Eclipse.
 
-See the [Eclipse Support](Eclipse-IDE-Support) page for instructions on how to use Eclipse for FXCore development.
+See the [[Eclipse IDE Support]] page for instructions on how to use Eclipse for FXCore development.
 
 == Step 0: Install Eclipse ==
-Download and install the most recent stable version of Eclipse from [https://www.eclipse.org/downloads/packages/installer](https://www.eclipse.org/downloads/packages/installer).
+Download and install the most recent stable version of Eclipse from https://www.eclipse.org/downloads/packages/installer .
 
 You can use any of the Eclipse IDE packages for FXCore development (Eclipse for Java, Eclipse for C++, etc). Once installed launch Eclipse and select a directory for the Eclipse workspace.
 
