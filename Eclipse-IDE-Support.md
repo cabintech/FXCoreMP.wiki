@@ -1,3 +1,16 @@
+<!-- TOC start (generated with https://github.com/derlin/bitdowntoc) -->
+
+- [Introduction](#introduction)
+- [Using Eclipse for FXCore Development](#using-eclipse-for-fxcore-development)
+   * [Create a New Eclipse Project](#create-a-new-eclipse-project)
+   * [Assemble the Sample Program](#assemble-the-sample-program)
+   * [Assemble + Run](#assemble-run)
+   * [Assemble + Program](#assemble-program)
+
+<!-- TOC end -->
+
+# Introduction
+
 The FXCore tooling comes with some customizations for the Notepad++ Windows editor (syntax coloring and launching the assembler). This is useful but Notepad++ is not a full software development environment. This section describes support for writing FXCore assembler code in the [Eclipse IDE](https://eclipseide.org/). There are many advantages to using a full IDE (Eclipse) over a customized editor (Notepad++). Just a few features we find particularly useful in our development of FXCore code:
 * Everything is visible in one window including source code, directories and files, output from the assembler, etc.
 * Eclipse is available on multiple platforms including Windows, MacOS, and Linux.
@@ -15,9 +28,6 @@ When completed, Eclipse support for FXCore development consists of the following
 * Quick launching of the toolchain to run the assembler (and optionally run or program a USB attached FXCore)
 * Viewing of toolchain output directly in the Console window of Eclipse
 * Build artifacts are created in a /bin directory of the project so the source directory does not get cluttered with intermediate files and simplifies version control with tools like GitHub.
-
-# Installation
-
 
 # Using Eclipse for FXCore Development
 
