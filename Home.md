@@ -1,5 +1,5 @@
 # FXCoreMP
-This project implements 3 major tools to enhance [FXCore DSP](https://www.experimentalnoize.com/product_FXCore.php) assembler development. Each of these tools can be used independently or together.
+This project implements 3 major tools to enhance [FXCore DSP](https://www.experimentalnoize.com/product_FXCore.php) assembler development. Each of these tools can be used independently or together. See the [[Installation]] page for downloading, installing, and configuration instructions for all the tools.
 
 ## FXCore Macro Processor
 This is a macro-substitution language for the FXCore DSP assembler similar to
