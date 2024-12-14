@@ -1,5 +1,3 @@
-__TOC__
-
 The FXCoreMP tools enhance the function of the FXCore assembler tools supplied by Experimental Noize. It is required
 that those base assembler tools be installed before installing and configuring FXCoreMP. Verify that the assembler
 tools are working before proceeding with this installation.
