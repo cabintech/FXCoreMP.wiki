@@ -15,13 +15,13 @@ The FXCore tooling comes with some customizations for the Notepad++ Windows edit
 * Everything is visible in one window including source code, directories and files, output from the assembler, etc.
 * Eclipse is available on multiple platforms including Windows, MacOS, and Linux.
 * Eclipse organizes code into projects to easily navigate and see all the related source files in one view.
-* Eclipse has out-of-the-box integration with popular version control systems like Git, GitHub, CVS, and others. This simplifies and automates backup and versioning of source files.
+* Eclipse has out-of-the-box integration with popular version control systems like Git, CVS, and others. This simplifies backup and versioning of source files.
 * Running the assembler is smoother with output visible in the IDE itself. No additional window is opened.
 * Eclipse has an entire ecosystem of plugins and support tools for software development tasks.
 
-The FXCoreMP repo contains a number of Eclipse configuration files to support FXCore programing in the /eclipse directory. Installing them is described in the following sections. It is highly recommended to use a current version of Eclipse (2024.5 or later) as support for these configurations was significantly improved. These instructions will assume a fresh Eclipse install, but this can also be done on a existing installation (adding FXCore support will not disturb any Eclipse support for other languages). These steps are shown on Windows, but should work on any OS supported by Eclipse.
+FXCoreMP contains a number of Eclipse configuration files to support FXCore programing (see the [[Installation]] page for installation and configuration instructions).
 
-When completed, Eclipse support for FXCore development consists of the following features:
+Eclipse support for FXCore development consists of the following features:
 * Recognition of FXCore assembler source file types `*.fxc`, `*.fxc-mp`, `*.fxm`, `*.fxo`, and `*.toon`.
 * Syntax coloring of FXCore assembler code including macro statements and TOON syntax.
 * Start/end bracket highlighting for `{...}` , `(...)` , and `[...]`
