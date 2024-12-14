@@ -7,7 +7,7 @@ tools are working before proceeding with this installation.
 Installing the FXCoreMP tools begins with unzipping the `install.zip` file found on the latest release page into an
 empty directory. This will unpack several files and subdirectories that are used in the following configuration steps.
 
-= Configuring the Macro/TOON Processor
+* Configuring the Macro/TOON Processor
 
 In general the macro (and TOON) processor is used as part of a sequence of tools (the "tool chain") to completely assemble
 source code into a HEX file suitable for loading into the FXCore. The tool chain consists of several programs
