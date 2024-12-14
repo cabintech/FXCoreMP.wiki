@@ -5,8 +5,8 @@
 - [Using Eclipse for FXCore Development](#using-eclipse-for-fxcore-development)
    * [Create a New Eclipse Project](#create-a-new-eclipse-project)
    * [Assemble the Sample Program](#assemble-the-sample-program)
-   * [Assemble + Run](#assemble-run)
-   * [Assemble + Program](#assemble-program)
+   * [Assemble and Run](#assemble-and-run)
+   * [Assemble and Program](#assemble-and-program)
 
 <!-- TOC end -->
 
@@ -81,7 +81,7 @@ A number of files files of interest are created in the `/bin` directory, some ar
 
 There are two additional ways to run the assembler in Eclipse. These require that an FXCore chip be connected to the computer running Eclipse via a USB connection (see the [FXCore ICP]( https://cabintechglobal.com/fxcore-icp) (In Circuit Programmer) device for details).
 
-## Assemble + Run
+## Assemble and Run
 Instead of (just) producing a HEX file, the assembler can load the assembled program into an attached FXCore memory and run it. This is the “FXCore – Assemble + Run in memory” option. 
 
 Make sure the source file is selected in the Eclipse window, then _Run -> External Tools -> FXCore – Assemble + Run in memory_. 
@@ -94,7 +94,7 @@ The assembler will keep the program running in the FXCore until a key is pressed
 
 ![image](https://github.com/user-attachments/assets/5744206a-6794-494c-94de-8ed1b3dba678)
 
-## Assemble + Program
+## Assemble and Program
 
 This will run the tool chain and then instruct the assembler to save the assembled program into one of 16 possible program locations in the FXCore chip. 
 
