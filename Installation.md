@@ -1,3 +1,21 @@
+<!-- TOC start (generated with https://github.com/derlin/bitdowntoc) -->
+
+- [Configuring the Macro/TOON Processor](#configuring-the-macrotoon-processor)
+   * [Java Installation](#java-installation)
+   * [Macro/TOON Processor Configuration](#macrotoon-processor-configuration)
+   * [Notepad++ Syntax Highlighting for Macros and TOON](#notepad-syntax-highlighting-for-macros-and-toon)
+   * [Update Command Line Build Tools](#update-command-line-build-tools)
+- [Eclipse IDE Configuration](#eclipse-ide-configuration)
+   * [Step 0: Install Eclipse](#step-0-install-eclipse)
+   * [Step 1: Configure Content Types](#step-1-configure-content-types)
+   * [Step 2: Associate File Type to Generic Editor](#step-2-associate-file-type-to-generic-editor)
+   * [Step 3: Customize the Generic Editor](#step-3-customize-the-generic-editor)
+   * [Step 4: Assembler Integration](#step-4-assembler-integration)
+      + [Modify Launch Configurations](#modify-launch-configurations)
+   * [Step 5: Keep Grammar and Theme Files](#step-5-keep-grammar-and-theme-files)
+
+<!-- TOC end -->
+
 The FXCoreMP tools enhance the function of the FXCore assembler tools supplied by Experimental Noize. It is required
 that those base assembler tools be installed before installing and configuring FXCoreMP. Verify that the assembler
 tools are working before proceeding with this installation.
