@@ -1,3 +1,23 @@
+**Content**
+<!-- TOC start (generated with https://github.com/derlin/bitdowntoc) -->
+
+- [Target Of Operations Notation (TOON)](#target-of-operations-notation-toon)
+   * [Target of an instruction](#target-of-an-instruction)
+   * [Readability of TOON statements](#readability-of-toon-statements)
+   * [Assignment statements](#assignment-statements)
+      + [Delay Memory Assignments](#delay-memory-assignments)
+      + [Memory Register Assignments](#memory-register-assignments)
+      + [64/32 Bit Assignments](#6432-bit-assignments)
+   * [32-Bit Math, Shift, Logic functions](#32-bit-math-shift-logic-functions)
+   * [64-Bit Summation Operations](#64-bit-summation-operations)
+   * [Branching](#branching)
+   * [Other Assembler Instructions](#other-assembler-instructions)
+   * [Code Generation](#code-generation)
+   * [Standalone execution](#standalone-execution)
+   * [Background](#background)
+
+<!-- TOC end -->
+
 # Target Of Operations Notation (TOON)
 
 The FXCoreMP macro processor enables an alternative assembler language syntax "TOON" that is more
@@ -58,6 +78,7 @@ more natural language form "R8 is XOR'ed with 0x0F and assigned to ACC32". This 
 more like a high level computer language and the operation and results can be fully
 understood without consulting the details of the <code>xor</code> machine instruction.
 
+> [!note]
 > The experienced FXCore programer will notice that the TOON statement appears to be
 > incorrect because it is using the <code>xor</code> instruction when the right-hand operand is an immediate (constant)
 > value - the <code>xori</code> instruction would be expected. The TOON processor analyizes the
@@ -65,15 +86,13 @@ understood without consulting the details of the <code>xor</code> machine instru
 > for the above assignment. See the [syntax reference](Toon-Syntax-Reference) for other instructions that can
 > be inferred.
 
-See [32-Bit Operations](#32-bit-math-shift-logic-functions) for more details on these types of TOON statements.
-
 The TOON processor will validate that the target of such operation assignment statements are valid
 for the operation being performed. E.g. the XOR operation can only target the
-32-bit accumulator, so if anything other then "acc32" appears as the target of that
+32-bit accumulator, so if anything other then `acc32` appears as the target of that
 instruction, an error will be flagged.
 
 Because many FXCore instructions (implicitly) target ACC32 it may seem tedious and
-unnecessary to write "acc32 =" over and over in the source code. It does however
+unnecessary to write `acc32 = ...` over and over in the source code. It does however
 allow many operations to be written in familiar programming assignment form and
 has many benefits for readability of the program source.
 
@@ -351,7 +370,7 @@ instructions, so the only allowed operators are:
 * <code><>0</code> or <code>!=0</code> The regsiter is not equal to zero
 * <code>>=0</code> The register is greater than or equal to zero
 * <code><0</code> The register is less than zero (e.g.negative)
-* <code>!=acc32.sign></code> The register does not have the same sign as ACC32
+* <code>!=acc32.sign</code> The register does not have the same sign as ACC32
   
 Note the operators are single glyphs (tokens) and must be space/tab separated from surrounding text. The following will not
 be understood by TOON and will cause an error to be flagged:
