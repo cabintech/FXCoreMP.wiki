@@ -34,7 +34,7 @@ Eclipse support for FXCore development consists of the following features:
 
 The best way to understand how to use Eclipse for FXCore development is to walk through creating a sample Eclipse project, create a sample FXCore program, and then run the tool chain to assemble that code and produce a HEX file (or directly load into an attached FXCore device).
 
-Note you will need to install and setup the Eclipse configuration files as detailed in see the [[Installation]] page before doing the following walk-through.
+Note you will need to install and setup the Eclipse configuration files as detailed in the [[Installation]] page before doing the following walk-through.
 
 ## Create a New Eclipse Project
 
