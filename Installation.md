@@ -233,7 +233,7 @@ These steps will configure the Generic Editor to recognize the syntax (“gramma
 
 Navigate to _Window -> Preferences -> TextMate -> Grammar_
 
-Click the _Add…_ button and then _Browse Flesystem..._ to select the <code>FXCore.tmLanguage</code> grammar file from the <code>/eclipse</code> directory of this repo. Note the Name, Scope, and File types fields get filled in on the grammar file dialog:
+Click the _Add…_ button and then _Browse Flesystem..._ to select the <code>FXCore.tmLanguage</code> grammar file from the <code>/eclipse</code> subdirectory of the FXCoreMP installation. Note the Name, Scope, and File types fields get filled in on the grammar file dialog:
 
 ![image](https://github.com/user-attachments/assets/42122e8a-73f5-4700-aa77-ee7497fb0b1f)
 
@@ -245,7 +245,7 @@ Navigate to the _Theme_ section of the _TextMate_ preferences:
 
 ![image](https://github.com/user-attachments/assets/0b060563-5a0e-4a3c-a812-3c654df01885)
 
-Click the _Add..._ button and select one of the <code>.css</code> files from the <code>/eclipse</code> subdirectory of this repo, e.g. one of:
+Click the _Add..._ button and select one of the <code>.css</code> files from the <code>/eclipse</code> subsubdirectory of the FXCoreMP installation directory, e.g. one of:
 * <code>FXCore-NPP-TextMate-Theme.css</code>
 * <code>FXCore-TextMate-Theme.css</code>
 
@@ -265,11 +265,11 @@ Click “Apply and Close” to save the grammar and theme settings.
 
 In this step we will configure some menus to run (“launch”) the FXCoreMP macro processor and assembler. In Eclipse terminology the FXCore tools are _External Tools_ and are configured separately from built-in language tools like Java.
 
-The FXCoreMP repo has Eclipse <code>*.launch</code> files that can be imported to automatically configure the proper external tools run configurations. These are configured to run the <code>build/assemble.cmd</code> file which in turn runs each step of the process (macro/TOON processor, FXCore preprocessor, and finally the FXCore assembler).
+The _eclipse_ subdirector of the FXCoreMP install directory has Eclipse <code>*.launch</code> files that can be imported to automatically configure the proper external tools run configurations. These are configured to run the <code>build/assemble.cmd</code> file which in turn runs each step of the process (macro/TOON processor, FXCore preprocessor, and finally the FXCore assembler).
 
 Navigate to _File -> Import -> Run/Debug -> Launch Configurations_. 
 
-Click _Next >_ and then _Browse_ to and locate the <code>/eclipse</code> directory of this repo. This selects the directory that contains the <code>.launch</code> files. The directory name will appear with a checkbox next to it in the _Import Launch Configurations_ dialog:
+Click _Next >_ and then _Browse_ to and locate the <code>/eclipse</code> subdirectory of the FXCoreMP install directory. This selects the directory that contains the <code>.launch</code> files. The directory name will appear with a checkbox next to it in the _Import Launch Configurations_ dialog:
 
 ![image](https://github.com/user-attachments/assets/5ec28ca9-3c4c-4e56-8f7a-fc3a57c5bdc2)
 
@@ -306,7 +306,7 @@ From the _External Tools_ pulldown toolbar icon ![image](https://github.com/user
 
 ![image](https://github.com/user-attachments/assets/880a177d-0bdf-4c5e-bdac-831b9cca891e)
 
-The external tools launch configuration dialog will be shown. You many need to update file system directory names in the _Location_ and _Working Directory_ fields. You many need to update those fields for your specific project names or directory locations. Note that the _Location_ must resolve to the full path and name of the <code>assemble.cmd</code> file as supplied in the /build directory of this repo.
+The external tools launch configuration dialog will be shown. You many need to update file system directory names in the _Location_ and _Working Directory_ fields. You many need to update those fields for your specific project names or directory locations. Note that the _Location_ must resolve to the full path and name of the <code>assemble.cmd</code> file as supplied in the /build subdirectory of the FXCoreMP installation directory.
 
 ![image](https://github.com/user-attachments/assets/8810590c-ccfa-4e83-961a-db91f2d3fb54)
 
