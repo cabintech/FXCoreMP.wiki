@@ -312,7 +312,7 @@ The external tools launch configuration dialog will be shown. You many need to u
 
 You will need to make the same changes in all 3 FXCore launch configurations (they are identical except for the last argument passed to the assembler).
 
-Use of these launch menu items is described in the [Using Eclipse](#using-eclipse-ide) page.
+Use of these launch menu items is described in the [Using Eclipse](Eclipse-IDE-Support#using-eclipse-for-fxcore-development) page.
 
 ## Step 5: Keep Grammar and Theme Files
 This is not an installation step, but a reminder that the configuration of the grammar and color themes done in the prior steps simply instructs Eclipse to load those from the files that were specified. Every time Eclipse is started it will expect to find those files in the same place, so do not move or rename those files.
