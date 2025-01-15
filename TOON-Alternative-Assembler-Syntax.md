@@ -255,7 +255,7 @@ generate a `wrdelx` instruction for this assigment. TOON supports all the FXCore
 addressing modes:
 * Immediate load <code>Rx = (addr)</code> or store <code>(addr) = Rx</code>
 * Indirect load <code>Rx = (Ry)</code> or store <code>(Rx) = Ry</code>
-* Absolute (no AGU) indirect load <code>Rx = @(Ry)</code> or store <code>@(Rx) = Ry</code>
+* Absolute (no AGU) indirect load <code>Rx = #(Ry)</code> or store <code>#(Rx) = Ry</code>
 ### Memory Register Assignments
 In addition to the simple assignment of memory registers to/from core registers, e.g.
 ```
