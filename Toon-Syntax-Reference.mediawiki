@@ -11,7 +11,7 @@ __TOC__
 * Some statements infer the proper mnemonic based on the types of the operands
 * Currently statement tokens must be space or tab separated, e.g. <code>if r6>=0 goto label</code> is not valid
 
-=== Register Based Copy Statements ===
+=== Register Based Assignment Statements ===
 {| class="wikitable" 
 ! Syntax !! Examples !! Notes !! Generated 
 
