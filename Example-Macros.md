@@ -1,5 +1,44 @@
 # FXCoreMP Sample Macros
 
+This example shows how the $_eval() function can be used to create a table in a series of memory registers (MRx) starting at an arbitrary base address. This can be useful when a macro is used in different programs that need to locate the table at different MR locations, or to create a series of tables in a single program at different MR locations. 
+
+This macro produces a table with 4 entries that divide the given value by 3, 6, 9, and 12.
+
+```
+$macro DIVIDER_TABLE(baseMRNum, value) ++
+.mreg	mr$_eval(${baseMRNum}+0)	${value}/3
+.mreg	mr$_eval(${baseMRNum}+1)	${value}/6
+.mreg	mr$_eval(${baseMRNum}+2)	${value}/9
+.mreg	mr$_eval(${baseMRNum}+3)	${value}/12
+$endmacro
+```
+For example, the following use of the macro:
+```
+.equ	DIV8_TABLE_BASE		40		; MR of first entry of 8/x table
+$DIVIDER_TABLE(DIV8_TABLE_BASE, 8)
+
+.equ	DIV32_TABLE_BASE	50		; MR of first entry of 32/x table
+$DIVIDER_TABLE(DIV32_TABLE_BASE, 32)
+
+```
+Would produce the following assembler code:
+```
+.equ	DIV8_TABLE_BASE		40		; MR of first entry of /8 table
+.mreg	mr40	8/3
+.mreg	mr41	8/6
+.mreg	mr42	8/9
+.mreg	mr43	8/12
+
+
+.equ	DIV32_TABLE_BASE	50		; MR of first entry of /32 table
+.mreg	mr50	32/3
+.mreg	mr51	32/6
+.mreg	mr52	32/9
+.mreg	mr53	32/12
+```
+
+***
+
 ```
 ; Copy a Special Function Register (SFR) to a Memory Register (MR)
 ; Uses ACC32
