@@ -32,6 +32,7 @@ The FXCoreMP macro language supports the following statements: <!-- https://www.
 |------------------------------------------------|------------------------|
 | Macro definition       | ```$macro <name>(argname1,argname2,...)```<br>```$endmacro``` |
 | Macro invocation       | ```$<name>(val1,val2,...)```<br>```$<name>(arg1=val1,arg2=val2,...)```  |
+| Expression evaluation  | ```$_eval(expression)```  |
 | Embed a file           | ```$include <filename>``` |
 | Set env value          | ```$set <envparm>=<value>```                           |
 | Conditional processing | ```$if (<envparm>=<value>)```<br>```$if (<envparm>!=<value>)```<br>```$endif```     |
