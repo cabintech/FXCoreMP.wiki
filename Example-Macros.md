@@ -122,7 +122,7 @@ ori		acc32, 0xFFFF
 subs	acc32, ${cr}	; Leaves result in acc32
 $endmacro
 ```
-## Example 11 - Multiple 16 Bit Numbers
+## Example 11 - Multiply Two 16 Bit Numbers
 ```
 ; ACC32 = Multiply the lower 16 bits of two core registers
 $macro MULT_16(cr1, cr2, crTemp) ++
