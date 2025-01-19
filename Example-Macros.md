@@ -1,5 +1,5 @@
 # FXCoreMP Sample Macros
-## Example 1
+## Example 1 - MR Table Generation With $_eval() Function
 This example shows how the $_eval() function can be used to create a table in a series of memory registers (MRx) starting at an arbitrary base address. This can be useful when a macro is used in different programs that need to locate the table at different MR locations, or to create a series of tables in a single program at different MR locations. 
 
 This macro produces a table with 4 entries that divide the given value by 3, 6, 9, and 12.
