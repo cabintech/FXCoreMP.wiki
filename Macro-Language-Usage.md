@@ -317,6 +317,43 @@ $COPY_SFR_TO_MR(mr<=>mr106, sfr<=TAPTEMPO)
 Using the named arguments and direction indicator features together
 helps makes the code more self-documenting and macro usage less error prone.
 
+# Builtin Macros
+
+## $_eval()
+The _eval() built-in macro can be used to evaluate mathematical constant expressions. Although the
+FXCore assembler can also evaluate expressions, it can only do so in specific places that expressions
+are allowed, such as .EQU statements. The FXCoreMP _eval() macro can evaluate and substitute an expression
+anywhere in the source code. This can be useful to construct source code from expression evaluation (for a 
+use case of this capability, see the first example in the _MR Table Generation_ example on the [Example Macros](Example-Macros) page).
+
+The _eval() macro takes a single argument which is the text of a math expression. The expression may use
+symbolic names defined by earlier .EQU statements, or macro substitutions. For example:
+```
+.equ       BASE_MR     40
+$macro     OFFSET      16
+
+.mreg      mr$_eval(BASE_MR + OFFSET + 0) 2.947
+.mreg      mr$_eval(BASE_MR + OFFSET + 1) 3.647
+.mreg      mr$_eval(BASE_MR + OFFSET + 2) 4.112
+```
+The above would generate the following assembler code:
+```
+.equ       BASE_MR     40
+.mreg      mr46        2.947
+.mreg      mr47        3.647
+.mreg      mr48        4.112
+```
+
+The expression text may include integer and decimal constants, all the usual operators (+,-,/,*,%,^), parenthesis to control evaluation order,
+and built-in functions including ABS(), FLOOR(), CEIL(), and others (see reference below). If it is desired to force the result to be an
+integer, the FLOOR() and CEIL() functions can be used. For example:
+```
+$_eval(FLOOR(48000/56))
+```
+evaluates to 857. Without the FLOOR() it would evaluate to 857.142857142857.
+
+For a complete reference of operators, functions and constants, see [EvalEx Project](https://ezylang.github.io/EvalEx/references/references.html).
+
 # SET/IF Conditional Processing
 
 The `$set` and `$if` statements (along with command-line parameters) allow for conditional inclusion/exclusion of
