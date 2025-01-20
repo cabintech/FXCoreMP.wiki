@@ -319,7 +319,10 @@ helps makes the code more self-documenting and macro usage less error prone.
 
 # Builtin Macros
 
-## $_eval()
+Built in macros can be invoked like any other macro by the use of "$" followed by the macro name.
+All build in macro names begin with an underscore to help distinguish them from your own macros.
+
+## _eval()
 The _eval() built-in macro can be used to evaluate mathematical constant expressions. Although the
 FXCore assembler can also evaluate expressions, it can only do so in specific places that expressions
 are allowed, such as .EQU statements. The FXCoreMP _eval() macro can evaluate and substitute an expression
@@ -332,16 +335,17 @@ symbolic names defined by earlier .EQU statements, or macro substitutions. For e
 .equ       BASE_MR     40
 $macro     OFFSET      16
 
-.mreg      mr$_eval(BASE_MR + OFFSET + 0) 2.947
-.mreg      mr$_eval(BASE_MR + OFFSET + 1) 3.647
-.mreg      mr$_eval(BASE_MR + OFFSET + 2) 4.112
+.mreg      mr$_eval(BASE_MR + $OFFSET + 0) 0.947
+.mreg      mr$_eval(BASE_MR + $OFFSET + 1) 0.647
+.mreg      mr$_eval(BASE_MR + $OFFSET + 2) 0.112
 ```
 The above would generate the following assembler code:
 ```
 .equ       BASE_MR     40
-.mreg      mr46        2.947
-.mreg      mr47        3.647
-.mreg      mr48        4.112
+
+.mreg      mr56 0.947
+.mreg      mr57 0.647
+.mreg      mr58 0.112
 ```
 
 The expression text may include integer and decimal constants, all the usual operators (+,-,/,*,%,^), parenthesis to control evaluation order,
