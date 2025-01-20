@@ -1,4 +1,5 @@
-**Content**
+<!-- TOC start (generated with https://github.com/derlin/bitdowntoc) -->
+
 - [Overview](#overview)
 - [Macro Definitions](#macro-definitions)
    * [Inline Macro Definitions](#inline-macro-definitions)
@@ -11,12 +12,16 @@
       + [${:outputfile}](#outputfile)
 - [Macro Invocation (Evaluation) <a id="macro-invocation"></a>](#macro-invocation-evaluation)
    * [Positional and Named Argument Values <a id="named-args"></a>](#positional-and-named-argument-values)
+- [Builtin Macros](#builtin-macros)
+   * [_eval()](#_eval)
 - [SET/IF Conditional Processing](#setif-conditional-processing)
 - [INCLUDE Statement](#include-statement)
 - [Limitations](#limitations)
 
 <!-- TOC end -->
 
+
+<!-- TOC --><a name="overview"></a>
 # Overview
 
 FXCoreMP reads an FXCore assembler source file (usually named "*.fxc") and writes an output file which is
@@ -39,6 +44,7 @@ The FXCoreMP macro language supports the following statements: <!-- https://www.
 
 Each of these are described in the following sections.
 
+<!-- TOC --><a name="macro-definitions"></a>
 # Macro Definitions
 A macro definition specifies the name of the macro, the number and names of any arguments, and 1 or more lines of macro text.
 A macro starts with `$macro`, followed by a name, optional arguments, and macro (substitution) text.
@@ -50,6 +56,7 @@ evaluating the macro text and substituting the arguments and (possibly) evaluati
 referred to as "macro expansion". Macros may be "nested" - e.g. the macro definition text may include invocations
 of other macros.
 
+<!-- TOC --><a name="inline-macro-definitions"></a>
 ## Inline Macro Definitions
 A simple macro with no arguments can be defined on a single line:
 ```
@@ -77,6 +84,7 @@ $macro MAKE_LABEL(prefix, name, postfix)  ${prefix}${name}${postfix}
 ```
 If this macro were invoked with the argument values "a", "b", and "c" the result would be "abc".
 
+<!-- TOC --><a name="multi-line-macro-definitions"></a>
 ## Multi-Line Macro Definitions
 
 A macro definition may define a *multi-line* (as opposed to *inline*) macro. A multi-line macro replaces the entire
@@ -92,6 +100,7 @@ sl       ${cr2},15          ; Move arg 2, not sure why 15 instead of 16 bits
 multrr   acc32,${crTemp}    ; acc32 = upper 32 bits of 64 bit result
 $endmacro
 ```
+<!-- TOC --><a name="macro-argument-inout-indicators"></a>
 ## Macro Argument In/Out Indicators
 
 A macro definition argument may optionally include a direction indicator. This indicates to the user of the
@@ -124,6 +133,7 @@ actual use of the arguments in the expanded macro.
 If a macro definition argument has no direction indicator, it is presumed to have no defined direction and
 may be used as an input, output, or both.
 
+<!-- TOC --><a name="virtual-macro-arguments"></a>
 ## Virtual Macro Arguments
 
 In addition to the arguments defined in the macro definition, all macros have access to a set
@@ -131,6 +141,7 @@ of 'virtual' arguments which use the same substitution syntax but are not explic
 on the macro invocation. These arguments provide access to special values created by the macro
 processor. Virtual macro argument names start with ":". Each is described below.
 
+<!-- TOC --><a name="unique"></a>
 ### ${:unique}
 This substitutes a unique numeric value for each *invocation* of a macro. If this
 appears more than once in a macro definition it will substitute the same value for each appearance. This 
@@ -170,18 +181,22 @@ clear that the delayMR is read by the macro, and also written by the macro. The 
 is noted as an input and is not written. The last argument is a temp working register and is
 noted as an output because its value will be altered by the macro.
 
+<!-- TOC --><a name="sourcefile"></a>
 ### ${:sourcefile}
 This substitutes the name of the source file where this macro definition was
 created. This is only the file name and does not include the path.
 
+<!-- TOC --><a name="sourcefile_root"></a>
 ### ${:sourcefile_root}
 This substitutes the name of root source file being processed (e.g. the
 first file on the command line). This is only the file name and does not include the path.
 
+<!-- TOC --><a name="outputfile"></a>
 ### ${:outputfile}
 This substitutes the name of the output file (e.g. the
 second file on the command line). This is only the file name and does not include the path.
 
+<!-- TOC --><a name="macro-invocation-evaluation"></a>
 # Macro Invocation (Evaluation) <a id="macro-invocation"></a>
 
 A macro invocation is indicated in the source text by a "$" character followed by the macro name, 
@@ -237,6 +252,7 @@ This will correctly substitute the PI macro expansion, followed by the letter "R
 ```
 3.14R
 ```
+<!-- TOC --><a name="positional-and-named-argument-values"></a>
 ## Positional and Named Argument Values <a id="named-args"></a>
 
 Macro argument values may be supplied in a positional or named format. Most common is the positional
@@ -317,11 +333,13 @@ $COPY_SFR_TO_MR(mr<=>mr106, sfr<=TAPTEMPO)
 Using the named arguments and direction indicator features together
 helps makes the code more self-documenting and macro usage less error prone.
 
+<!-- TOC --><a name="builtin-macros"></a>
 # Builtin Macros
 
 Built in macros can be invoked like any other macro by the use of "$" followed by the macro name.
 All build in macro names begin with an underscore to help distinguish them from your own macros.
 
+<!-- TOC --><a name="_eval"></a>
 ## _eval()
 The _eval() built-in macro can be used to evaluate mathematical constant expressions. Although the
 FXCore assembler can also evaluate expressions, it can only do so in specific places that expressions
@@ -358,6 +376,7 @@ evaluates to 857. Without the FLOOR() it would evaluate to 857.142857142857.
 
 For a complete reference of operators, functions and constants, see [EvalEx Project](https://ezylang.github.io/EvalEx/references/references.html).
 
+<!-- TOC --><a name="setif-conditional-processing"></a>
 # SET/IF Conditional Processing
 
 The `$set` and `$if` statements (along with command-line parameters) allow for conditional inclusion/exclusion of
@@ -420,6 +439,7 @@ will cause the macro to expand to the debug code, otherwise it will expand to a 
 
 Currently, nested `$if` statements are not supported.
 
+<!-- TOC --><a name="include-statement"></a>
 # INCLUDE Statement
 
 The `$include` statement is used to embed lines from an external file into the source file (similar to the
@@ -442,6 +462,7 @@ The file name is relative to the directory of the root source file being process
 specified as the first parameter of the command line). So if a plain file name is given with
 no path, it will be located in the same directory as the root source file.
 
+<!-- TOC --><a name="limitations"></a>
 # Limitations
 Some known limitations of the macro processor:
 
