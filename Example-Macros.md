@@ -169,11 +169,43 @@ multrr		acc32, ${crTemp}	; acc32 = upper 32 bits of 64 bit result
 $endmacro
 ```
 <!-- TOC --><a name="convert-msec-to-number-of-samples"></a>
-## Convert Msec to Number of Samples
+## Convert Msec to Number of Samples (At 48k)
 ```
 ; Convert msec to number (integral) number of delay samples, assuming 48kHz sample rate.
 $macro MS_TO_SAMPLES_48K(msec) ((${msec}/1000)/(1/48000))
 ```
+## Convert Msec to Number of Samples (At Current Sample Rate)
+```
+Convert (fixed constant) msec to samples based on current sampling rate. Unlike MS_TO_SAMPLES_48K
+this macro expands to executable code that accounts for the current sampling rate.
+The results are left in ACC32. 
+
+The msec arg must be a fixed constant (or constant expression) that evaluates to 
+less than 2048.
+```
+$macro MS_TO_SAMPLES(msec) ++
+
+r0.u	= $_eval(FLOOR((${msec})*12)) ; Samples assuming 12kHz
+
+acc32	= BOOTSTAT		
+acc32	= acc32 andi 3          ; Mask all but PLL (sampling rate) bits [1:0]
+acc32	= acc32 add -2          ; If PLL=2 then rate is 32k 
+if acc32 =0 goto _mts_k32       ; Special case, 32k is not a multiple of 12k
+
+acc32	= acc32 add 3           ; Get original PLL value plus 1, now a multiplier for 12k rate
+acc32	= acc32 sl 15           ; Do multiply in upper 16 bits
+acc32	= acc32 mult r0
+goto _mts_end
+
+_mts_k32: 
+acc32.u	= $_eval(FLOOR((${msec})*32)) ; Samples at 32k
+acc32	= acc32 sr 16
+
+_mts_end:
+$endmacro
+
+```
+
 <!-- TOC --><a name="encode-4-bytes-into-32-bit-word"></a>
 ## Encode 4 Bytes Into 32-Bit Word
 ```
