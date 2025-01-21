@@ -58,6 +58,13 @@ cpy_sc
 | <pre>wrdld</pre>
 
 |-
+| <pre>acc32 = 0</pre>
+| 
+<code>acc32 = 0</code>
+| Zero all bits of ACC32.
+| <pre>xor</pre>
+
+|-
 | 
 <pre>
 <cr> = ACC64.U</code>
