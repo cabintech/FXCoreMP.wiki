@@ -14,6 +14,9 @@
    * [Positional and Named Argument Values <a id="named-args"></a>](#positional-and-named-argument-values)
 - [Builtin Macros](#builtin-macros)
    * [_eval()](#_eval)
+      + [Math Expressions](#math-expressions)
+      + [String Expressions](#string-expressions)
+      + [Expression Reference Guide](#expression-reference-guide)
 - [SET/IF Conditional Processing](#setif-conditional-processing)
 - [INCLUDE Statement](#include-statement)
 - [Limitations](#limitations)
@@ -365,14 +368,18 @@ The above would generate the following assembler code:
 .mreg      mr57 0.647
 .mreg      mr58 0.112
 ```
-
-A math expression text may include integer and decimal constants, all the usual operators (+,-,/,*,%,^), parenthesis to control evaluation order,
-and built-in functions including ABS(), FLOOR(), CEIL(), and others (see reference below). If it is desired to force the result to be an
+<!-- TOC --><a name="math-expressions"></a>
+### Math Expressions
+Mathematical expression text may include integer and decimal constants, all the usual operators (+,-,/,*,%,^), parenthesis to control evaluation order,
+and built-in functions including ABS(), FLOOR(), CEIL(), trig functions, and others (see reference below). If it is desired to force the result to be an
 integer, the FLOOR() and CEIL() functions can be used. For example:
 ```
 $_eval(FLOOR(48000/56))
 ```
 evaluates to 857. Without the FLOOR() it would evaluate to 857.142857142857.
+
+<!-- TOC --><a name="string-expressions"></a>
+### String Expressions
 
 The expression can also be a string expression using functions such as IF(), STR_SUBSTRING(), STR_LEFT(), and other string
 testing and manipulation functions. This can be used to test and transform strings which can be particularly useful in macro
@@ -393,10 +400,11 @@ which will generate the following 2 assembler statements:
 .rn     mymask     mr120
 .mreg   mymask     0xFFFF0000
 ```
-But it may be desirable to allow the "mreg" argument to be specified in the "mrNNN" form, or just as the
-numeric "NNN" part, e.g. the following is a common pattern when the MR number is taken from a constant:
+But it may be desirable to allow the "mreg" argument to be specified as just the 
+numeric "NNN" part, e.g. the following is a common pattern when the MR number is taken from a constant
+which must be a number (without the "mr" prefix) because it is used in later code to access the memory register:
 ```
-$marco    targetMR    120
+.equ    targetMR    120
 $defMR(mymask, targetMR, 0xFFFF0000)
 ```
 This would not work because the following invalid code would be generated:
@@ -405,16 +413,22 @@ This would not work because the following invalid code would be generated:
 .mreg   mymask     0xFFFF0000
 ```
 The .RN statement is invalid. A string expression in the macro definition can check the "mreg" argument and
-generate either the correct syntax no matter which form was passed in (e.g. "120" or "mr120"):
+generate the correct syntax no matter which form was passed in (e.g. "120" or "mr120"):
 ```
 $macro defMR(name, mreg, initVal) ++
 .rn     ${name}     mr$_eval(IF (STR_STARTS_WITH("${mreg}", "mr"), STR_SUBSTRING("${megr}", 2), "${mreg}"))
 .mreg   ${name}     ${initVal}
 $endmacro
 ```
-The .RN is now generated from a string expression that tests the first 2 character of the "mreg" argument.
-If it starts with "mr" then the numeric part is extracted and appended to the "mr" before the $_eval(). If
-it does not, it is used as-is. 
+This macro generates the .RN with "mr" leading text, followed by the result of a string expression.
+The expression tests the first 2 character of the "mreg" argument.
+If it starts with "mr" then the numeric part is extracted, if it does not start with "mr" the argument
+is used as-is (it is presumed to be a number 0-127).
+
+The IF() string function can be used to build some programming logic into the generation of source code.
+
+<!-- TOC --><a name="expression-reference-guide"></a>
+### Expression Reference Guide
 
 For a complete reference of operators, functions and constants, see [EvalEx Project](https://ezylang.github.io/EvalEx/references/references.html).
 
