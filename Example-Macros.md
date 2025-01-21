@@ -250,6 +250,3 @@ cpy_cm		${crTemp}, ${mrSource}
 cpy_mc		${mrTarget}, ${crTemp}
 $endmacro
 ```
-<!-- TOC --><a name="set-mr-from-two-16-bit-constants"></a>
-## Set MR from Two 16-Bit Constants
-```
