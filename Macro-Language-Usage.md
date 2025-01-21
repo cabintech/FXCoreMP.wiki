@@ -39,12 +39,12 @@ FXCoreMP treats macro names, argument names, and if-conditions, as *case-insensi
 The FXCoreMP macro language supports the following statements: <!-- https://www.tablesgenerator.com/markdown_tables -->
 | Description                                         | Macro Syntax           |
 |------------------------------------------------|------------------------|
-| Macro definition       | ```$macro <name>(argname1,argname2,...)```<br>```$endmacro``` |
-| Macro invocation       | ```$<name>(val1,val2,...)```<br>```$<name>(arg1=val1,arg2=val2,...)```  |
-| Expression evaluation  | ```$_eval(expression)```  |
-| Embed a file           | ```$include <filename>``` |
-| Set env value          | ```$set <envparm>=<value>```                           |
-| Conditional processing | ```$if (<envparm>=<value>)```<br>```$if (<envparm>!=<value>)```<br>```$endif```     |
+| [Macro definition](#macro-definitions)       | ```$macro <name>(argname1,argname2,...)```<br>```$endmacro``` |
+| [Macro invocation](#macro-invocation-evaluation)       | ```$<name>(val1,val2,...)```<br>```$<name>(arg1=val1,arg2=val2,...)```  |
+| [Expression evaluation](#_eval)  | ```$_eval(expression)```  |
+| [Embed a file](#include-statement)           | ```$include <filename>``` |
+| [Set env value](#setif-conditional-processing)          | ```$set <envparm>=<value>```                           |
+| [Conditional processing](#setif-conditional-processing) | ```$if (<envparm>=<value>)```<br>```$if (<envparm>!=<value>)```<br>```$endif```     |
 
 Each of these are described in the following sections.
 
