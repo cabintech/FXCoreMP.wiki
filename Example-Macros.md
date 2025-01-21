@@ -39,6 +39,8 @@ Would produce the following assembler code:
 .mreg	mr52	32/9
 .mreg	mr53	32/12
 ```
+## Set MR From (2) 16 Bit Constants
+```
 ; Set an MR to a 32 bit value from (2) 16 bit constants
 ; Uses ACC32
 $macro COPY_CONST_TO_MR(mrTo, constHi, constLo) ++
