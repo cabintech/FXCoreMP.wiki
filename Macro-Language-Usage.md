@@ -30,7 +30,8 @@
 FXCoreMP reads an FXCore assembler source file (usually named "*.fxc") and writes an output file which is
 a modified version of the input. Modifications are made by the processing of macro statements in the source
 file. The FXCoreMP processor is a textual substitution system, it does not generally evaluate mathematical expressions or
-perform higher level functions. Although the macro nesting and arguments can be elaborate, ultimately it results
+perform higher level functions (although the [_eval()](#_eval) predefined macro can be used to explicitly perform mathematical 
+and string expression evaluation). Although the macro nesting and arguments can be elaborate, ultimately it results
 in text substitution. There is some limited conditional processing (see `$set` and `$if` statements).
 
 FXCoreMP treats macro names, argument names, and if-conditions, as *case-insensitive*.
