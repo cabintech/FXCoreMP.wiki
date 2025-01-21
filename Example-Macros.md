@@ -1,6 +1,28 @@
+<!-- TOC start (generated with https://github.com/derlin/bitdowntoc) -->
+
+- [MR Table Generation With $_eval() Function](#mr-table-generation-with-_eval-function)
+- [Copy SFR to MR](#copy-sfr-to-mr)
+- [Copy MR to SFR](#copy-mr-to-sfr)
+- [Copy MR to MR (uses ACC32)](#copy-mr-to-mr-uses-acc32)
+- [Copy MR to MR](#copy-mr-to-mr)
+- [Set MR from Two 16-Bit Constants](#set-mr-from-two-16-bit-constants)
+- [Branch on Switch State LOW](#branch-on-switch-state-low)
+- [Branch on Switch State HIGH](#branch-on-switch-state-high)
+- [Macro Synonym](#macro-synonym)
+- [Invert a Core Register (1.0-CR)](#invert-a-core-register-10-cr)
+- [Multiply Two 16 Bit Numbers](#multiply-two-16-bit-numbers)
+- [Convert Msec to Number of Samples](#convert-msec-to-number-of-samples)
+- [Encode 4 Bytes Into 32-Bit Word](#encode-4-bytes-into-32-bit-word)
+- [4-Way Switch Statement](#4-way-switch-statement)
+- [3-Way Switch Statement](#3-way-switch-statement)
+- [MR Symbolic Name and Initial Value](#mr-symbolic-name-and-initial-value)
+
+<!-- TOC end -->
+
 
 _TODO: Similar to MR Table example, add example invocations and show generated code for all examples_
 
+<!-- TOC --><a name="mr-table-generation-with-_eval-function"></a>
 ## MR Table Generation With $_eval() Function
 This example shows how the $_eval() function can be used to create a table in a series of memory registers (MRx) starting at an arbitrary base address. This can be useful when a macro is used in different programs that need to locate the table at different MR locations, or to create a series of tables in a single program at different MR locations. 
 
@@ -39,6 +61,7 @@ Would produce the following assembler code:
 .mreg	mr53	32/12
 ```
 
+<!-- TOC --><a name="copy-sfr-to-mr"></a>
 ## Copy SFR to MR
 
 ```
@@ -49,6 +72,7 @@ cpy_cs	acc32, ${sfr}
 cpy_mc	${mr}, acc32 
 $endmacro
 ```
+<!-- TOC --><a name="copy-mr-to-sfr"></a>
 ## Copy MR to SFR
 ```
 ; Copy a Memory Register (MR) to a Special Function Register (SFR)
@@ -58,6 +82,7 @@ cpy_cm	acc32, ${mr}
 cpy_sc	${sfr}, acc32 
 $endmacro
 ```
+<!-- TOC --><a name="copy-mr-to-mr-uses-acc32"></a>
 ## Copy MR to MR (uses ACC32)
 ```
 ; Copy a MR to another MR (uses ACC32)
@@ -66,6 +91,7 @@ cpy_cm	acc32, ${mrFrom}
 cpy_mc	${mrTo}, acc32 
 $endmacro
 ```
+<!-- TOC --><a name="copy-mr-to-mr"></a>
 ## Copy MR to MR
 ```
 ; Copy MR to MR with a temp register (does not use acc32)
@@ -74,6 +100,7 @@ cpy_cm		${crTemp}, ${mrSource}
 cpy_mc		${mrTarget}, ${crTemp}
 $endmacro
 ```
+<!-- TOC --><a name="set-mr-from-two-16-bit-constants"></a>
 ## Set MR from Two 16-Bit Constants
 ```
 ; Set an MR to a 32 bit value from (2) 16 bit constants
@@ -84,6 +111,7 @@ ori		acc32, ${constLo}
 cpy_mc	${mrTo}, acc32
 $endmacro
 ```
+<!-- TOC --><a name="branch-on-switch-state-low"></a>
 ## Branch on Switch State LOW
 ```
 ; Branch to a target label if the given (debounced) SWITCH is LOW
@@ -94,6 +122,7 @@ andi		acc32, ${switch}
 jz			acc32, ${label}
 $endmacro
 ```
+<!-- TOC --><a name="branch-on-switch-state-high"></a>
 ## Branch on Switch State HIGH
 ```
 ; Branch to a target label if the given (debounced) SWITCH is HIGH.
@@ -105,6 +134,7 @@ andi		acc32, ${switch}
 jnz			acc32, ${label}
 $endmacro
 ```
+<!-- TOC --><a name="macro-synonym"></a>
 ## Macro Synonym
 This is an example of providing an alternate name (synonym) for a macro
 ```
@@ -113,6 +143,7 @@ $macro IF_SWITCH(a,b) ++
 $IF_SWITCH_HIGH(${a},${b})
 $endmacro
 ```
+<!-- TOC --><a name="invert-a-core-register-10-cr"></a>
 ## Invert a Core Register (1.0-CR)
 ```
 ; Invert a positive value in "cr" and leave result in acc32.
@@ -125,6 +156,7 @@ ori		acc32, 0xFFFF
 subs	acc32, ${cr}	; Leaves result in acc32
 $endmacro
 ```
+<!-- TOC --><a name="multiply-two-16-bit-numbers"></a>
 ## Multiply Two 16 Bit Numbers
 Multiplying two 16 bit integers in FXCore takes several instructions, this macro simplifies this common operation.
 ```
@@ -136,16 +168,19 @@ sl			${cr2}, 15			; Move arg 2, not sure why 15 instead of 16 bits
 multrr		acc32, ${crTemp}	; acc32 = upper 32 bits of 64 bit result
 $endmacro
 ```
+<!-- TOC --><a name="convert-msec-to-number-of-samples"></a>
 ## Convert Msec to Number of Samples
 ```
 ; Convert msec to number (integral) number of delay samples, assuming 48kHz sample rate.
 $macro MS_TO_SAMPLES_48K(msec) ((${msec}/1000)/(1/48000))
 ```
+<!-- TOC --><a name="encode-4-bytes-into-32-bit-word"></a>
 ## Encode 4 Bytes Into 32-Bit Word
 ```
 ; Encode 4 bytes into a 32-bit word
 $macro WORD32_BYTES(msb, b2, b1, lsb) (${msb}<<24)|(${b2}<<16)|(${b1}<<8)|${lsb}
 ```
+<!-- TOC --><a name="4-way-switch-statement"></a>
 ## 4-Way Switch Statement
 ```
 ; Multi-target branch based on value of a CR. A value of 0 will
@@ -166,6 +201,7 @@ jz			acc32, ${target2}
 jmp			${default}
 $endmacro
 ```
+<!-- TOC --><a name="3-way-switch-statement"></a>
 ## 3-Way Switch Statement
 ```
 ; Multi-target branch based on value of a CR. A value of 0 will
@@ -181,6 +217,7 @@ jmp			${default}
 $endmacro
 ```
 
+<!-- TOC --><a name="mr-symbolic-name-and-initial-value"></a>
 ## MR Symbolic Name and Initial Value
 This macro is shorthand for the common practice of defining a symbolic name
 for a MR location, and initializing that location to a specific value. This example
