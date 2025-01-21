@@ -187,8 +187,8 @@ for a MR location, and initializing that location to a specific value. This exam
 demonstrates the use of string expressions in the _eval() predefined macro.
 ```
 $macro defMR(name, mr, initVal) ++
-.rn		${name}		mr$_eval(IF (STR_STARTS_WITH("${mr}", "mr"), STR_SUBSTRING("${mr}", 2), "${mr}"))
-.mreg	${name}		${initVal}
+.rn     ${name}     mr$_eval(IF (STR_STARTS_WITH("${mr}", "mr"), STR_SUBSTRING("${mr}", 2), "${mr}"))
+.mreg   ${name}     ${initVal}
 $endmacro
 ```
 The "mr" argument
