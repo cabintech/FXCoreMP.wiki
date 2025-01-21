@@ -1,8 +1,7 @@
-# FXCoreMP Sample Macros
 
-_TODO: Similar to Example 1, add example invocations and show generated code for all examples_
+_TODO: Similar to MR Table example, add example invocations and show generated code for all examples_
 
-## Example 1 - MR Table Generation With $_eval() Function
+## MR Table Generation With $_eval() Function
 This example shows how the $_eval() function can be used to create a table in a series of memory registers (MRx) starting at an arbitrary base address. This can be useful when a macro is used in different programs that need to locate the table at different MR locations, or to create a series of tables in a single program at different MR locations. 
 
 This macro produces a table with 4 entries that divide the given value by 3, 6, 9, and 12.
@@ -40,7 +39,7 @@ Would produce the following assembler code:
 .mreg	mr53	32/12
 ```
 
-## Example 2 - Copy SFR to MR
+## Copy SFR to MR
 
 ```
 ; Copy a Special Function Register (SFR) to a Memory Register (MR)
@@ -50,7 +49,7 @@ cpy_cs	acc32, ${sfr}
 cpy_mc	${mr}, acc32 
 $endmacro
 ```
-## Example 3 - Copy MR to SFR
+## Copy MR to SFR
 ```
 ; Copy a Memory Register (MR) to a Special Function Register (SFR)
 ; Uses ACC32
@@ -59,7 +58,7 @@ cpy_cm	acc32, ${mr}
 cpy_sc	${sfr}, acc32 
 $endmacro
 ```
-## Example 4 - Copy MR to MR (uses ACC32)
+## Copy MR to MR (uses ACC32)
 ```
 ; Copy a MR to another MR (uses ACC32)
 $macro COPY_MR_TO_MR(mrTo, mrFrom) ++
@@ -67,7 +66,7 @@ cpy_cm	acc32, ${mrFrom}
 cpy_mc	${mrTo}, acc32 
 $endmacro
 ```
-## Example 5 - Copy MR to MR
+## Copy MR to MR
 ```
 ; Copy MR to MR with a temp register (does not use acc32)
 $macro COPY_MR_TO_MR_TEMP(mrTarget, mrSource, crTemp) ++
@@ -75,7 +74,7 @@ cpy_cm		${crTemp}, ${mrSource}
 cpy_mc		${mrTarget}, ${crTemp}
 $endmacro
 ```
-## Example 6 - Set MR from Two 16-Bit Constants
+## Set MR from Two 16-Bit Constants
 ```
 ; Set an MR to a 32 bit value from (2) 16 bit constants
 ; Uses ACC32
@@ -85,7 +84,7 @@ ori		acc32, ${constLo}
 cpy_mc	${mrTo}, acc32
 $endmacro
 ```
-## Example 7 - Branch on Switch State LOW
+## Branch on Switch State LOW
 ```
 ; Branch to a target label if the given (debounced) SWITCH is LOW
 ; Uses ACC32
@@ -95,7 +94,7 @@ andi		acc32, ${switch}
 jz			acc32, ${label}
 $endmacro
 ```
-## Example 8 - Branch on Switch State HIGH
+## Branch on Switch State HIGH
 ```
 ; Branch to a target label if the given (debounced) SWITCH is HIGH.
 ; The first arg should be one of the SWxDB assembler constants.
@@ -106,14 +105,15 @@ andi		acc32, ${switch}
 jnz			acc32, ${label}
 $endmacro
 ```
-## Example 9
+## Macro Synonym
+This is an example of providing an alternate name (synonym) for a macro
 ```
 ; Short hand for IF_SWITCH_HIGH()
 $macro IF_SWITCH(a,b) ++
 $IF_SWITCH_HIGH(${a},${b})
 $endmacro
 ```
-## Example 10 - Invert a Core Register
+## Invert a Core Register (1.0-CR)
 ```
 ; Invert a positive value in "cr" and leave result in acc32.
 ; The invert is defined as 1 minus the original value for any
@@ -125,7 +125,8 @@ ori		acc32, 0xFFFF
 subs	acc32, ${cr}	; Leaves result in acc32
 $endmacro
 ```
-## Example 11 - Multiply Two 16 Bit Numbers
+## Multiply Two 16 Bit Numbers
+Multiplying two 16 bit integers in FXCore takes several instructions, this macro simplifies this common operation.
 ```
 ; ACC32 = Multiply the lower 16 bits of two core registers
 $macro MULT_16(cr1, cr2, crTemp) ++
@@ -135,17 +136,17 @@ sl			${cr2}, 15			; Move arg 2, not sure why 15 instead of 16 bits
 multrr		acc32, ${crTemp}	; acc32 = upper 32 bits of 64 bit result
 $endmacro
 ```
-## Example 12 - Convert Msec to Number of Samples
+## Convert Msec to Number of Samples
 ```
 ; Convert msec to number (integral) number of delay samples, assuming 48kHz sample rate.
 $macro MS_TO_SAMPLES_48K(msec) ((${msec}/1000)/(1/48000))
 ```
-## Example 13 - Encode 4 Bytes Into 32-Bit Word
+## Encode 4 Bytes Into 32-Bit Word
 ```
 ; Encode 4 bytes into a 32-bit word
 $macro WORD32_BYTES(msb, b2, b1, lsb) (${msb}<<24)|(${b2}<<16)|(${b1}<<8)|${lsb}
 ```
-## Example 14 - 4 Way Switch Statement
+## 4-Way Switch Statement
 ```
 ; Multi-target branch based on value of a CR. A value of 0 will
 ; branch to label target0, a value of 1 will branch to target1,
@@ -165,7 +166,7 @@ jz			acc32, ${target2}
 jmp			${default}
 $endmacro
 ```
-## Example 15 - 3 Way Switch Statement
+## 3-Way Switch Statement
 ```
 ; Multi-target branch based on value of a CR. A value of 0 will
 ; branch to label target0, a value of 1 will branch to target1,
@@ -179,3 +180,27 @@ jz			acc32, ${target1}
 jmp			${default}
 $endmacro
 ```
+
+## MR Symbolic Name and Initial Value
+This macro is shorthand for the common practice of defining a symbolic name
+for a MR location, and initializing that location to a specific value. This example
+demonstrates the use of string expressions in the _eval() predefined macro.
+```
+$macro defMR(name, mr, initVal) ++
+.rn		${name}		mr$_eval(IF (STR_STARTS_WITH("${mr}", "mr"), STR_SUBSTRING("${mr}", 2), "${mr}"))
+.mreg	${name}		${initVal}
+$endmacro
+```
+The "mr" argument
+can either be a simple integer number 0-127, or "mr" followed by 0-127. E.g. these generate the same code:
+```
+$defMR(myreg, 110, 0)
+$defMR(myreg, mr110, 0)
+```
+The above macros would both produce the same 2 statements:
+```
+.rn     myreg     mr110
+.mreg   myreg     0
+```
+Note a math expression cannot be used for the "mr" argument, e.g. "100+10" will cause an error. If an expression
+is needed, evaluate it with $_eval() e.g. `$defMR(myreg, $_eval(100_10), 0)`
