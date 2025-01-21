@@ -114,6 +114,14 @@ assembler code because is preserves the logical name in the source code (e.g. in
 the second WRDLD is more readable because it still has the symbolic name VALUE2. The macro
 symbol VALUE1 has disappeared from the source code).
 
+Note as of release 1.4 of FXCoreMP, the _eval() macro can be used to perform complex mathematical and
+string expression evaluation at the time the macro is expanded. In the example above, to have VALUE1
+be defined as simple number:
+```
+$macro			VALUE1		$_eval(((4*48)<<8)|3)
+```
+With this definition, whenever $VALUE1 is used, the text "195" would be substituted.
+
 In general, for substitution of mathematical expressions and simple values, it is preferred to use the assembler `.equ`
 statements instead of one-line macros. FXCoreMP macros may be preferred when the substitution requires
 arguments or multiple lines of code.
