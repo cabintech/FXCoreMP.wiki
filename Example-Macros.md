@@ -203,4 +203,4 @@ The above macros would both produce the same 2 statements:
 .mreg   myreg     0
 ```
 Note a math expression cannot be used for the "mr" argument, e.g. "100+10" will cause an error. If an expression
-is needed, evaluate it with $_eval() e.g. `$defMR(myreg, $_eval(100_10), 0)`
+is needed, evaluate it with $_eval() e.g. `$defMR(myreg, $_eval(100+10), 0)`
