@@ -347,7 +347,7 @@ All predefined macro names begin with an underscore to help distinguish them fro
 
 <!-- TOC --><a name="_eval"></a>
 ## _eval()
-The _eval() predefined macro can be used to evaluate mathematical or string constant expressions. Although the
+The _eval() predefined macro is an inline macro that can be used to evaluate mathematical or string constant expressions. Although the
 FXCore assembler can also evaluate (math) expressions, it can only do so in specific places that expressions
 are allowed, such as .EQU statements. The FXCoreMP _eval() macro can evaluate and substitute an expression
 anywhere in the source code. This can be useful to construct source code from expression evaluation (for a 
