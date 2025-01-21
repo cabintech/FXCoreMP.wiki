@@ -1,25 +1,3 @@
-<!-- TOC start (generated with https://github.com/derlin/bitdowntoc) -->
-
-- [MR Table Generation With $_eval() Function](#mr-table-generation-with-_eval-function)
-- [Copy SFR to MR](#copy-sfr-to-mr)
-- [Copy MR to SFR](#copy-mr-to-sfr)
-- [Copy MR to MR (uses ACC32)](#copy-mr-to-mr-uses-acc32)
-- [Copy MR to MR](#copy-mr-to-mr)
-- [Set MR from Two 16-Bit Constants](#set-mr-from-two-16-bit-constants)
-- [Branch on Switch State LOW](#branch-on-switch-state-low)
-- [Branch on Switch State HIGH](#branch-on-switch-state-high)
-- [Macro Synonym](#macro-synonym)
-- [Invert a Core Register (1.0-CR)](#invert-a-core-register-10-cr)
-- [Multiply Two 16 Bit Numbers](#multiply-two-16-bit-numbers)
-- [Convert Msec to Number of Samples (At 48k)](#convert-msec-to-number-of-samples-at-48k)
-- [Convert Msec to Number of Samples (At Current Sample Rate)](#convert-msec-to-number-of-samples-at-current-sample-rate)
-- [Encode 4 Bytes Into 32-Bit Word](#encode-4-bytes-into-32-bit-word)
-- [4-Way Switch Statement](#4-way-switch-statement)
-- [3-Way Switch Statement](#3-way-switch-statement)
-- [MR Symbolic Name and Initial Value](#mr-symbolic-name-and-initial-value)
-
-<!-- TOC end -->
-
 
 _TODO: Similar to MR Table example, add example invocations and show generated code for all examples_
 
@@ -60,49 +38,6 @@ Would produce the following assembler code:
 .mreg	mr51	32/6
 .mreg	mr52	32/9
 .mreg	mr53	32/12
-```
-
-<!-- TOC --><a name="copy-sfr-to-mr"></a>
-## Copy SFR to MR
-
-```
-; Copy a Special Function Register (SFR) to a Memory Register (MR)
-; Uses ACC32
-$macro COPY_SFR_TO_MR(mr, sfr) ++
-cpy_cs	acc32, ${sfr} 
-cpy_mc	${mr}, acc32 
-$endmacro
-```
-<!-- TOC --><a name="copy-mr-to-sfr"></a>
-## Copy MR to SFR
-```
-; Copy a Memory Register (MR) to a Special Function Register (SFR)
-; Uses ACC32
-$macro COPY_MR_TO_SFR(sfr, mr) ++
-cpy_cm	acc32, ${mr} 
-cpy_sc	${sfr}, acc32 
-$endmacro
-```
-<!-- TOC --><a name="copy-mr-to-mr-uses-acc32"></a>
-## Copy MR to MR (uses ACC32)
-```
-; Copy a MR to another MR (uses ACC32)
-$macro COPY_MR_TO_MR(mrTo, mrFrom) ++
-cpy_cm	acc32, ${mrFrom}
-cpy_mc	${mrTo}, acc32 
-$endmacro
-```
-<!-- TOC --><a name="copy-mr-to-mr"></a>
-## Copy MR to MR
-```
-; Copy MR to MR with a temp register (does not use acc32)
-$macro COPY_MR_TO_MR_TEMP(mrTarget, mrSource, crTemp) ++
-cpy_cm		${crTemp}, ${mrSource} 	
-cpy_mc		${mrTarget}, ${crTemp}
-$endmacro
-```
-<!-- TOC --><a name="set-mr-from-two-16-bit-constants"></a>
-## Set MR from Two 16-Bit Constants
 ```
 ; Set an MR to a 32 bit value from (2) 16 bit constants
 ; Uses ACC32
@@ -273,3 +208,46 @@ The above macros would both produce the same 2 statements:
 ```
 Note a math expression cannot be used for the "mr" argument, e.g. "100+10" will cause an error. If an expression
 is needed, evaluate it with $_eval() e.g. `$defMR(myreg, $_eval(100+10), 0)`
+
+<!-- TOC --><a name="copy-sfr-to-mr"></a>
+## Copy SFR to MR
+
+```
+; Copy a Special Function Register (SFR) to a Memory Register (MR)
+; Uses ACC32
+$macro COPY_SFR_TO_MR(mr, sfr) ++
+cpy_cs	acc32, ${sfr} 
+cpy_mc	${mr}, acc32 
+$endmacro
+```
+<!-- TOC --><a name="copy-mr-to-sfr"></a>
+## Copy MR to SFR
+```
+; Copy a Memory Register (MR) to a Special Function Register (SFR)
+; Uses ACC32
+$macro COPY_MR_TO_SFR(sfr, mr) ++
+cpy_cm	acc32, ${mr} 
+cpy_sc	${sfr}, acc32 
+$endmacro
+```
+<!-- TOC --><a name="copy-mr-to-mr-uses-acc32"></a>
+## Copy MR to MR (uses ACC32)
+```
+; Copy a MR to another MR (uses ACC32)
+$macro COPY_MR_TO_MR(mrTo, mrFrom) ++
+cpy_cm	acc32, ${mrFrom}
+cpy_mc	${mrTo}, acc32 
+$endmacro
+```
+<!-- TOC --><a name="copy-mr-to-mr"></a>
+## Copy MR to MR
+```
+; Copy MR to MR with a temp register (does not use acc32)
+$macro COPY_MR_TO_MR_TEMP(mrTarget, mrSource, crTemp) ++
+cpy_cm		${crTemp}, ${mrSource} 	
+cpy_mc		${mrTarget}, ${crTemp}
+$endmacro
+```
+<!-- TOC --><a name="set-mr-from-two-16-bit-constants"></a>
+## Set MR from Two 16-Bit Constants
+```
