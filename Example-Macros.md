@@ -13,6 +13,10 @@
 - [Multiply Two 16 Bit Numbers](#multiply-two-16-bit-numbers)
 - [Convert Msec to Number of Samples (At 48k)](#convert-msec-to-number-of-samples-at-48k)
 - [Convert Msec to Number of Samples (At Current Sample Rate)](#convert-msec-to-number-of-samples-at-current-sample-rate)
+- [Encode 4 Bytes Into 32-Bit Word](#encode-4-bytes-into-32-bit-word)
+- [4-Way Switch Statement](#4-way-switch-statement)
+- [3-Way Switch Statement](#3-way-switch-statement)
+- [MR Symbolic Name and Initial Value](#mr-symbolic-name-and-initial-value)
 
 <!-- TOC end -->
 
