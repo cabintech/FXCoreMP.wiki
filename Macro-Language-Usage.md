@@ -39,7 +39,7 @@ FXCoreMP treats macro names, argument names, and if-conditions, as *case-insensi
 The FXCoreMP macro language supports the following statements: <!-- https://www.tablesgenerator.com/markdown_tables -->
 | Description                                         | Macro Syntax           |
 |------------------------------------------------|------------------------|
-| [Macro definition](#macro-definitions)       | ```$macro <name>(argname1,argname2,...)```<br>```$endmacro``` |
+| [Macro definition](#macro-definitions)       | ```$macro <name> <value>```<br>```$macro <name>(argname1,argname2,...)```<br>```$endmacro``` |
 | [Macro invocation](#macro-invocation-evaluation)       | ```$<name>(val1,val2,...)```<br>```$<name>(arg1=val1,arg2=val2,...)```  |
 | [Expression evaluation](#_eval)  | ```$_eval(expression)```  |
 | [Embed a file](#include-statement)           | ```$include <filename>``` |
