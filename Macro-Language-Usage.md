@@ -26,7 +26,7 @@
 
 FXCoreMP reads an FXCore assembler source file (usually named "*.fxc") and writes an output file which is
 a modified version of the input. Modifications are made by the processing of macro statements in the source
-file. The FXCoreMP processor is a textual substitution system, it does not evaluate mathematical expressions or
+file. The FXCoreMP processor is a textual substitution system, it does not generally evaluate mathematical expressions or
 perform higher level functions. Although the macro nesting and arguments can be elaborate, ultimately it results
 in text substitution. There is some limited conditional processing (see `$set` and `$if` statements).
 
@@ -341,13 +341,13 @@ All build in macro names begin with an underscore to help distinguish them from 
 
 <!-- TOC --><a name="_eval"></a>
 ## _eval()
-The _eval() built-in macro can be used to evaluate mathematical constant expressions. Although the
-FXCore assembler can also evaluate expressions, it can only do so in specific places that expressions
+The _eval() built-in macro can be used to evaluate mathematical or string constant expressions. Although the
+FXCore assembler can also evaluate (math) expressions, it can only do so in specific places that expressions
 are allowed, such as .EQU statements. The FXCoreMP _eval() macro can evaluate and substitute an expression
 anywhere in the source code. This can be useful to construct source code from expression evaluation (for a 
 use case of this capability, see the first example in the _MR Table Generation_ example on the [Example Macros](Example-Macros) page).
 
-The _eval() macro takes a single argument which is the text of a math expression. The expression may use
+The _eval() macro takes a single argument which is the text of a math or string expression. The expression may use
 symbolic names defined by earlier .EQU statements, or macro substitutions. For example:
 ```
 .equ       BASE_MR     40
@@ -366,13 +366,55 @@ The above would generate the following assembler code:
 .mreg      mr58 0.112
 ```
 
-The expression text may include integer and decimal constants, all the usual operators (+,-,/,*,%,^), parenthesis to control evaluation order,
+A math expression text may include integer and decimal constants, all the usual operators (+,-,/,*,%,^), parenthesis to control evaluation order,
 and built-in functions including ABS(), FLOOR(), CEIL(), and others (see reference below). If it is desired to force the result to be an
 integer, the FLOOR() and CEIL() functions can be used. For example:
 ```
 $_eval(FLOOR(48000/56))
 ```
 evaluates to 857. Without the FLOOR() it would evaluate to 857.142857142857.
+
+The expression can also be a string expression using functions such as IF(), STR_SUBSTRING(), STR_LEFT(), and other string
+testing and manipulation functions. This can be used to test and transform strings which can be particularly useful in macro
+definitions where the arguments are always treated as strings. For example consider the following macro which encapsulates
+the assembler .RN and .MREG statements to create a symbolic memory register name and define its initial value:
+```
+$macro defMR(name, mreg, initVal) ++
+.rn     ${name}   ${mreg}
+.mreg	${name}   ${initVal}
+$endmacro
+```
+For this macro to generate syntactically correct code, the "mreg" argument must be of the form "mrNNN", e.g.
+```
+$defMR(mymask, mr27, 0xFFFF0000)
+```
+which will generate the following 2 assembler statements:
+```
+.rn     mymask     mr120
+.mreg   mymask     0xFFFF0000
+```
+But it may be desirable to allow the "mreg" argument to be specified in the "mrNNN" form, or just as the
+numeric "NNN" part, e.g. the following is a common pattern when the MR number is taken from a constant:
+```
+$marco    targetMR    120
+$defMR(mymask, targetMR, 0xFFFF0000)
+```
+This would not work because the following invalid code would be generated:
+```
+.rn     mymask     120
+.mreg   mymask     0xFFFF0000
+```
+The .RN statement is invalid. A string expression in the macro definition can check the "mreg" argument and
+generate either the correct syntax no matter which form was passed in (e.g. "120" or "mr120"):
+```
+$macro defMR(name, mreg, initVal) ++
+.rn     ${name}     mr$_eval(IF (STR_STARTS_WITH("${mreg}", "mr"), STR_SUBSTRING("${megr}", 2), "${mreg}"))
+.mreg   ${name}     ${initVal}
+$endmacro
+```
+The .RN is now generated from a string expression that tests the first 2 character of the "mreg" argument.
+If it starts with "mr" then the numeric part is extracted and appended to the "mr" before the $_eval(). If
+it does not, it is used as-is. 
 
 For a complete reference of operators, functions and constants, see [EvalEx Project](https://ezylang.github.io/EvalEx/references/references.html).
 
