@@ -11,11 +11,8 @@
 - [Macro Synonym](#macro-synonym)
 - [Invert a Core Register (1.0-CR)](#invert-a-core-register-10-cr)
 - [Multiply Two 16 Bit Numbers](#multiply-two-16-bit-numbers)
-- [Convert Msec to Number of Samples](#convert-msec-to-number-of-samples)
-- [Encode 4 Bytes Into 32-Bit Word](#encode-4-bytes-into-32-bit-word)
-- [4-Way Switch Statement](#4-way-switch-statement)
-- [3-Way Switch Statement](#3-way-switch-statement)
-- [MR Symbolic Name and Initial Value](#mr-symbolic-name-and-initial-value)
+- [Convert Msec to Number of Samples (At 48k)](#convert-msec-to-number-of-samples-at-48k)
+- [Convert Msec to Number of Samples (At Current Sample Rate)](#convert-msec-to-number-of-samples-at-current-sample-rate)
 
 <!-- TOC end -->
 
@@ -168,12 +165,13 @@ sl			${cr2}, 15			; Move arg 2, not sure why 15 instead of 16 bits
 multrr		acc32, ${crTemp}	; acc32 = upper 32 bits of 64 bit result
 $endmacro
 ```
-<!-- TOC --><a name="convert-msec-to-number-of-samples"></a>
+<!-- TOC --><a name="convert-msec-to-number-of-samples-at-48k"></a>
 ## Convert Msec to Number of Samples (At 48k)
 ```
 ; Convert msec to number (integral) number of delay samples, assuming 48kHz sample rate.
 $macro MS_TO_SAMPLES_48K(msec) ((${msec}/1000)/(1/48000))
 ```
+<!-- TOC --><a name="convert-msec-to-number-of-samples-at-current-sample-rate"></a>
 ## Convert Msec to Number of Samples (At Current Sample Rate)
 ```
 Convert (fixed constant) msec to samples based on current sampling rate. Unlike MS_TO_SAMPLES_48K
