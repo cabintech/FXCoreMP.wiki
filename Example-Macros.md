@@ -167,13 +167,12 @@ $endmacro
 ```
 <!-- TOC --><a name="convert-msec-to-number-of-samples-at-48k"></a>
 ## Convert Msec to Number of Samples (At 48k)
+Convert msec to number (integral) number of delay samples, assuming 48kHz sample rate.
 ```
-; Convert msec to number (integral) number of delay samples, assuming 48kHz sample rate.
 $macro MS_TO_SAMPLES_48K(msec) ((${msec}/1000)/(1/48000))
 ```
 <!-- TOC --><a name="convert-msec-to-number-of-samples-at-current-sample-rate"></a>
 ## Convert Msec to Number of Samples (At Current Sample Rate)
-```
 Convert (fixed constant) msec to samples based on current sampling rate. Unlike MS_TO_SAMPLES_48K
 this macro expands to executable code that accounts for the current sampling rate.
 The results are left in ACC32. 
@@ -203,7 +202,6 @@ _mts_end:
 $endmacro
 
 ```
-
 <!-- TOC --><a name="encode-4-bytes-into-32-bit-word"></a>
 ## Encode 4 Bytes Into 32-Bit Word
 ```
