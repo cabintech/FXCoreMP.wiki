@@ -1,3 +1,25 @@
+<!-- TOC start (generated with https://github.com/derlin/bitdowntoc) -->
+
+- [MR Table Generation With $_eval() Function](#mr-table-generation-with-_eval-function)
+- [Set MR From (2) 16 Bit Constants](#set-mr-from-2-16-bit-constants)
+- [Branch on Switch State LOW](#branch-on-switch-state-low)
+- [Branch on Switch State HIGH](#branch-on-switch-state-high)
+- [Macro Synonym](#macro-synonym)
+- [Invert a Core Register (1.0-CR)](#invert-a-core-register-10-cr)
+- [Multiply Two 16 Bit Numbers](#multiply-two-16-bit-numbers)
+- [Convert Msec to Number of Samples (At 48k)](#convert-msec-to-number-of-samples-at-48k)
+- [Convert Msec to Number of Samples (At Current Sample Rate)](#convert-msec-to-number-of-samples-at-current-sample-rate)
+- [Encode 4 Bytes Into 32-Bit Word](#encode-4-bytes-into-32-bit-word)
+- [4-Way Switch Statement](#4-way-switch-statement)
+- [3-Way Switch Statement](#3-way-switch-statement)
+- [MR Symbolic Name and Initial Value](#mr-symbolic-name-and-initial-value)
+- [Copy SFR to MR](#copy-sfr-to-mr)
+- [Copy MR to SFR](#copy-mr-to-sfr)
+- [Copy MR to MR (uses ACC32)](#copy-mr-to-mr-uses-acc32)
+- [Copy MR to MR](#copy-mr-to-mr)
+
+<!-- TOC end -->
+
 
 _TODO: Similar to MR Table example, add example invocations and show generated code for all examples_
 
@@ -39,6 +61,7 @@ Would produce the following assembler code:
 .mreg	mr52	32/9
 .mreg	mr53	32/12
 ```
+<!-- TOC --><a name="set-mr-from-2-16-bit-constants"></a>
 ## Set MR From (2) 16 Bit Constants
 ```
 ; Set an MR to a 32 bit value from (2) 16 bit constants
