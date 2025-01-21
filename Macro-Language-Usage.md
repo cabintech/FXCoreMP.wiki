@@ -337,21 +337,24 @@ Using the named arguments and direction indicator features together
 helps makes the code more self-documenting and macro usage less error prone.
 
 <!-- TOC --><a name="builtin-macros"></a>
-# Builtin Macros
+# Predefined Macros
 
-Built in macros can be invoked like any other macro by the use of "$" followed by the macro name.
-All build in macro names begin with an underscore to help distinguish them from your own macros.
+Predefined macros can be invoked like any other macro by the use of "$" followed by the macro name.
+The function of these macros is build into the FXCoreMP macro processor and can be used anywhere
+a macro expansion can be used.
+
+All predefined macro names begin with an underscore to help distinguish them from your own macros.
 
 <!-- TOC --><a name="_eval"></a>
 ## _eval()
-The _eval() built-in macro can be used to evaluate mathematical or string constant expressions. Although the
+The _eval() predefined macro can be used to evaluate mathematical or string constant expressions. Although the
 FXCore assembler can also evaluate (math) expressions, it can only do so in specific places that expressions
 are allowed, such as .EQU statements. The FXCoreMP _eval() macro can evaluate and substitute an expression
 anywhere in the source code. This can be useful to construct source code from expression evaluation (for a 
-use case of this capability, see the first example in the _MR Table Generation_ example on the [Example Macros](Example-Macros) page).
+use case of this capability, see the _MR Table Generation_ example on the [Example Macros](Example-Macros) page).
 
 The _eval() macro takes a single argument which is the text of a math or string expression. The expression may use
-symbolic names defined by earlier .EQU statements, or macro substitutions. For example:
+symbolic names defined by earlier .EQU statements and may also include macro substitutions. For example:
 ```
 .equ       BASE_MR     40
 $macro     OFFSET      16
@@ -370,7 +373,7 @@ The above would generate the following assembler code:
 ```
 <!-- TOC --><a name="math-expressions"></a>
 ### Math Expressions
-Mathematical expression text may include integer and decimal constants, all the usual operators (+,-,/,*,%,^), parenthesis to control evaluation order,
+Mathematical expressions may include integer and decimal constants, all the usual operators (+,-,/,*,%,^), parenthesis to control evaluation order,
 and built-in functions including ABS(), FLOOR(), CEIL(), trig functions, and others (see reference below). If it is desired to force the result to be an
 integer, the FLOOR() and CEIL() functions can be used. For example:
 ```
@@ -381,7 +384,7 @@ evaluates to 857. Without the FLOOR() it would evaluate to 857.142857142857.
 <!-- TOC --><a name="string-expressions"></a>
 ### String Expressions
 
-The expression can also be a string expression using functions such as IF(), STR_SUBSTRING(), STR_LEFT(), and other string
+The _eval() expression can also be a string expression using functions such as IF(), STR_SUBSTRING(), STR_LEFT(), and other string
 testing and manipulation functions. This can be used to test and transform strings which can be particularly useful in macro
 definitions where the arguments are always treated as strings. For example consider the following macro which encapsulates
 the assembler .RN and .MREG statements to create a symbolic memory register name and define its initial value:
@@ -397,35 +400,35 @@ $defMR(mymask, mr27, 0xFFFF0000)
 ```
 which will generate the following 2 assembler statements:
 ```
-.rn     mymask     mr120
+.rn     mymask     mr27
 .mreg   mymask     0xFFFF0000
 ```
 But it may be desirable to allow the "mreg" argument to be specified as just the 
-numeric "NNN" part, e.g. the following is a common pattern when the MR number is taken from a constant
+numeric "NNN" part ("27" in the example above), e.g. the following is a common pattern when the MR number is taken from a constant
 which must be a number (without the "mr" prefix) because it is used in later code to access the memory register:
 ```
-.equ    targetMR    120
+.equ    targetMR    27
 $defMR(mymask, targetMR, 0xFFFF0000)
 ```
 This would not work because the following invalid code would be generated:
 ```
-.rn     mymask     120
+.rn     mymask     27
 .mreg   mymask     0xFFFF0000
 ```
 The .RN statement is invalid. A string expression in the macro definition can check the "mreg" argument and
-generate the correct syntax no matter which form was passed in (e.g. "120" or "mr120"):
+generate the correct syntax no matter which form was passed in (e.g. "27" or "mr27"):
 ```
 $macro defMR(name, mreg, initVal) ++
 .rn     ${name}     mr$_eval(IF (STR_STARTS_WITH("${mreg}", "mr"), STR_SUBSTRING("${megr}", 2), "${mreg}"))
 .mreg   ${name}     ${initVal}
 $endmacro
 ```
-This macro generates the .RN with "mr" leading text, followed by the result of a string expression.
+This macro generates the .RN with the "mr" leading text, followed by the result of a string expression.
 The expression tests the first 2 character of the "mreg" argument.
 If it starts with "mr" then the numeric part is extracted, if it does not start with "mr" the argument
 is used as-is (it is presumed to be a number 0-127).
 
-The IF() string function can be used to build some programming logic into the generation of source code.
+The IF() expression function and other string functions can be used to build some programming logic into the generation of source code.
 
 <!-- TOC --><a name="expression-reference-guide"></a>
 ### Expression Reference Guide
