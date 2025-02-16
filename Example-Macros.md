@@ -27,7 +27,7 @@ _TODO: Similar to MR Table example, add example invocations and show generated c
 ## MR Table Generation With $_eval() Function
 This example shows how the $_eval() function can be used to create a table in a series of memory registers (MRx) starting at an arbitrary base address. This can be useful when a macro is used in different programs that need to locate the table at different MR locations, or to create a series of tables in a single program at different MR locations. 
 
-This macro produces a table with 4 entries that divide the given value by 3, 6, 9, and 12.
+This macro produces a table with 4 entries that are set to the values 3/X, 6/X, 9/X, and 12/X where X is the value passed as the 2nd arg. The first arg is the memory register of the first entry (e.g. the table base address).
 
 ```
 $macro DIVIDER_TABLE(baseMRNum, value) ++
