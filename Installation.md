@@ -21,7 +21,7 @@
 
 The FXCoreMP tools enhance the function of the FXCore assembler tools supplied by Experimental Noize. It is required
 that those base assembler tools be installed before installing and configuring FXCoreMP. Verify that the assembler
-tools are working before proceeding with this installation.
+tools are working before proceeding with this installation. **FXCoreMP requires the [FXCore Assembler tools](https://www.experimentalnoize.com/product_FXCore.php) version 2025.1 or later.**
 
 Installing the FXCoreMP tools begins with unzipping the `install.zip` file found on the [latest release page](https://github.com/cabintech/FXCoreMP/releases/latest) into an
 empty directory. This will unpack several files and subdirectories that are used in the following configuration steps.
