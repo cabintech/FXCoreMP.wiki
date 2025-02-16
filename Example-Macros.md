@@ -31,35 +31,39 @@ This macro produces a table with 4 entries that divide the given value by 3, 6, 
 
 ```
 $macro DIVIDER_TABLE(baseMRNum, value) ++
-.mreg	mr$_eval(${baseMRNum}+0)	${value}/3
-.mreg	mr$_eval(${baseMRNum}+1)	${value}/6
-.mreg	mr$_eval(${baseMRNum}+2)	${value}/9
-.mreg	mr$_eval(${baseMRNum}+3)	${value}/12
+.mreg	mr$_eval(${baseMRNum}+0)	3/${value}
+.mreg	mr$_eval(${baseMRNum}+1)	6/${value}
+.mreg	mr$_eval(${baseMRNum}+2)	9/${value}
+.mreg	mr$_eval(${baseMRNum}+3)	12/${value}
 $endmacro
 ```
 For example, the following use of the macro:
 ```
-.equ	DIV8_TABLE_BASE		40		; MR of first entry of 8/x table
-$DIVIDER_TABLE(DIV8_TABLE_BASE, 8)
-
-.equ	DIV32_TABLE_BASE	50		; MR of first entry of 32/x table
+.equ	DIV32_TABLE_BASE		40	; MR of first entry of 32/x table
 $DIVIDER_TABLE(DIV32_TABLE_BASE, 32)
+
+.equ	DIV48_TABLE_BASE	50		; MR of first entry of 48/x table
+$DIVIDER_TABLE(DIV48_TABLE_BASE, 48)
 
 ```
 Would produce the following assembler code:
 ```
-.equ	DIV8_TABLE_BASE		40		; MR of first entry of /8 table
-.mreg	mr40	8/3
-.mreg	mr41	8/6
-.mreg	mr42	8/9
-.mreg	mr43	8/12
+.equ	DIV32_TABLE_BASE		40	; MR of first entry of table
+;--- BEGIN MACRO: DIVIDER_TABLE
+.mreg	mr40	3/32
+.mreg	mr41	6/32
+.mreg	mr42	9/32
+.mreg	mr43	12/32
+;--- END MACRO: DIVIDER_TABLE
 
 
-.equ	DIV32_TABLE_BASE	50		; MR of first entry of /32 table
-.mreg	mr50	32/3
-.mreg	mr51	32/6
-.mreg	mr52	32/9
-.mreg	mr53	32/12
+.equ	DIV48_TABLE_BASE	50		; MR of first entry of table
+;--- BEGIN MACRO: DIVIDER_TABLE
+.mreg	mr50	3/48
+.mreg	mr51	6/48
+.mreg	mr52	9/48
+.mreg	mr53	12/48
+;--- END MACRO: DIVIDER_TABLE
 ```
 <!-- TOC --><a name="set-mr-from-2-16-bit-constants"></a>
 ## Set MR From (2) 16 Bit Constants
