@@ -279,9 +279,10 @@ Right side of condition can only be <code>0</code> or <code>acc32.sign</code><br
 <u>Supported conditions and [synonyms]</u>
 * <code>=</code> [z] [jz]
 * <code><></code> [nz] [jnz]
+* <code>!=</code> [nz] [jnz] (for 0)
+* <code>!=</code> [zc] [jzc] (for acc32.sign)
 * <code>>=</code> [gez] [jgez]
 * <code><</code> [neg] [jneg]
-* <code>!=acc32.sign</code> [zc] [jzc]
 | 
 <pre>
 jz
