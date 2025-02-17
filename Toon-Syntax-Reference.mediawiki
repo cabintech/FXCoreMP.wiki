@@ -269,15 +269,17 @@ MACHD (infers MACHRD or MACHID)
 if r7 >=0 goto mylabel
 if acc32 neg mylabel
 if r0 nz goto mylabel
+if r2 != acc32.sign
 </pre>
 | 
 GOTO keyword is optional<br>
 Must have blanks around condition, not <code>r4>=0</code><br>
+Right side of condition can only be <code>0</code> or <code>acc32.sign</code><br>
 <u>Supported conditions and [synonyms]</u>
-* <code>=0</code> [z] [jz]
-* <code><>0</code> [nz] [jnz]
-* <code>>=0</code> [gez] [jgez]
-* <code><0</code> [neg] [jneg]
+* <code>=</code> [z] [jz]
+* <code><></code> [nz] [jnz]
+* <code>>=</code> [gez] [jgez]
+* <code><</code> [neg] [jneg]
 * <code>!=acc32.sign</code> [zc] [jzc]
 | 
 <pre>
