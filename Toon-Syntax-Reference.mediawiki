@@ -273,10 +273,10 @@ if r7 >= 0 goto mylabel
 if r1 = 0 mylabel
 if acc32 < 0 mylabel
 if r0 != 0 goto mylabel
-if r2 != acc32.sign goto mylabel
+if r2 != acc32.sign mylabel
 </pre>
 | 
-<u>Supported conditions</u>
+<u>Conditions</u>
 * <code>=</code> 0
 * <code><></code> 0
 * <code>!=</code> 0
