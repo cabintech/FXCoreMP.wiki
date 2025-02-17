@@ -9,7 +9,7 @@ __TOC__
 * <code>MR</code> Memory Register - MR0-MR127
 * <code>SFR</code> Special Function Register - INx, OUTx, BOOTSTAT, etc. see FXCore documentation
 * Some statements infer the proper mnemonic based on the types of the operands
-* Currently statement tokens must be space or tab separated, e.g. <code>if r6>=0 goto label</code> is not valid
+* Currently statement tokens must be space or tab separated, e.g. <code>if r6>=0 goto label</code> is not valid, must be <code>if r6 >= 0 goto label</code>
 
 === Register Based Assignment Statements ===
 {| class="wikitable" 
@@ -266,7 +266,8 @@ MACHD (infers MACHRD or MACHID)
 | <pre>IF <cr> <cond> [GOTO] <label></pre>
 | 
 <pre>
-if r7 >=0 goto mylabel
+if r7 >= 0 goto mylabel
+if r1 = 0 mylabel
 if acc32 neg mylabel
 if r0 nz goto mylabel
 if r2 != acc32.sign
