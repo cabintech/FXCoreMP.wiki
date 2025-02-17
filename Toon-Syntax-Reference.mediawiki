@@ -266,7 +266,7 @@ Right side of condition can only be <code>0</code> or <code>acc32.sign</code>.
 ! Syntax !! Examples !! Notes !! Generated
 
 |-
-| <pre>IF <cr> <cond> [GOTO] <label></pre>
+| <pre>IF <cr> <cond> 0|acc32.sign [GOTO] <label></pre>
 | 
 <pre>
 if r7 >= 0 goto mylabel
