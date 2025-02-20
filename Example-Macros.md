@@ -42,30 +42,30 @@ $endmacro
 ```
 For example, the following use of the macro:
 ```
-.equ	DIV32_TABLE_BASE		40	; MR of first entry of 32/x table
+.equ	DIV32_TABLE_BASE	10	; MR of first entry of 32/x table
 $DIVIDER_TABLE(DIV32_TABLE_BASE, 32)
 
-.equ	DIV48_TABLE_BASE	50		; MR of first entry of 48/x table
+.equ	DIV48_TABLE_BASE	15	; MR of first entry of 48/x table
 $DIVIDER_TABLE(DIV48_TABLE_BASE, 48)
 
 ```
 Would produce the following assembler code:
 ```
-.equ	DIV32_TABLE_BASE		40	; MR of first entry of table
+.equ	DIV32_TABLE_BASE		10	; MR of first entry of table
 ;--- BEGIN MACRO: DIVIDER_TABLE
-.mreg	mr40	3/32
-.mreg	mr41	6/32
-.mreg	mr42	9/32
-.mreg	mr43	12/32
+.mreg	mr10	3/32
+.mreg	mr11	6/32
+.mreg	mr12	9/32
+.mreg	mr13	12/32
 ;--- END MACRO: DIVIDER_TABLE
 
 
-.equ	DIV48_TABLE_BASE	50		; MR of first entry of table
+.equ	DIV48_TABLE_BASE	15		; MR of first entry of table
 ;--- BEGIN MACRO: DIVIDER_TABLE
-.mreg	mr50	3/48
-.mreg	mr51	6/48
-.mreg	mr52	9/48
-.mreg	mr53	12/48
+.mreg	mr15	3/48
+.mreg	mr16	6/48
+.mreg	mr17	9/48
+.mreg	mr18	12/48
 ;--- END MACRO: DIVIDER_TABLE
 ```
 <!-- TOC --><a name="normalize-memory-register-number"></a>
