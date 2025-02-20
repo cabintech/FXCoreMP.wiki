@@ -3,6 +3,7 @@
 - [MR Table Generation With $_eval() Function](#mr-table-generation-with-_eval-function)
 - [Normalize Memory Register Number](#normalize-memory-register-number)
 - [Normalize Memory Register Name](#normalize-memory-register-name)
+- [Name and Initialize a Memory Register](#name-and-initialize-a-memory-register)
 - [Set MR From (2) 16 Bit Constants](#set-mr-from-2-16-bit-constants)
 - [Branch on Switch State LOW](#branch-on-switch-state-low)
 - [Branch on Switch State HIGH](#branch-on-switch-state-high)
@@ -90,6 +91,7 @@ Returns a memory register name from an MR number or full MR name.
 
 $macro MR_NAME(mr) mr$MR_NUMBER(${mr})
 ```
+<!-- TOC --><a name="name-and-initialize-a-memory-register"></a>
 ## Name and Initialize a Memory Register
 Defines a memory register symbolic name and initial (load) value. The MR can either be a
 simple integer number 0-127, or "mr" followed by 0-127. E.g. these generate the same code:<br>
