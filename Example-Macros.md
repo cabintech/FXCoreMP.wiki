@@ -90,6 +90,22 @@ Returns a memory register name from an MR number or full MR name.
 
 $macro MR_NAME(mr) mr$MR_NUMBER(${mr})
 ```
+## Name and Initialize a Memory Register
+Defines a memory register symbolic name and initial (load) value. The MR can either be a
+simple integer number 0-127, or "mr" followed by 0-127. E.g. these generate the same code:<br>
+`$defMR(myreg, 110, 0)`<br>
+`$defMR(myreg, mr110, 0)`
+
+Note a math expression for the MR cannot be used, e.g. "100+10" will cause an error. If an expression
+is needed, evaluate it with $_eval() like `$defMR(myreg, $_eval(100+10), 0);`
+
+```
+$macro defMR(name, mr, initVal) ++
+.rn     ${name}     $MR_NAME(${mr})
+.mreg   ${name}     ${initVal}
+$endmacro
+```
+
 
 <!-- TOC --><a name="set-mr-from-2-16-bit-constants"></a>
 ## Set MR From (2) 16 Bit Constants
