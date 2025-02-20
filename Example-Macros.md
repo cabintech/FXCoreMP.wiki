@@ -69,22 +69,25 @@ Would produce the following assembler code:
 ```
 <!-- TOC --><a name="normalize-memory-register-number"></a>
 ## Normalize Memory Register Number
-; Extracts the numeric portion of a memory register name, or returns the input
-; unchanged if it does not start with "mr". This can be used when the input may be
-; a full MR name ("mr46") or just the MR number ("46").
-;
-; $MR_NUMBER(mr46) will substitute "46"
-; $MR_NUMBER(46) will substitute "46"
+Extracts the numeric portion of a memory register name, or returns the input
+unchanged if it does not start with "mr". This can be used when the input may be
+a full MR name ("mr46") or just the MR number ("46").
+
+$MR_NUMBER(mr46) will substitute "46"
+$MR_NUMBER(46) will substitute "46"
+```
 $macro MR_NUMBER(mr) $_eval(IF (STR_STARTS_WITH("${mr}", "mr"), STR_SUBSTRING("${mr}", 2), "${mr}"))
+```
 
 <!-- TOC --><a name="normalize-memory-register-name"></a>
 ## Normalize Memory Register Name
-; Returns a memory register name from an MR number or full MR name.
-;
-; $MR_NAME(46) returns "mr46"
-; $MR_NAME(mr46) returns "mr46"
-$macro MR_NAME(mr) mr$MR_NUMBER(${mr})
+Returns a memory register name from an MR number or full MR name.
 
+$MR_NAME(46) returns "mr46"
+$MR_NAME(mr46) returns "mr46"
+```
+$macro MR_NAME(mr) mr$MR_NUMBER(${mr})
+```
 
 <!-- TOC --><a name="set-mr-from-2-16-bit-constants"></a>
 ## Set MR From (2) 16 Bit Constants
