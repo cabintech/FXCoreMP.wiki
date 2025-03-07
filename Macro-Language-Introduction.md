@@ -7,6 +7,9 @@
 
 <!-- TOC end -->
 
+![image](https://github.com/user-attachments/assets/7c6d6300-86a6-46af-929e-d9cdb49ec6d9)
+
+
 # Overview
 *FXCoreMP* was created to make some FXCore programming tasks easier. The FXCore preprocessor and assembler
 supplied by [Experimental Noize](https://www.experimentalnoize.com/product_FXCore.php) have a lot of useful 
