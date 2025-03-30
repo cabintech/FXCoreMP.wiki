@@ -11,6 +11,8 @@
    * [32-Bit Math, Shift, Logic functions](#32-bit-math-shift-logic-functions)
    * [64-Bit Summation Operations](#64-bit-summation-operations)
    * [Branching](#branching)
+   * [Inferred Instructions](#inferred-instructions)
+      + [Inferred Instructions in Macros](#inferred-instructions-in-macros)
    * [Other Assembler Instructions](#other-assembler-instructions)
    * [Code Generation](#code-generation)
    * [Standalone execution](#standalone-execution)
@@ -391,7 +393,7 @@ will infer the proper opcode, for example:
 acc32 = r0 add 6
 ```
 This would appear to be invalid from the pure FXCore instruction set because addition of an immediate constant value must be done
-with the addi instruction. In TOON code, the add instruction is an inferred instruction and the TOON processor examines the context
+with the `addi` instruction. In TOON code, the `add` instruction is an inferred instruction and the TOON processor examines the context
 and based on the use of a constant as the right-hand operand, it generates the assembler code:
 ```
 r0 addi 6
