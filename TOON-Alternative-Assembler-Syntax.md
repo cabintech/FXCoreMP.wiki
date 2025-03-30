@@ -383,6 +383,53 @@ if r9 >= 0 goto label ; Operator must have no embedded spaces
 Using this familiar IF statement coding syntax makes it easy to spot key code branching points without lots of comments,
 blank lines, or indentation to visually highlight the code flow.
 
+## Inferred Instructions
+For some instructions, the TOON process has the ability to infer the programmer's intent from the context and generate the correct code
+even when the programmer did not specify it precisely. As noted in some examples above, some instructions can be written generically and TOON
+will infer the proper opcode, for example:
+```
+acc32 = r0 add 6
+```
+This would appear to be invalid from the pure FXCore instruction set because addition of an immediate constant value must be done
+with the addi instruction. In TOON code, the add instruction is an inferred instruction and the TOON processor examines the context
+and based on the use of a constant as the right-hand operand, it generates the assembler code:
+```
+r0 addi 6
+```
+If the same TOON statement was written with a core register as the right operand:
+```
+acc32 = r0 add r12
+```
+then TOON will generate the code with the FXCore add instruction for 2 registers:
+```
+r0 add r12
+```
+Note that FXCore has both signed and unsigned ADD instructions so TOON may not correctly interpret the programmer's intent when using
+inferred instructions - in the case of the ADD instruction the inference always chooses unsigned operations. If (for example) a signed
+immediate ADD is required, then the exactly FXCore instruction must be specified:
+```
+acc32 = r0 addsi 0.6
+```
+### Inferred Instructions in Macros
+
+It can be particularly useful to used inferred instructions in macro definitions because it allows the macro to work with
+multiple types of arguments without any complicated conditional logic. For example, a macro defined like this:
+```
+$macro CALCX(inputA, inputB, outputC) ++
+  acc32 = 0
+  acc32 = acc32 or inputA
+  acc32 = acc32 sl 4
+  ...other calculations...
+$endmacro
+```
+This macro can be invoked with its first argument being a constant or a register:
+```
+$CALCX(0x7F, r4, r0)
+$CALCX(r1, r4, r0)
+```
+In either case, the first argument is OR'ed with ACC32 with the proper instruction. This can make macros
+more flexible.
+
 ## Other Assembler Instructions
 At this time there are some FXCore instructions for which no TOON syntax has been defined. These instructions should
 be written as FXCore assembler statements:
