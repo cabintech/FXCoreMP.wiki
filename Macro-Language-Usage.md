@@ -228,6 +228,12 @@ sl       r1,15          ; Move arg 2, not sure why 15 instead of 16 bits
 multrr   acc32,r8    ; acc32 = upper 32 bits of 64 bit result
 ```
 
+The number of arguments supplied on a macro invocation must match the number of arguments
+in the macro definition. If the macro allows optional arguments, those arguments can be left out as
+in `$MYMACRO(a, b, , , )` in which case the missing arguments are set to an empty string. Macros
+that allow this must be specifically written to handle the case of the argument being empty. In any
+case, the invocation must have the correct number of comma-delimiters for the correct number of arguments.
+
 If a macro has no arguments the invocation may specify an empty list "()" or omit the list
 all together. The following invocations have the same effect:
 
