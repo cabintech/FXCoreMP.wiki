@@ -479,7 +479,7 @@ java ... -Ename1=value1 -Ename2=value2
 In the following example, a macro is defined one of two ways depending on a macro environment variable:
 
 ```
-$if (debug=true)
+$if(debug=true)
 $macro GENERATE_DEBUG_DATA(fromLoc, length) ++
 ;
 ; ... code to generate some debug info ...
