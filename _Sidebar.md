@@ -2,7 +2,7 @@
 
 ### [[Macro Language Introduction]]
 
-### [Macro Language Usage](Macro-Language-Usage)
+### [Macro Language Reference](Macro-Language-Usage)
 
 ### [Example Macros](Example-Macros)
 
