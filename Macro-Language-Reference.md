@@ -446,7 +446,7 @@ For a complete reference of operators, functions and constants, see [EvalEx Proj
 # SET/IF Conditional Processing
 
 The `$set` and `$if` statements (along with command-line parameters) allow for conditional inclusion/exclusion of
-blocks of lines from the source file. These statements cannot be used inside a macro. There are
+blocks of lines from the source file. There are
 multiple use cases but a common use is to conditionally include (or exclude) code based on some
 value passed into the preprocessor at compile time. For example, it might be useful to include
 extra debug code for development builds, but exclude that code when assembling for production distribution. They
@@ -476,6 +476,10 @@ line when starting the processor. Values assigned on the command line must be si
 java ... -Ename1=value1 -Ename2=value2
 ```
 
+The `$if` and `$endif` statements enclose a block of code to be included or omitted from the output
+source file. Note that the `$if` must be immediately followed by an open parenthesis, no white space, e.g.
+`$if(x=y)`.
+
 In the following example, a macro is defined one of two ways depending on a macro environment variable:
 
 ```
@@ -487,7 +491,7 @@ $macro GENERATE_DEBUG_DATA(fromLoc, length) ++
 $endmacro
 $endif
 
-$if (debug!=true)
+$if(debug!=true)
 $macro GENERATE_DEBUG_DATA(fromLoc, length) ++
 ; Do nothing
 $endmacro
@@ -504,6 +508,10 @@ java ... -Edebug=true
 will cause the macro to expand to the debug code, otherwise it will expand to a single comment line.
 
 Currently, nested `$if` statements are not supported.
+
+Note that when `$if/$end` is inside a macro definition it is evaluated only once when the macro definition is
+first read, it is not evaluated each time the macro is expanded. So if a block is included or excluded by the
+`$if`, it will be included or excluded every time the macro is used (expanded).
 
 <!-- TOC --><a name="include-statement"></a>
 # INCLUDE Statement
