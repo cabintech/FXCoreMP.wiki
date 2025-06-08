@@ -11,6 +11,8 @@ It is worth noting that the programmer must fully understand the fully expanded 
 The examples in this
 chapter of the documentation consists of utility type macros as they are generally useful for
 many types of FXCore programs. They are drawn from our own common library of macros that we us across our FXCore code base.
+
+_**Index to Examples**_
 <!-- TOC start (generated with https://github.com/derlin/bitdowntoc) -->
 
 - [MR Table Generation With $_eval() Function](#mr-table-generation-with-_eval-function)
