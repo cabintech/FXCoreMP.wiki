@@ -496,9 +496,36 @@ this would produce:
 .rn    mr0   data
 ```
 ### Non-Integer Counters 
-A counter can use values other than integers, for example:
+A counter can use values other than integers, for example the following will produce a table of 1/8 interval values between 0.0 and 1.0. The $_eval() build in macro is used to calculate the interval.
+```
+.mreg mr10 $_count(tenths, add, $_eval(1/8))
+.mreg mr11 $_count(tenths, add, $_eval(1/8))
+.mreg mr12 $_count(tenths, add, $_eval(1/8))
+.mreg mr13 $_count(tenths, add, $_eval(1/8))
+.mreg mr14 $_count(tenths, add, $_eval(1/8))
+.mreg mr15 $_count(tenths, add, $_eval(1/8))
+.mreg mr16 $_count(tenths, add, $_eval(1/8))
+.mreg mr17 $_count(tenths, add, $_eval(1/8))
+```
+The generated code:
+```
+.mreg mr10 0
+.mreg mr11 0.125
+.mreg mr12 0.25
+.mreg mr13 0.375
+.mreg mr14 0.5
+.mreg mr15 0.625
+.mreg mr16 0.75
+.mreg mr17 0.875
 ```
 
+## $_log()
+This macro will write its argument to the console at the time the macro is expanded. It produces no source text. This can
+be useful for debugging macros or validation. This macro takes a single argument which is interpreted as a single string
+to be written to the console (after substitution of any embedded macros). Note that no quotes are required. Some examples:
+```
+$_log(Current value of mycounter is: $_count(mycounter,get,))
+```
 
 
 <!-- TOC --><a name="expression-reference-guide"></a>
