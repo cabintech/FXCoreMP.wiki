@@ -55,9 +55,9 @@ This macro takes two arguments, (1) the name to be assigned to the generated MR 
 As can be seen in the macro definition, the `$_eval(if ...)` function is used to conditionally generate source code and the `${:unique}` macro variable is used to generate unique names when no name is supplied.
 
 This macro generates 3 assembler statements for each invocation:
-1. EQU statement for the numerical register number (useful for code that needs the integer value to do relative MR table lookups). The name of the EQU will be the name supplied as the first argument, post-fixed with `_n`. If no name is supplied a unique name is generated.
-2. RN statement to name the Memory Register location. If no name is supplied a unique name is generated.
-3. MREG statement to define an initial value for the MR upon program load. If no initial value was supplied, this line will be empty.
+1. **EQU statement** for the numerical register number (useful for code that needs the integer value to do relative MR table lookups). The name of the EQU will be the name supplied as the first argument, post-fixed with `_n`. If no name is supplied a unique name is generated.
+2. **RN statement** to name the Memory Register location. If no name is supplied a unique name is generated.
+3. **MREG statement** to define an initial value for the MR upon program load. If no initial value was supplied, this line will be empty.
 
 Note that the macro uses a counter named `nextmr`. This counter value can be modified with the `$_counter()` macro to control the numerical sequencing.
 
