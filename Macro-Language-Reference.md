@@ -525,6 +525,14 @@ be useful for debugging macros or validation. This macro takes a single argument
 to be written to the console (after substitution of any embedded macros). Note that no quotes are required. Some examples:
 ```
 $_log(Current value of mycounter is: $_count(mycounter,get,))
+
+$if(debug=true)
+$_log(Building DEBUG)
+$endif
+
+$if(debug!=true)
+$_log(Building PROD)
+$endif
 ```
 
 
