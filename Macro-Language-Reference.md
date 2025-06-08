@@ -16,10 +16,10 @@
    * [_eval()](#_eval)
       + [Math Expressions](#math-expressions)
       + [String Expressions](#string-expressions)
+      + [Expression Reference Guide](#expression-reference-guide)
    * [_count()](#_count)
       + [Non-Integer Counters ](#non-integer-counters)
    * [$_log()](#_log)
-      + [Expression Reference Guide](#expression-reference-guide)
 - [SET/IF Conditional Processing](#setif-conditional-processing)
 - [INCLUDE Statement](#include-statement)
 - [Limitations](#limitations)
@@ -439,6 +439,11 @@ is used as-is (it is presumed to be a number 0-127).
 
 The IF() expression function and other string functions can be used to build some programming logic into the generation of source code.
 
+<!-- TOC --><a name="expression-reference-guide"></a>
+### Expression Reference Guide
+
+For a complete reference of operators, functions and constants, see [EvalEx Project](https://ezylang.github.io/EvalEx/references/references.html).
+
 ## _count()
 
 This build-in macro can be used to build named counters used during source code generation. For example it can be used
@@ -537,11 +542,6 @@ $_log(Building PROD)
 $endif
 ```
 
-
-<!-- TOC --><a name="expression-reference-guide"></a>
-### Expression Reference Guide
-
-For a complete reference of operators, functions and constants, see [EvalEx Project](https://ezylang.github.io/EvalEx/references/references.html).
 
 <!-- TOC --><a name="setif-conditional-processing"></a>
 # SET/IF Conditional Processing
