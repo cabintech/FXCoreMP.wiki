@@ -22,8 +22,30 @@
 
 <!-- TOC end -->
 
+There are 2 basic uses for macros:
 
-_TODO: Similar to MR Table example, add example invocations and show generated code for all examples_
+Simple 'utility' style macros to reuse and parameterize small snippets of code either because some sequence of
+operations is very common, or to avoid common mistakes in complex operations (e.g. solve it once correctly and reuse).
+These types of macros can speed up code development by making useful abstractions and reduce the level of
+cognitive load required to write and update FXCode assembler. Well chosen macro names can make reading and understanding FXCore source code
+easier. Reuse of proven snippets of code reduces copy/paste errors and promotes shared code between programs. 
+
+The other use case for macros is to wrap (and possibly parameterize) large blocks of program-specific functionality. Even if
+the code is not reused (e.g. the macro is invoked only once), it can create more structured and readable source code by
+abstracting large blocks of complex code. It is much the same reason it is good practice to extract a block of code in a high
+level language into a subroutine, even if that subroutine is called only once. Because the FXCore processor cannot branch
+backwards (e.g. it is impossible to form a loop or a subroutine) it is sometimes necessary to duplicate large blocks of code. For example, if
+a complex function needs to be applied to 2 channels it may be necessary to duplicate the code block, once for each channel.
+By encapsulating the code block in a macro and parameterizing the channel-specific details, the code block only appears once
+in the source. Bug fixes or enhancements in that code will always be included in both channels without any potential for 
+copy/paste errors or forgetting to update one of the duplicated code blocks.
+
+By using both utility-style macros and large functional block macros, we find that much of our primary program code is a rather
+short sequence of macro invocations, forming a high level and easily understood summary of how the overall program works.
+
+The examples in this
+chapter of the documentation consists of utility type macros as they are generally useful for
+many types of FXCore programs. They are drawn from our own common library of macros that we us across our FXCore code base.
 
 <!-- TOC --><a name="mr-table-generation-with-_eval-function"></a>
 ## MR Table Generation With $_eval() Function
