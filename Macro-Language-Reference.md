@@ -446,7 +446,8 @@ For a complete reference of operators, functions and constants, see [EvalEx Proj
 
 ## _count()
 
-This build-in macro can be used to build named counters used during source code generation. For example it can be used
+This build-in macro can be used to build named counters used during source code generation. Counter values are numeric and can be
+positive or negative, integer or decimal. For example it can be used
 to create a counter that automatically assigns Memory Register symbols to sequential locations. 
 
 The $_count() macro is invoked with 3 arguments:
@@ -455,7 +456,7 @@ $_count(counter-name, operation, value)
 ```
 
 The counter `name` identifies a specific counter. Counter names are global and are case insensitive. A counter is created
-the first time the name is used in a $_counter() macro invocation. The initial value of a new counter is 0. 
+the first time the name is used in a `$_counter()` macro invocation. The initial value of a new counter is 0. 
 
 The `operation`
 argument determines what is substituted into the source text in place of the macro and how (or if) the value of the
@@ -467,12 +468,12 @@ counter value _before_ the addition (e.g. this behaves as a post-fix addition).
 .rn   mr$_count(myMRcount,add,1)   datax
 .rn   mr$_count(myMRcount,add,1)   datay
 ```
-If the above was the first use of the $_count() macro with this name in the source code, it would generate:
+If the above was the first use of the `$_count()` macro with this name in the source code, it would generate:
 ```
 .rn   mr0   datax
 .rn   mr1   datay
 ```
-The value of the counter would then be 2.
+After the 2nd line was generated the value of the counter would be 2.
 
 **INC**: This is the same as `ADD` except that it generates no substitution value. This can be used to alter the value of
 a counter without producing any source code. For example:
@@ -504,16 +505,16 @@ this would produce:
 .rn    mr0   data
 ```
 ### Non-Integer Counters 
-A counter can use values other than integers, for example the following will produce a table of 1/8 interval values between 0.0 and 1.0. The $_eval() build in macro is used to calculate the interval.
+A counter can use values other than integers, for example the following will produce a table of 1/8 interval values between 0.0 and 1.0. The $_eval() built in macro is used to calculate the interval.
 ```
-.mreg mr10 $_count(tenths, add, $_eval(1/8))
-.mreg mr11 $_count(tenths, add, $_eval(1/8))
-.mreg mr12 $_count(tenths, add, $_eval(1/8))
-.mreg mr13 $_count(tenths, add, $_eval(1/8))
-.mreg mr14 $_count(tenths, add, $_eval(1/8))
-.mreg mr15 $_count(tenths, add, $_eval(1/8))
-.mreg mr16 $_count(tenths, add, $_eval(1/8))
-.mreg mr17 $_count(tenths, add, $_eval(1/8))
+.mreg mr10 $_count(eighths, add, $_eval(1/8))
+.mreg mr11 $_count(eighths, add, $_eval(1/8))
+.mreg mr12 $_count(eighths, add, $_eval(1/8))
+.mreg mr13 $_count(eighths, add, $_eval(1/8))
+.mreg mr14 $_count(eighths, add, $_eval(1/8))
+.mreg mr15 $_count(eighths, add, $_eval(1/8))
+.mreg mr16 $_count(eighths, add, $_eval(1/8))
+.mreg mr17 $_count(eighths, add, $_eval(1/8))
 ```
 The generated code:
 ```
