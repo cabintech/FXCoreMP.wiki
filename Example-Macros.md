@@ -38,9 +38,9 @@ _**Index to Examples**_
 <!-- TOC end -->
 
 ## $nextMR(): Auto Sequencing of MR Locations
-One of the tasks of creating FXCore applications is defining Memory Registers for various uses including temporary storage, lookup tables, etc. With 128 registers this can become a limited resource in complex applications. As a program evolves and features are added, it can become more difficult to identify MRs that are unused, or create a block of MRs (for say, a lookup table) that does not overlap any other usage. Looking for MR allocations that can be scattered through the program listing can be challenging.
+One of the tasks in creating FXCore applications is defining _Memory Registers_ for various uses including temporary storage, lookup tables, etc. With (only) 128 registers available this can become a limited resource in complex applications. As a program evolves and features are added, it can become more difficult to identify MRs that are unused, or create a block of MRs (for say, a lookup table) that does not overlap any other usage. Looking for MR allocations that can be scattered through the program listing can be time consuming.
 
-One solution to this is to use a macro to manage the sequencing and allocation of Memory Registers. To do this effectively the macro needs to manage the MR naming, initialization, and numerical sequencing. The macro shown here allows MR locations to be defined by name but without a fixed MR address. The macro will generate the address during the macro expansion phase of assembly, and if that numerical address needs to be used for relative MR address calculation, it is available as an EQU value (so the actual MR address is not hard coded anywhere in the source code).
+One solution is to use a macro to manage the sequencing and allocation of Memory Registers. To do this effectively the macro needs to manage the MR naming, initialization, and numerical sequencing. The macro shown here allows MR locations to be defined by name but without a fixed MR address. The macro will generate the address during the macro expansion phase of assembly, and if that numerical address needs to be used for relative MR address calculation, it is available as an EQU value (so the actual MR address is not hard coded anywhere in the source code).
 
 Each use of the macro will use the next sequential MR number, starting at 0. The macro is defined as:
 ```
@@ -52,20 +52,23 @@ $endmacro
 ```
 This macro takes two arguments, (1) the name to be assigned to the generated MR location, and (2) the initial value to be loaded into that location upon program load. If no name is required the first argument can be omitted and a name will be generated. If no initial value is required the second argument can be omitted and no MREG statement will be generated.
 
-This macro can generate up to 3 assembler statements for each invocation:
+As can be seen in the macro definition, the $_eval(if...) function is used to conditionally generate source code and the ${:unique} macro variable is used to generate unique names when no name is supplied.
+
+This macro generates 3 assembler statements for each invocation:
 1. EQU statement for the numerical register number (useful for code that needs the integer value to do relative MR table lookups). The name of the EQU will be the name supplied as the first argument, post-fixed with `_n`. If no name is supplied a unique name is generated.
 2. RN statement to name the Memory Register location. If no name is supplied a unique name is generated.
 3. MREG statement to define an initial value for the MR upon program load. If no initial value was supplied, this line will be empty.
 
-Note that the macro uses a counter named `nextmr`. This counter accessed with the `$_counter()` macro to control the numerical sequencing.
+Note that the macro uses a counter named `nextmr`. This counter value can be modified with the `$_counter()` macro to control the numerical sequencing.
 
-Example usage: This example defines a number of Memory Registers including a 8-location fully initialized lookup table (using the $_eval() macro to generate the table values), and a block of 12 uninitialized MR locations:
+**Example usage:** This example defines a number of Memory Registers including a 8-location fully initialized lookup table (using the $_eval() macro to generate the table values), and a block of 12 uninitialized MR locations:
 ```
 $nextMR(slope, 0.7) ; Some misc memory registers
 $nextMR(deltax,)
 $nextMR(deltay,)
 
-$nextMR(eighthsTable, $_count(eighths, add, $_eval(1/8))) ; Lookup table of 1/8 constants from 0.0 to 1.0
+; Lookup table of 1/8 constants from 0.0 to 1.0
+$nextMR(eighthsTable, $_count(eighths, add, $_eval(1/8))) 
 $nextMR(, $_count(eighths, add, $_eval(1/8)))
 $nextMR(, $_count(eighths, add, $_eval(1/8)))
 $nextMR(, $_count(eighths, add, $_eval(1/8)))
@@ -77,7 +80,8 @@ $nextMR(, $_count(eighths, add, $_eval(1/8)))
 $nextMR(alias1, 0)
 $nextMR(alias2, 0)
 
-$nextMR(deltaTable, 0) ; Table of 12 uninitialized values
+; Table of 12 uninitialized values
+$nextMR(deltaTable,) 
 $_count(nextmr, inc, 12); Move counter past the table
 
 $nextMR(overSigma, 0.91)
@@ -88,8 +92,8 @@ acc32 = 0
 acc32 = acc32 xor eighthsTable_n
 ; ... add desired table index ... e.g.
 acc32 = acc32 add 3
+; Load value from the table (e.g. 3rd table entry)
 r1 = [acc32]
-; r1 now has the desired eighth's value (3rd table entry)
 ```
 Some notes on the above sample:
 1. There are no fixed MR address values in the source code, so additional $nextMR() macros can be inserted without impacting any other code. 
@@ -172,8 +176,9 @@ xor        ACC32,ACC32
 xori       ACC32,EIGHTHSTABLE_N
 ; ... add desired table index ... e.g.
 addi       ACC32,3
+; Load value from the table (e.g. 3rd table entry)
 cpy_cmx    R1,ACC32
-; r1 now has the desired eighth's value (3rd table entry)
+
 
 ```
 Notice how the MR address skip from 13 to 26 to leave 12 addresses unassigned for `deltaTable`.
