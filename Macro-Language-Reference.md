@@ -437,6 +437,70 @@ is used as-is (it is presumed to be a number 0-127).
 
 The IF() expression function and other string functions can be used to build some programming logic into the generation of source code.
 
+## _count()
+
+This build-in macro can be used to build named counters used during source code generation. For example it can be used
+to create a counter that automatically assigns Memory Register symbols to sequential locations. The `operation`
+argument determine what is substituted into the source text in place of the macro (see the list of operations below). 
+
+The counter `name` identifies a specific counter. Counter names are global and are case insensitive. A counter is created
+the first time the name is used in a $_counter() macro invocation. The initial value of a new counter is 0. A counter can
+be integer or decimal. 
+
+The $_count() macro is invoked with 3 arguments:
+```
+$_count(counter-name, operation, value)
+```
+The `operation` argument must be one of:
+
+**ADD**: This operation will add the `value` argument to the current value of the counter. The substitution value will be the
+counter value _before_ the addition (e.g. this behaves as a post-fix addition).
+```
+.rn   mr$_count(myMRcount,add,1)   datax
+.rn   mr$_count(myMRcount,add,1)   datay
+```
+If the above was the first use of the $_count() macro with this name in the source code, it would generate:
+```
+.rn   mr0   datax
+.rn   mr1   datay
+```
+The value of the counter would then be 2.
+
+**INC**: This is the same as `ADD` except that it generates no substitution value. This can be used to alter the value of
+a counter without producing any source code. For example:
+```
+.rn   mr$_count(myMRcount,add,1)   table_of_8
+$_count(myMRcount,inc,8)
+```
+This would generate one line of source with the .RN statement, and a second line which is empty:
+```
+.rn   mr0   table_of_8
+ 
+```
+The counter would now contain 9.
+
+**SET**: The counter value is set to the given `value` argument, and no substitution value is generated.
+```
+$_count(mycounter, set, 64)
+```
+
+**GET**: Substitutes the current value of the counter and leaves it unmodified. The `value` argument is unused may be omitted. For example:
+```
+.equ  data_addr   $_count(myMRcount,get,)
+.rn   mr$_count(myMRcount,add,1)   data
+```
+This reserves an MR location for `data` and assigns a symbolic name to the numeric address. So upon first use
+this would produce:
+```
+.equ   data_addr   0
+.rn    mr0   data
+```
+### Non-Integer Counters 
+A counter can use values other than integers, for example:
+```
+
+
+
 <!-- TOC --><a name="expression-reference-guide"></a>
 ### Expression Reference Guide
 
