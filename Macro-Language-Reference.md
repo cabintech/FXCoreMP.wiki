@@ -12,17 +12,19 @@
       + [${:outputfile}](#outputfile)
 - [Macro Invocation (Evaluation) <a id="macro-invocation"></a>](#macro-invocation-evaluation)
    * [Positional and Named Argument Values <a id="named-args"></a>](#positional-and-named-argument-values)
-- [Builtin Macros](#builtin-macros)
+- [Predefined Macros](#predefined-macros)
    * [_eval()](#_eval)
       + [Math Expressions](#math-expressions)
       + [String Expressions](#string-expressions)
+   * [_count()](#_count)
+      + [Non-Integer Counters ](#non-integer-counters)
+   * [$_log()](#_log)
       + [Expression Reference Guide](#expression-reference-guide)
 - [SET/IF Conditional Processing](#setif-conditional-processing)
 - [INCLUDE Statement](#include-statement)
 - [Limitations](#limitations)
 
 <!-- TOC end -->
-
 
 <!-- TOC --><a name="overview"></a>
 # Overview
