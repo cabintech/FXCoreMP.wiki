@@ -52,7 +52,7 @@ $endmacro
 ```
 This macro takes two arguments, (1) the name to be assigned to the generated MR location, and (2) the initial value to be loaded into that location upon program load. If no name is required the first argument can be omitted and a name will be generated. If no initial value is required the second argument can be omitted and no MREG statement will be generated.
 
-As can be seen in the macro definition, the $_eval(if...) function is used to conditionally generate source code and the ${:unique} macro variable is used to generate unique names when no name is supplied.
+As can be seen in the macro definition, the `$_eval(if ...)` function is used to conditionally generate source code and the `${:unique}` macro variable is used to generate unique names when no name is supplied.
 
 This macro generates 3 assembler statements for each invocation:
 1. EQU statement for the numerical register number (useful for code that needs the integer value to do relative MR table lookups). The name of the EQU will be the name supplied as the first argument, post-fixed with `_n`. If no name is supplied a unique name is generated.
