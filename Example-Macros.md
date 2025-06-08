@@ -24,13 +24,13 @@
 
 There are 2 basic uses for macros:
 
-**1. **Simple 'utility' style macros to reuse and parameterize small snippets of code either because some sequence of
+**1.** Simple 'utility' style macros to reuse and parameterize small snippets of code either because some sequence of
 operations is very common, or to avoid common mistakes in complex operations (e.g. solve it once correctly and reuse).
 These types of macros can speed up code development by making useful abstractions and reduce the level of
 cognitive load required to write and update FXCode assembler. Well chosen macro names can make reading and understanding FXCore source code
 easier. Reuse of proven snippets of code reduces copy/paste errors and promotes shared code between programs. 
 
-**2. **The other use case for macros is to wrap (and possibly parameterize) large blocks of program-specific functionality. Even if
+**2.** The other use case for macros is to wrap (and possibly parameterize) large blocks of program-specific functionality. Even if
 the code is not reused (e.g. the macro is invoked only once), it can create more structured and readable source code by
 abstracting large blocks of complex code. It is much the same reason it is good practice to extract a block of code in a high
 level language into a subroutine, even if that subroutine is called only once. Because the FXCore processor cannot branch
