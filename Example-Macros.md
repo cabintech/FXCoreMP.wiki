@@ -37,6 +37,147 @@ _**Index to Examples**_
 
 <!-- TOC end -->
 
+## $nextMR(): Auto Sequencing of MR Locations
+One of the tasks of creating FXCore applications is defining Memory Registers for various uses including temporary storage, lookup tables, etc. With 128 registers this can become a limited resource in complex applications. As a program evolves and features are added, it can become more difficult to identify MRs that are unused, or create a block of MRs (for say, a lookup table) that does not overlap any other usage. Looking for MR allocations that can be scattered through the program listing can be challenging.
+
+One solution to this is to use a macro to manage the sequencing and allocation of Memory Registers. To do this effectively the macro needs to manage the MR naming, initialization, and numerical sequencing. The macro shown here allows MR locations to be defined by name but without a fixed MR address. The macro will generate the address during the macro expansion phase of assembly, and if that numerical address needs to be used for relative MR address calculation, it is available as an EQU value (so the actual MR address is not hard coded anywhere in the source code).
+
+Each use of the macro will use the next sequential MR number, starting at 0. The macro is defined as:
+```
+$macro nextMR(mrName<=, initValue<=) ++
+.equ   $_eval(if("${mrName}"!="","${mrName}_n","nextmr${:unique}_n")) $_count(nextmr,get,)
+.rn    $_eval(if("${mrName}"!="","${mrName}",  "nextmr${:unique}"))   mr$_count(nextmr,add,1)
+$_eval(if("${initValue}"!="",".mreg $_eval(if("${mrName}"!="","${mrName}","nextmr${:unique}")) ${initValue}", ""))
+$endmacro
+```
+This macro takes two arguments, (1) the name to be assigned to the generated MR location, and (2) the initial value to be loaded into that location upon program load. If no name is required the first argument can be omitted and a name will be generated. If no initial value is required the second argument can be omitted and no MREG statement will be generated.
+
+This macro can generate up to 3 assembler statements for each invocation:
+1. EQU statement for the numerical register number (useful for code that needs the integer value to do relative MR table lookups). The name of the EQU will be the name supplied as the first argument, post-fixed with `_n`. If no name is supplied a unique name is generated.
+2. RN statement to name the Memory Register location. If no name is supplied a unique name is generated.
+3. MREG statement to define an initial value for the MR upon program load. If no initial value was supplied, this line will be empty.
+
+Note that the macro uses a counter named `nextmr`. This counter accessed with the `$_counter()` macro to control the numerical sequencing.
+
+Example usage: This example defines a number of Memory Registers including a 8-location fully initialized lookup table (using the $_eval() macro to generate the table values), and a block of 12 uninitialized MR locations:
+```
+$nextMR(slope, 0.7) ; Some misc memory registers
+$nextMR(deltax,)
+$nextMR(deltay,)
+
+$nextMR(eighthsTable, $_count(eighths, add, $_eval(1/8))) ; Lookup table of 1/8 constants from 0.0 to 1.0
+$nextMR(, $_count(eighths, add, $_eval(1/8)))
+$nextMR(, $_count(eighths, add, $_eval(1/8)))
+$nextMR(, $_count(eighths, add, $_eval(1/8)))
+$nextMR(, $_count(eighths, add, $_eval(1/8)))
+$nextMR(, $_count(eighths, add, $_eval(1/8)))
+$nextMR(, $_count(eighths, add, $_eval(1/8)))
+$nextMR(, $_count(eighths, add, $_eval(1/8)))
+
+$nextMR(alias1, 0)
+$nextMR(alias2, 0)
+
+$nextMR(deltaTable, 0) ; Table of 12 uninitialized values
+$_count(nextmr, inc, 12); Move counter past the table
+
+$nextMR(overSigma, 0.91)
+$nextMR(costRatio, 6)
+
+; Load address of the Eighths table using the generated EQU name of the first entry
+acc32 = 0
+acc32 = acc32 xor eighthsTable_n
+; ... add desired table index ... e.g.
+acc32 = acc32 add 3
+r1 = [acc32]
+; r1 now has the desired eighth's value (3rd table entry)
+```
+Some notes on the above sample:
+1. There are no fixed MR address values in the source code, so additional $nextMR() macros can be inserted without impacting any other code. 
+2. The `deltax` and `deltay` memory registers have no initialize value (2nd argument) specified. Notice in the generated code (below) that the macro does not generate any MREG statement for them.
+3. All the entries of the "eighths" table except the first one have no names (1st argument) specified.
+4. Notice the use of the $_count() macro to skip over the 12 uninitialized and unnamed MR locations. 
+5. MR addresses will be used sequentially starting at 0. 
+
+The above generates the following assembler code:
+```
+.equ    slope_n    0
+.rn     slope      mr0
+.mreg   slope      0.7
+
+.equ    deltax_n  1
+.rn     deltax    mr1
+
+.equ    deltay_n  2
+.rn     deltay    mr2
+
+; Lookup table of 1/8 constants from 0.0 to 1.0
+.equ    eighthsTable_n  3
+.rn     eighthsTable    mr3
+.mreg   eighthsTable    0
+
+.equ    nextmr8_n       4
+.rn     nextmr8         mr4
+.mreg   nextmr8         0.125
+
+.equ    nextmr9_n       5
+.rn     nextmr9         mr5
+.mreg   nextmr9         0.25
+
+.equ    nextmr10_n      6
+.rn     nextmr10        mr6
+.mreg   nextmr10        0.375
+
+.equ    nextmr11_n      7
+.rn     nextmr11        mr7
+.mreg   nextmr11        0.5
+
+.equ    nextmr12_n      8
+.rn     nextmr12        mr8
+.mreg   nextmr12        0.625
+
+.equ    nextmr13_n      9
+.rn     nextmr13        mr9
+.mreg   nextmr13        0.75
+
+.equ    nextmr14_n      10
+.rn     nextmr14        mr10
+.mreg   nextmr14        0.875
+
+
+.equ    alias1_n        11
+.rn     alias1          mr11
+.mreg   alias1          0
+
+.equ    alias2_n        12
+.rn     alias2          mr12
+.mreg   alias2          0
+
+
+; Table of 12 uninitialized values
+.equ    deltaTable_n    13
+.rn     deltaTable      mr13
+.mreg   deltaTable      0
+
+.equ    overSigma_n     26
+.rn     overSigma       mr26
+.mreg   overSigma       0.91
+
+.equ    costRatio_n     27
+.rn     costRatio       mr27
+.mreg   costRatio       6
+
+
+; Load address of the Eighths table using the generated EQU name of the first entry
+xor        ACC32,ACC32
+xori       ACC32,EIGHTHSTABLE_N
+; ... add desired table index ... e.g.
+addi       ACC32,3
+cpy_cmx    R1,ACC32
+; r1 now has the desired eighth's value (3rd table entry)
+
+```
+Notice how the MR address skip from 13 to 26 to leave 12 addresses unassigned for `deltaTable`.
+
 
 <!-- TOC --><a name="mr-table-generation-with-_eval-function"></a>
 ## MR Table Generation With $_eval() Function
