@@ -447,18 +447,19 @@ For a complete reference of operators, functions and constants, see [EvalEx Proj
 ## _count()
 
 This build-in macro can be used to build named counters used during source code generation. For example it can be used
-to create a counter that automatically assigns Memory Register symbols to sequential locations. The `operation`
-argument determine what is substituted into the source text in place of the macro (see the list of operations below). 
-
-The counter `name` identifies a specific counter. Counter names are global and are case insensitive. A counter is created
-the first time the name is used in a $_counter() macro invocation. The initial value of a new counter is 0. A counter can
-be integer or decimal. 
+to create a counter that automatically assigns Memory Register symbols to sequential locations. 
 
 The $_count() macro is invoked with 3 arguments:
 ```
 $_count(counter-name, operation, value)
 ```
-The `operation` argument must be one of:
+
+The counter `name` identifies a specific counter. Counter names are global and are case insensitive. A counter is created
+the first time the name is used in a $_counter() macro invocation. The initial value of a new counter is 0. 
+
+The `operation`
+argument determines what is substituted into the source text in place of the macro and how (or if) the value of the
+counter is updated. The `operation` argument must be one of:
 
 **ADD**: This operation will add the `value` argument to the current value of the counter. The substitution value will be the
 counter value _before_ the addition (e.g. this behaves as a post-fix addition).
