@@ -266,7 +266,7 @@ ${mrTo} = acc32
 $endmacro
 ```
 <!-- TOC --><a name="branch-on-switch-state-low"></a>
-## Branch on Switch State LOW
+## $IF_SWITCH_LOW(): Branch on Switch State LOW
 ```
 ; Branch to a target label if the given (debounced) SWITCH is LOW
 ; Uses ACC32
@@ -277,7 +277,7 @@ acc32 jz ${label}
 $endmacro
 ```
 <!-- TOC --><a name="branch-on-switch-state-high"></a>
-## Branch on Switch State HIGH
+## $IF_SWITCH_HIGH(): Branch on Switch State HIGH
 ```
 ; Branch to a target label if the given (debounced) SWITCH is HIGH.
 ; The first arg should be one of the SWxDB assembler constants.
@@ -290,7 +290,7 @@ $endmacro
 ```
 
 <!-- TOC --><a name="invert-a-core-register-10-cr"></a>
-## Invert a Core Register (1.0-CR)
+## INVERT(): Invert a Core Register (Calculate 1.0-CR)
 ```
 ; Invert a positive value in "cr" and leave result in acc32.
 ; The invert is defined as 1 minus the original value for any
