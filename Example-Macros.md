@@ -96,10 +96,10 @@ acc32 = acc32 add 3
 r1 = [acc32]
 ```
 Some notes on the above sample:
-1. There are no fixed MR address values in the source code, so additional $nextMR() macros can be inserted without impacting any other code. 
+1. There are no fixed MR address values in the source code, so additional `$nextMR()` macros can be inserted without impacting any other code. 
 2. The `deltax` and `deltay` memory registers have no initialize value (2nd argument) specified. Notice in the generated code (below) that the macro does not generate any MREG statement for them.
 3. All the entries of the "eighths" table except the first one have no names (1st argument) specified.
-4. Notice the use of the $_count() macro to skip over the 12 uninitialized and unnamed MR locations. 
+4. Notice the use of the `$_count()` macro to skip over the 12 uninitialized and unnamed MR locations. 
 5. MR addresses will be used sequentially starting at 0. 
 
 The above generates the following assembler code:
@@ -227,20 +227,20 @@ Would produce the following assembler code:
 ;--- END MACRO: DIVIDER_TABLE
 ```
 <!-- TOC --><a name="normalize-memory-register-number"></a>
-## Normalize Memory Register Number
-Extracts the numeric portion of a memory register name, or returns the input
+## $MR_NUM(): Normalize Memory Register Number
+This macro extracts the numeric portion of a memory register name, or returns the input
 unchanged if it does not start with "mr". This can be used when the input may be
-a full MR name ("mr46") or just the MR number ("46").
+a full MR name ("mr46") or just the MR number ("46") and (only) the numeric portion is needed.
 
 ```
-; $MR_NUMBER(mr46) will substitute "46"
-; $MR_NUMBER(46) will substitute "46"
+; $MR_NUM(mr46) will substitute "46"
+; $MR_NUM(46) will substitute "46"
 
-$macro MR_NUMBER(mr) $_eval(IF (STR_STARTS_WITH("${mr}", "mr"), STR_SUBSTRING("${mr}", 2), "${mr}"))
+$macro MR_NUM(mr) $_eval(IF (STR_STARTS_WITH("${mr}", "mr"), STR_SUBSTRING("${mr}", 2), "${mr}"))
 ```
 
 <!-- TOC --><a name="normalize-memory-register-name"></a>
-## Normalize Memory Register Name
+## $MR_NAME(): Normalize Memory Register Name
 Returns a memory register name from an MR number or full MR name.
 
 ```
@@ -251,14 +251,14 @@ $macro MR_NAME(mr) mr$MR_NUMBER(${mr})
 ```
 
 <!-- TOC --><a name="set-mr-from-2-16-bit-constants"></a>
-## Set MR From (2) 16 Bit Constants
+## $COPY_CONST_TO_MR(): Load MR From (2) 16 Bit Constants
 ```
 ; Set an MR to a 32 bit value from (2) 16 bit constants
 ; Uses ACC32
 $macro COPY_CONST_TO_MR(mrTo, constHi, constLo) ++
-wrdld	acc32, ${constHi} 
-ori		acc32, ${constLo}
-cpy_mc	${mrTo}, acc32
+acc32.u = ${constHi} 
+acc32   = acc32 ori ${constLo}
+${mrTo} = acc32
 $endmacro
 ```
 <!-- TOC --><a name="branch-on-switch-state-low"></a>
@@ -267,9 +267,9 @@ $endmacro
 ; Branch to a target label if the given (debounced) SWITCH is LOW
 ; Uses ACC32
 $macro IF_SWITCH_LOW(switch, label) ++
-cpy_cs		acc32, SWITCH 
-andi		acc32, ${switch}
-jz			acc32, ${label}
+acc32 = SWITCH 
+acc32 = acc32 andi ${switch}
+acc32 jz ${label}
 $endmacro
 ```
 <!-- TOC --><a name="branch-on-switch-state-high"></a>
@@ -279,20 +279,12 @@ $endmacro
 ; The first arg should be one of the SWxDB assembler constants.
 ; Uses ACC32
 $macro IF_SWITCH_HIGH(switch, label) ++
-cpy_cs		acc32, SWITCH 
-andi		acc32, ${switch}
-jnz			acc32, ${label}
+acc32 = SWITCH 
+acc32 = acc32 andi ${switch}
+if acc32 !=0 goto ${label}
 $endmacro
 ```
-<!-- TOC --><a name="macro-synonym"></a>
-## Macro Synonym
-This is an example of providing an alternate name (synonym) for a macro
-```
-; Short hand for IF_SWITCH_HIGH()
-$macro IF_SWITCH(a,b) ++
-$IF_SWITCH_HIGH(${a},${b})
-$endmacro
-```
+
 <!-- TOC --><a name="invert-a-core-register-10-cr"></a>
 ## Invert a Core Register (1.0-CR)
 ```
@@ -301,26 +293,16 @@ $endmacro
 ; value between 0 and max pos (0x7FFFFFFF).
 ; Uses ACC32
 $macro INVERT(cr) ++
-wrdld	acc32, 0x7FFF 	; Load max pos value 
-ori		acc32, 0xFFFF	
-subs	acc32, ${cr}	; Leaves result in acc32
+acc32.u = 0x7FFF                ; Load max pos value 
+acc32   = acc32 ori 0xFFFF	
+acc32   = acc32 subs ${cr}      ; Leaves result in acc32
 $endmacro
 ```
-<!-- TOC --><a name="multiply-two-16-bit-numbers"></a>
-## Multiply Two 16 Bit Numbers
-Multiplying two 16 bit integers in FXCore takes several instructions, this macro simplifies this common operation.
-```
-; ACC32 = Multiply the lower 16 bits of two core registers
-$macro MULT_16(cr1, cr2, crTemp) ++
-sl			${cr1}, 16			; Move arg1 to upper 32 bits 
-cpy_cc		${crTemp}, acc32	; Save in temp 
-sl			${cr2}, 15			; Move arg 2, not sure why 15 instead of 16 bits 
-multrr		acc32, ${crTemp}	; acc32 = upper 32 bits of 64 bit result
-$endmacro
-```
+
 <!-- TOC --><a name="convert-msec-to-number-of-samples-at-48k"></a>
 ## Convert Msec to Number of Samples (At 48k)
-Convert msec to number (integral) number of delay samples, assuming 48kHz sample rate.
+Convert msec to number (integral) number of delay samples, assuming 48kHz sample rate. This is just the
+evaluation of a constant expression, no executable code is generated.
 ```
 $macro MS_TO_SAMPLES_48K(msec) ((${msec}/1000)/(1/48000))
 ```
@@ -335,25 +317,24 @@ less than 2048.
 ```
 $macro MS_TO_SAMPLES(msec) ++
 
-r0.u	= $_eval(FLOOR((${msec})*12)) ; Samples assuming 12kHz
+r0.u	= $_eval(FLOOR((${msec})*12)) ; = (msec/1000) / (1/12kHz)
 
 acc32	= BOOTSTAT		
-acc32	= acc32 andi 3          ; Mask all but PLL (sampling rate) bits [1:0]
-acc32	= acc32 add -2          ; If PLL=2 then rate is 32k 
-if acc32 =0 goto _mts_k32       ; Special case, 32k is not a multiple of 12k
+acc32	= acc32 andi 3		; Mask all but PLL (sampling rate) bits [1:0]
+acc32	= acc32 add -2		; If PLL=2 then rate is 32k 
+if acc32 =0 goto _mts_k32_${:unique}	; Special case, 32k not a multiple of 12k
 
-acc32	= acc32 add 3           ; Get original PLL value plus 1, now a multiplier for 12k rate
-acc32	= acc32 sl 15           ; Do multiply in upper 16 bits
+acc32	= acc32 add 3		; Get original PLL value plus 1, now a multiplier by 12k rate
+acc32	= acc32 sl 15		; Do multiply in upper 16 bits
 acc32	= acc32 mult r0
-goto _mts_end
+goto _mts_end_${:unique}
 
-_mts_k32: 
-acc32.u	= $_eval(FLOOR((${msec})*32)) ; Samples at 32k
+_mts_k32_${:unique}: 
+acc32.u	= $_eval(FLOOR((${msec})*32)) ; # samples at 32k
 acc32	= acc32 sr 16
 
-_mts_end:
+_mts_end_${:unique}:
 $endmacro
-
 ```
 <!-- TOC --><a name="encode-4-bytes-into-32-bit-word"></a>
 ## Encode 4 Bytes Into 32-Bit Word
@@ -362,39 +343,32 @@ $endmacro
 $macro WORD32_BYTES(msb, b2, b1, lsb) (${msb}<<24)|(${b2}<<16)|(${b1}<<8)|${lsb}
 ```
 <!-- TOC --><a name="4-way-switch-statement"></a>
-## 4-Way Switch Statement
+## $CASE4(): 4-Way Switch Statement
+This macro implements a multi-target branch based on value in a CR. A value of 0 will branch to label target0, a value of 1 will branch to target1, etc. Any value >=3 will branch to the last (default) label.
 ```
-; Multi-target branch based on value of a CR. A value of 0 will
-; branch to label target0, a value of 1 will branch to target1,
-; etc. Any value is >=3 will branch to the last (default) label.
-; Uses ACC32.
-$macro SWITCH4(crValue, target0, target1, target2, default) ++
-jz			${crValue}, ${target0}
+$macro CASE4(crValue, target0, target1, target2, default) ++
+if ${crValue} = 0 goto ${target0}
 
-cpy_cc		acc32, ${crValue}
-addi		acc32, -1			
-jz			acc32, ${target1}
+acc32 = ${crValue} add -1		
+if acc32 = 0 goto ${target1}
 
-cpy_cc		acc32, ${crValue}		
-addi		acc32, -2			
-jz			acc32, ${target2}
+acc32 = acc32 add -1		
+if acc32 = 0 goto ${target2}
 
-jmp			${default}
+goto ${default}
 $endmacro
 ```
 <!-- TOC --><a name="3-way-switch-statement"></a>
-## 3-Way Switch Statement
+## CASE3(): 3-Way Switch Statement
+This implements a multi-target branch based on value of a CR. A value of 0 will branch to label target0, a value of 1 will branch to target1, etc. If the value is >=2 will branch to the last (default) label.
 ```
-; Multi-target branch based on value of a CR. A value of 0 will
-; branch to label target0, a value of 1 will branch to target1,
-; etc. If the value is >=2 will branch to the last (default) label.
-; Uses ACC32.
-$macro SWITCH3(crValue, target0, target1, default) ++
-jz			${crValue}, ${target0}
-cpy_cc		acc32, ${crValue}		
-addi		acc32, -1			
-jz			acc32, ${target1}
-jmp			${default}
+$macro CASE3(crValue, target0, target1, default) ++
+if ${crValue} = 0 goto ${target0}
+
+acc32 = ${crValue} add -1			
+if acc32 = 0 goto ${target1}
+
+goto ${default}
 $endmacro
 ```
 
