@@ -345,7 +345,7 @@ $COPY_SFR_TO_MR(mr<=>mr106, sfr<=TAPTEMPO)
 Using the named arguments and direction indicator features together
 helps makes the code more self-documenting and macro usage less error prone.
 
-<!-- TOC --><a name="builtin-macros"></a>
+<!-- TOC --><a name="predefined-macros"></a>
 # Predefined Macros
 
 Predefined macros can be invoked like any other macro by the use of "$" followed by the macro name.
@@ -444,6 +444,7 @@ The IF() expression function and other string functions can be used to build som
 
 For a complete reference of operators, functions and constants, see [EvalEx Project](https://ezylang.github.io/EvalEx/references/references.html).
 
+<!-- TOC --><a name="_count"></a>
 ## _count()
 
 This build-in macro can be used to build named counters used during source code generation. Counter values are numeric and can be
@@ -504,6 +505,7 @@ this would produce:
 .equ   data_addr   0
 .rn    mr0   data
 ```
+<!-- TOC --><a name="non-integer-counters"></a>
 ### Non-Integer Counters 
 A counter can use values other than integers, for example the following will produce a table of 1/8 interval values between 0.0 and 1.0. The $_eval() built in macro is used to calculate the interval.
 ```
@@ -528,6 +530,7 @@ The generated code:
 .mreg mr17 0.875
 ```
 
+<!-- TOC --><a name="_log"></a>
 ## $_log()
 This macro will write its argument to the console at the time the macro is expanded. It produces no source text. This can
 be useful for debugging macros or validation. This macro takes a single argument which is interpreted as a single string
