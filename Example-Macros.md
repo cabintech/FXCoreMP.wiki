@@ -94,6 +94,9 @@ acc32 = acc32 xor eighthsTable_n
 acc32 = acc32 add 3
 ; Load value from the table (e.g. 3rd table entry)
 r1 = [acc32]
+
+; Last line of source code
+$_log(This program is using $_count(nextmr,get,) auto-assigned Memory Registers)
 ```
 Some notes on the above sample:
 1. There are no fixed MR address values in the source code, so additional `$nextMR()` macros can be inserted without impacting any other code. 
@@ -101,6 +104,7 @@ Some notes on the above sample:
 3. All the entries of the "eighths" table except the first one have no names (1st argument) specified.
 4. Notice the use of the `$_count()` macro to skip over the 12 uninitialized and unnamed MR locations. 
 5. MR addresses will be used sequentially starting at 0. 
+6. The last line will write a message to the console during assembly showing how many MR locations were auto-assigned.
 
 The above generates the following assembler code:
 ```
