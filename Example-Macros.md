@@ -15,20 +15,19 @@ many types of FXCore programs. They are drawn from our own common library of mac
 _**Index to Examples**_
 <!-- TOC start (generated with https://github.com/derlin/bitdowntoc) -->
 
+- [$nextMR(): Auto Sequencing of MR Locations](#nextmr-auto-sequencing-of-mr-locations)
 - [MR Table Generation With $_eval() Function](#mr-table-generation-with-_eval-function)
-- [Normalize Memory Register Number](#normalize-memory-register-number)
-- [Normalize Memory Register Name](#normalize-memory-register-name)
-- [Set MR From (2) 16 Bit Constants](#set-mr-from-2-16-bit-constants)
+- [$MR_NUM(): Normalize Memory Register Number](#mr_num-normalize-memory-register-number)
+- [$MR_NAME(): Normalize Memory Register Name](#mr_name-normalize-memory-register-name)
+- [$COPY_CONST_TO_MR(): Load MR From (2) 16 Bit Constants](#copy_const_to_mr-load-mr-from-2-16-bit-constants)
 - [Branch on Switch State LOW](#branch-on-switch-state-low)
 - [Branch on Switch State HIGH](#branch-on-switch-state-high)
-- [Macro Synonym](#macro-synonym)
 - [Invert a Core Register (1.0-CR)](#invert-a-core-register-10-cr)
-- [Multiply Two 16 Bit Numbers](#multiply-two-16-bit-numbers)
 - [Convert Msec to Number of Samples (At 48k)](#convert-msec-to-number-of-samples-at-48k)
 - [Convert Msec to Number of Samples (At Current Sample Rate)](#convert-msec-to-number-of-samples-at-current-sample-rate)
 - [Encode 4 Bytes Into 32-Bit Word](#encode-4-bytes-into-32-bit-word)
-- [4-Way Switch Statement](#4-way-switch-statement)
-- [3-Way Switch Statement](#3-way-switch-statement)
+- [$CASE4(): 4-Way Switch Statement](#case4-4-way-switch-statement)
+- [CASE3(): 3-Way Switch Statement](#case3-3-way-switch-statement)
 - [MR Symbolic Name and Initial Value](#mr-symbolic-name-and-initial-value)
 - [Copy SFR to MR](#copy-sfr-to-mr)
 - [Copy MR to SFR](#copy-mr-to-sfr)
@@ -37,6 +36,7 @@ _**Index to Examples**_
 
 <!-- TOC end -->
 
+<!-- TOC --><a name="nextmr-auto-sequencing-of-mr-locations"></a>
 ## $nextMR(): Auto Sequencing of MR Locations
 One of the tasks in creating FXCore applications is defining _Memory Registers_ for various uses including temporary storage, lookup tables, etc. With (only) 128 registers available this can become a limited resource in complex applications. As a program evolves and features are added, it can become more difficult to identify MRs that are unused, or create a block of MRs (for say, a lookup table) that does not overlap any other usage. Looking for MR allocations that can be scattered through the program listing can be time consuming.
 
@@ -226,7 +226,7 @@ Would produce the following assembler code:
 .mreg	mr18	12/48
 ;--- END MACRO: DIVIDER_TABLE
 ```
-<!-- TOC --><a name="normalize-memory-register-number"></a>
+<!-- TOC --><a name="mr_num-normalize-memory-register-number"></a>
 ## $MR_NUM(): Normalize Memory Register Number
 This macro extracts the numeric portion of a memory register name, or returns the input
 unchanged if it does not start with "mr". This can be used when the input may be
@@ -239,7 +239,7 @@ a full MR name ("mr46") or just the MR number ("46") and (only) the numeric port
 $macro MR_NUM(mr) $_eval(IF (STR_STARTS_WITH("${mr}", "mr"), STR_SUBSTRING("${mr}", 2), "${mr}"))
 ```
 
-<!-- TOC --><a name="normalize-memory-register-name"></a>
+<!-- TOC --><a name="mr_name-normalize-memory-register-name"></a>
 ## $MR_NAME(): Normalize Memory Register Name
 Returns a memory register name from an MR number or full MR name.
 
@@ -250,7 +250,7 @@ Returns a memory register name from an MR number or full MR name.
 $macro MR_NAME(mr) mr$MR_NUMBER(${mr})
 ```
 
-<!-- TOC --><a name="set-mr-from-2-16-bit-constants"></a>
+<!-- TOC --><a name="copy_const_to_mr-load-mr-from-2-16-bit-constants"></a>
 ## $COPY_CONST_TO_MR(): Load MR From (2) 16 Bit Constants
 ```
 ; Set an MR to a 32 bit value from (2) 16 bit constants
@@ -342,7 +342,7 @@ $endmacro
 ; Encode 4 bytes into a 32-bit word
 $macro WORD32_BYTES(msb, b2, b1, lsb) (${msb}<<24)|(${b2}<<16)|(${b1}<<8)|${lsb}
 ```
-<!-- TOC --><a name="4-way-switch-statement"></a>
+<!-- TOC --><a name="case4-4-way-switch-statement"></a>
 ## $CASE4(): 4-Way Switch Statement
 This macro implements a multi-target branch based on value in a CR. A value of 0 will branch to label target0, a value of 1 will branch to target1, etc. Any value >=3 will branch to the last (default) label.
 ```
@@ -358,7 +358,7 @@ if acc32 = 0 goto ${target2}
 goto ${default}
 $endmacro
 ```
-<!-- TOC --><a name="3-way-switch-statement"></a>
+<!-- TOC --><a name="case3-3-way-switch-statement"></a>
 ## CASE3(): 3-Way Switch Statement
 This implements a multi-target branch based on value of a CR. A value of 0 will branch to label target0, a value of 1 will branch to target1, etc. If the value is >=2 will branch to the last (default) label.
 ```
