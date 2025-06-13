@@ -61,7 +61,7 @@ This macro generates 3 assembler statements for each invocation:
 
 The macro will generate sequential MR locations from 0 to 128. Note that the macro uses a counter named `nextmr`. To alter the starting location or otherwise manipulate the sequence, this counter value can be explicitly modified with the `$_counter()` macro.
 
-**Example usage:** This example defines a number of Memory Registers including a 8-location fully initialized lookup table (using the $_eval() macro to generate the table values), and a block of 12 uninitialized MR locations:
+**Example usage:** This example defines a number of Memory Registers including an 8-location fully initialized lookup table (using the $_eval() macro to generate the table values), and a block of 12 uninitialized MR locations:
 ```
 $nextMR(slope, 0.7) ; Some misc memory registers
 $nextMR(deltax,)
