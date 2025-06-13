@@ -59,7 +59,7 @@ This macro generates 3 assembler statements for each invocation:
 2. **RN statement** to name the Memory Register location. If no name is supplied a unique name is generated.
 3. **MREG statement** to define an initial value for the MR upon program load. If no initial value was supplied, this line will be empty.
 
-The macro will generate sequential MR locations from 0 to 128. Note that the macro uses a counter named `nextmr`. To alter the starting location or otherwise manipulate the sequence, this counter value can be explicitly modified with the `$_counter()` macro.
+The macro will generate sequential MR locations from 0 to 128. Note that the macro uses a counter named `nextmr`. To alter the starting location or otherwise manipulate the sequence, this counter value can be explicitly modified with the `$_count()` macro.
 
 **Example usage:** This example defines a number of Memory Registers including an 8-location fully initialized lookup table (using the $_eval() macro to generate the table values), and a block of 12 uninitialized MR locations:
 ```
