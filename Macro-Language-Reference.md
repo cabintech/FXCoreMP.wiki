@@ -1,4 +1,43 @@
+# Paste Your Document In Here
+
 <!-- TOC start (generated with https://github.com/derlin/bitdowntoc) -->
+
+   * [And a table of contents](#and-a-table-of-contents)
+   * [On   the right<!-- TOC start (generated with https://github.com/derlin/bitdowntoc) -->](#on-the-right)
+- [Overview](#overview)
+- [Macro Definitions](#macro-definitions)
+   * [Inline Macro Definitions](#inline-macro-definitions)
+   * [Multi-Line Macro Definitions](#multi-line-macro-definitions)
+   * [Macro Argument In/Out Indicators](#macro-argument-inout-indicators)
+   * [Virtual Macro Arguments](#virtual-macro-arguments)
+      + [${:unique}](#unique)
+      + [${:sourcefile}](#sourcefile)
+      + [${:sourcefile_root}](#sourcefile_root)
+      + [${:outputfile}](#outputfile)
+- [Macro Invocation (Evaluation) <a id="macro-invocation"></a>](#macro-invocation-evaluation)
+   * [Positional and Named Argument Values <a id="named-args"></a>](#positional-and-named-argument-values)
+- [Predefined Macros](#predefined-macros)
+   * [$_eval()](#_eval)
+      + [Math Expressions](#math-expressions)
+      + [String Expressions](#string-expressions)
+      + [Expression Reference Guide](#expression-reference-guide)
+   * [$_count()](#_count)
+      + [Non-Integer Counters ](#non-integer-counters)
+   * [$_log()](#_log)
+- [SET/IF Conditional Processing](#setif-conditional-processing)
+- [INCLUDE Statement](#include-statement)
+- [Limitations](#limitations)
+   * [Use the [TOC]](#use-the-toc)
+
+<!-- TOC end -->
+
+<!-- TOC --><a name="and-a-table-of-contents"></a>
+## And a table of contents
+
+will be generated
+
+<!-- TOC --><a name="on-the-right"></a>
+## On   the right<!-- TOC start (generated with https://github.com/derlin/bitdowntoc) -->
 
 - [Overview](#overview)
 - [Macro Definitions](#macro-definitions)
@@ -355,14 +394,14 @@ a macro expansion can be used.
 All predefined macro names begin with an underscore to help distinguish them from your own macros.
 
 <!-- TOC --><a name="_eval"></a>
-## _eval()
-The _eval() predefined macro is an inline macro that can be used to evaluate mathematical or string constant expressions. Although the
+## $_eval()
+The `$_eval()` predefined macro is an inline macro that can be used to evaluate mathematical or string constant expressions. Although the
 FXCore assembler can also evaluate (math) expressions, it can only do so in specific places that expressions
 are allowed, such as .EQU statements. The FXCoreMP _eval() macro can evaluate and substitute an expression
 anywhere in the source code. This can be useful to construct source code from expression evaluation (for a 
 use case of this capability, see the _MR Table Generation_ example on the [Example Macros](Example-Macros) page).
 
-The _eval() macro takes a single argument which is the text of a math or string expression. The expression may use
+The `$_eval()` macro takes a single argument which is the text of a math or string expression. The expression may use
 symbolic names defined by earlier .EQU statements and may also include macro substitutions. For example:
 ```
 .equ       BASE_MR     40
@@ -445,13 +484,13 @@ The IF() expression function and other string functions can be used to build som
 For a complete reference of operators, functions and constants, see [EvalEx Project](https://ezylang.github.io/EvalEx/references/references.html).
 
 <!-- TOC --><a name="_count"></a>
-## _count()
+## $_count()
 
 This build-in macro can be used to build named counters used during source code generation. Counter values are numeric and can be
 positive or negative, integer or decimal. For example it can be used
 to create a counter that automatically assigns Memory Register symbols to sequential locations. 
 
-The $_count() macro is invoked with 3 arguments:
+The `$_count()` macro is invoked with 3 arguments:
 ```
 $_count(counter-name, operation, value)
 ```
@@ -652,3 +691,11 @@ macro output. Single line comments using those delimiters will appear in the exp
 3. Macro invocations may be nested to any level
 but must not be recursive (e.g. a macro must not invoke itself directly or or indirectly through other macros).
 4. Nested `$if` statements are not supported.
+
+
+side of this page.
+
+<!-- TOC --><a name="use-the-toc"></a>
+## Use the [TOC]
+
+placeholder to control where the TOC will appear
