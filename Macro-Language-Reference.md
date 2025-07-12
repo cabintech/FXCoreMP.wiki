@@ -1,10 +1,5 @@
-# Paste Your Document In Here
-
 <!-- TOC start (generated with https://github.com/derlin/bitdowntoc) -->
 
-   * [And a table of contents](#and-a-table-of-contents)
-   * [On   the right<!-- TOC start (generated with https://github.com/derlin/bitdowntoc) -->](#on-the-right)
-- [Overview](#overview)
 - [Macro Definitions](#macro-definitions)
    * [Inline Macro Definitions](#inline-macro-definitions)
    * [Multi-Line Macro Definitions](#multi-line-macro-definitions)
@@ -31,41 +26,6 @@
 
 <!-- TOC end -->
 
-<!-- TOC --><a name="and-a-table-of-contents"></a>
-## And a table of contents
-
-will be generated
-
-<!-- TOC --><a name="on-the-right"></a>
-## On   the right<!-- TOC start (generated with https://github.com/derlin/bitdowntoc) -->
-
-- [Overview](#overview)
-- [Macro Definitions](#macro-definitions)
-   * [Inline Macro Definitions](#inline-macro-definitions)
-   * [Multi-Line Macro Definitions](#multi-line-macro-definitions)
-   * [Macro Argument In/Out Indicators](#macro-argument-inout-indicators)
-   * [Virtual Macro Arguments](#virtual-macro-arguments)
-      + [${:unique}](#unique)
-      + [${:sourcefile}](#sourcefile)
-      + [${:sourcefile_root}](#sourcefile_root)
-      + [${:outputfile}](#outputfile)
-- [Macro Invocation (Evaluation) <a id="macro-invocation"></a>](#macro-invocation-evaluation)
-   * [Positional and Named Argument Values <a id="named-args"></a>](#positional-and-named-argument-values)
-- [Predefined Macros](#predefined-macros)
-   * [_eval()](#_eval)
-      + [Math Expressions](#math-expressions)
-      + [String Expressions](#string-expressions)
-      + [Expression Reference Guide](#expression-reference-guide)
-   * [_count()](#_count)
-      + [Non-Integer Counters ](#non-integer-counters)
-   * [$_log()](#_log)
-- [SET/IF Conditional Processing](#setif-conditional-processing)
-- [INCLUDE Statement](#include-statement)
-- [Limitations](#limitations)
-
-<!-- TOC end -->
-
-<!-- TOC --><a name="overview"></a>
 # Overview
 
 FXCoreMP reads an FXCore assembler source file (usually named "*.fxc") and writes an output file which is
