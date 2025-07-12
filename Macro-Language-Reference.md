@@ -1,5 +1,6 @@
 <!-- TOC start (generated with https://github.com/derlin/bitdowntoc) -->
 
+- [Overview](#overview)
 - [Macro Definitions](#macro-definitions)
    * [Inline Macro Definitions](#inline-macro-definitions)
    * [Multi-Line Macro Definitions](#multi-line-macro-definitions)
@@ -26,6 +27,7 @@
 
 <!-- TOC end -->
 
+<!-- TOC --><a name="overview"></a>
 # Overview
 
 FXCoreMP reads an FXCore assembler source file (usually named "*.fxc") and writes an output file which is
