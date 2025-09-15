@@ -187,6 +187,26 @@ cpy_cmx    R1,ACC32
 ```
 Notice how the MR address skip from 13 to 26 to leave 12 addresses unassigned for `deltaTable`.
 
+**_Note on integer initialization values:_** The FXCore assembler tends to interpret constants as S.31 values from -1.0 to +0.9999, even if those constants appear to be integers. The FXCore documentation indicates the use of FLOOR(), CEIL(), and TRUNCATE() functions to make integer values, but due to some anomalies in the assembler math implementation even simple explicit integer constants get interpreted incorrectly, so a statement such as:
+```
+.mreg mr1 16355
+```
+will cause an assembler error:
+_ERROR: Line number 00000: "16355" - Value is outside the allowed range for an S.31 of -1.0 to 0.999999999534338_
+
+In order to force the assembler to understand the value as a simple integer, an add mathematical trick has to be played:
+```
+.mreg mr1 (CEILING(16355))/(2^31-2)
+```
+This will avoid the assembler error and initialize the MR location to the value 0x00003FE3 as intended. It is useful to put that math in a macro for easier use:
+```
+$macro INT(expr) (CEILING(${expr}))/(2^31-2)
+```
+With that macro definition, an MR location can be reserved and initialized with a simple integer like:
+```
+$nextMR(mr1, $INT(16355))
+```
+
 
 <!-- TOC --><a name="mr-table-generation-with-_eval-function"></a>
 ## MR Table Generation With $_eval() Function
