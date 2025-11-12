@@ -67,9 +67,9 @@ cpy_sc
 |-
 | 
 <pre>
-<cr> = ACC64.U</code>
-<cr> = ACC64.L</code>
-<cr> = ACC64.SAT</code>
+<cr> = ACC64.U
+<cr> = ACC64.L
+<cr> = ACC64.SAT
 ACC64.U = <cr>
 ACC64.L = <cr>
 </pre>
