@@ -23,7 +23,6 @@
 - [SET/IF Conditional Processing](#setif-conditional-processing)
 - [INCLUDE Statement](#include-statement)
 - [Limitations](#limitations)
-   * [Use the [TOC]](#use-the-toc)
 
 <!-- TOC end -->
 
@@ -653,11 +652,3 @@ macro output. Single line comments using those delimiters will appear in the exp
 3. Macro invocations may be nested to any level
 but must not be recursive (e.g. a macro must not invoke itself directly or or indirectly through other macros).
 4. Nested `$if` statements are not supported.
-
-
-side of this page.
-
-<!-- TOC --><a name="use-the-toc"></a>
-## Use the [TOC]
-
-placeholder to control where the TOC will appear
