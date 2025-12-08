@@ -13,7 +13,7 @@ __TOC__
 
 === Register Based Assignment Statements ===
 These are assignment statements that copy data from one register to another. An FXCore 'register' may a Core Register (CR), Memory Register (MR) or Special Function Register (SFR). TOON only allows assignments for which there exists a single FXCore instruction that can 
-implement it. E.g. it is not possible to move data between Memory Registers with a single instruction, thus the assignment <pre>MR6 = MR29</pre> is
+implement it. E.g. it is not possible to move data between Memory Registers with a single instruction, thus the assignment <code>MR6 = MR29</code> is
 invalid and would be flagged as an error.
 
 {| class="wikitable" 
