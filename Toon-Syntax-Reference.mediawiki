@@ -41,7 +41,6 @@ cpy_cs
 cpy_mc
 cpy_sc
 </pre>
-
 |-
 | <pre><targetCR> = [<sourceCR>]</pre>
 | 
