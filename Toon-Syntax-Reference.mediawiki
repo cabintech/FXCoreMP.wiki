@@ -93,6 +93,7 @@ ldacc64l
 
 
 === Delay Memory Load/Store/Interpolate ===
+These assignment statements move data between Core Registers and the FXCore delay memory. Data can be read or written by constant address, by an address contained in a CR ("indirect" addressing) or by an absolute address in a CR ("absolute indirect" addressing).
 {|
 ! Syntax !! Examples !! Notes !! Generated 
 
@@ -148,6 +149,7 @@ interp
 |}
 
 === 32 Bit Operations ===
+The following are assignment statements that update the ACC32 Core Register by application of a function to 2 operands. FXCore has a wide range of 32-bit functions including bitwise logic, shifting, add, subtract, and multiply. Some functions have different variations depending on the type (constant or register) of the operations. If the function names OR, AND, XOR, SL, SR, or MULT are used, TOON will examine the operand types and automatically infer the correct FXCore instruction (see [Inferred Instructions](https://github.com/cabintech/FXCoreMP/wiki/TOON-Alternative-Assembler-Syntax#inferred-instructions)).
 {|
 ! Syntax !! Examples !! Notes
 
