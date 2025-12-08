@@ -264,11 +264,25 @@ MACHD (infers MACHRD or MACHID)
 |}
 
 === Conditional Branching ===
-GOTO keyword is optional in IF statements. Blanks must surround the condition, e.g. <code>r4>=0</code> would not be recognized.
-Right side of condition can only be <code>0</code> or <code>acc32.sign</code>.
+There are 3 basic forms of writing conditional branches in TOON. The simplest is the (un)conditional GOTO which is just a synonym for the FXCore assembler JMP instruction. Conditional branching can be done in an IF ... GOTO form which is much more readable form of the FXCore test-and-branch instructions, or a more high level language-like form of IF ... THEN ... ELSE... ENDIF blocks which formulate all the FXCore testing, branching, and
+labels to build a complete IF-THEN-ELSE style of code. Such blocks can be nested to any level.
+
+Note that the conditions supported by TOON are only those that can be implemented in a single FXCore branch instruction as indicated in the Notes column below.
 
 {|
 ! Syntax !! Examples !! Notes !! Generated
+
+|-
+| 
+<pre>
+JMP <label>
+GOTO <label>
+</pre>
+| 
+<pre>goto mylabel</pre>
+| 
+Unconditional branch.<br>JMP and GOTO are synonyms.
+| <pre>jmp</pre>
 
 |-
 | <pre>IF <cr> <cond> 0|acc32.sign [GOTO] <label></pre>
@@ -300,14 +314,46 @@ jzc
 |-
 | 
 <pre>
-JMP <label>
-GOTO <label>
+IF <cr> <cond> 0|ACC32.SIGN [THEN]
+    ; Do this if <cond> is true
+ELSE
+    ; Do this if <cond> is false
+ENDIF
 </pre>
 | 
-<pre>goto mylabel</pre>
+<pre>
+if r5 != 0 then
+    acc32 = r0
+    acc32 = acc32 sr 2
+else
+    acc32 = r1
+    acc32 = acc32 sl 2
+endif
+
+if acc32 = 0
+    then r1 = r10
+    else r1 = r11
+endif
+
+if r2 > 0 then r2 = r2 sr 1
+endif
+</pre>
 | 
-Unconditional branch.<br>JMP and GOTO are synonyms.
-|
+<u>Conditions</u>
+* <code>=</code> 0
+* <code><></code> 0
+* <code>!=</code> 0
+* <code>!=</code> acc32.sign
+* <code>>=</code> 0
+* <code><</code> 0
+| 
+<pre>
+jz
+jnz
+jgez
+jneg
+jzc
+</pre>
 |}
 
 === Other Instructions ===
