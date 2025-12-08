@@ -149,7 +149,7 @@ interp
 |}
 
 === 32 Bit Operations ===
-The following are assignment statements that update the ACC32 Core Register by application of a function to 2 operands. FXCore has a wide range of 32-bit functions including bitwise logic, shifting, add, subtract, and multiply. Some functions have different variations depending on the type (constant or register) of the operations. If the function names OR, AND, XOR, SL, SR, or MULT are used, TOON will examine the operand types and automatically infer the correct FXCore instruction (see [Inferred Instructions](https://github.com/cabintech/FXCoreMP/wiki/TOON-Alternative-Assembler-Syntax#inferred-instructions)).
+The following are assignment statements that update the ACC32 Core Register by application of a function to 2 operands. FXCore has a wide range of 32-bit functions including bitwise logic, shifting, add, subtract, and multiply. Some functions have different variations depending on the type (constant or register) of the operations. If the function names OR, AND, XOR, SL, SR, or MULT are used, TOON will examine the operand types and automatically infer the correct FXCore instruction (see [https://github.com/cabintech/FXCoreMP/wiki/TOON-Alternative-Assembler-Syntax#inferred-instructions Inferred Instructions]).
 {|
 ! Syntax !! Examples !! Notes
 
