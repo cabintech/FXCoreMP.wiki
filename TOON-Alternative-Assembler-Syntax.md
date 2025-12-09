@@ -344,44 +344,81 @@ See the [Syntax Reference](Syntax#64bit) for all the 64 bit operation statements
 
 ## Branching
 
-Like assignments, basic assembler syntax for branching uses the same syntax as all other statements. TOON allows conditional
-branching to be express in a more familiar `IF` statement syntax with clearly readable conditions. For example the
-assembler statement:
-```
-jgez        acc32,save_range		 
-```
+Basic FXCore assembler syntax for branching uses the same syntax as all other statements making it difficult to quickly see and understand what code is conditionally executed.
 
-is rewritten as:
-```
-if acc32 >=0 goto save_range
-```
+TOON converts the cryptic test-and-branch assembler mnemonics into familiar high level language constructs like <code>IF</code>, <code>GOTO</code>, and <code>IF-THEN-ELSE</code> blocks using common conditional tests like <code>=</code>, <code>!=</code>, <code>></code>, etc. This greatly improves the readability of the code. When used with indenting these constructs provide instant visibility of where code is conditionally executed. Conditional code blocks can be nested to any level.
 
-This TOON syntax is different than assignments and other operations, so the branch points in the code are obvious. The test
-condition uses familer boolean expression operators and how it operates is clear from the statement format. The `goto` token in the IF statement is
-optional and can be omitted. The condition can be written with boolean operators as shown above, or by using
-the assembler mnemonic such as `jgez` or just the condition part of the mnemonic `gez` in place of the operator. The following are
-all equivalent and produce the same assembler instructions:
-```
+For experienced programmers there is a cognitive challenge in assembler test-and-branch logic. In assembler, the code immediately following the test is executed when the condition is _false_. In high level languages the code following an `IF` statement is executed when the condition is _true_. For example:
+<pre>
+Assembler Syntax                 TOON Syntax
+
+jz acc32, label1                 if acc32 != 0 then
+  wrdel delaymem, acc32            (delaymem) = acc32
+  cpy_cc acc32, temp               acc32 = temp
+  cpy_mc mr107, acc32              mr102 = acc32
+label1:                          endif
+</pre>
+In this example, a conditional block of code is executed when ACC32 _not_ is zero, but in assembler syntax the condition is written as ACC32 _equals_ zero. E.g. the condition indicates when to skip the block (take the branch) instead of when to execute it (do not branch). This inverted form of branch logic is just cognitive noise for programmers used to IF-THEN-ELSE style conditional execution. It requires a sort of mental inversion to understand the program flow.
+
+When program logic requires multiple nested conditional execution paths, the branching logic and labeling can make it even harder to understand. TOON will automatically generate all the required branch logic and target labels to implement IF-THEN-ELSE style conditional execution to any level of nesting.
+For example, the following assembler code:
+<pre>
+cpy_cc r6, temp
+cpy_cs acc32,in0
+wrdel delaymem0,acc32
+cpy_cs acc32,in1
+wrdel delaymem1,acc32
+jnz temp, label2 
+cpy_cs temp,pot0_smth
+wrdld temp1,delayLen
+multrr temp,temp1
+jz acc32, label2
+cpy_cc scaleFactorMax,scaleFactorMin
+cpy_cc scaleFactorMin,temp
+label1:
+cpy_cs acc32,in1
+wrdel delaymem1,acc32
+cpy_cs temp,pot2_smth
+label2:
+abs acc32
+cpy_cc scaleFactorRange,acc32</pre>
+can be written in TOON as:
+<pre>
+r6 = temp
+acc32 = in0
+(delaymem0)	= acc32
+acc32 = in1
+(delaymem1)	= acc32
+if temp = 0 then
+    temp = pot0_smth 
+    temp1.u	= delayLen
+    acc32 = temp mult temp1
+    if r7 != 0 then
+        temp = scaleFactorMax	
+        scaleFactorMax = scaleFactorMin
+    endif
+    acc32 = 0
+    (delaymem1) = acc32
+endif
+acc32 = abs acc32
+scaleFactorRange = acc32</pre>
+The TOON syntax for the conditional blocks of code are easy to see and there is no need to create unique labels for each branch.
+
+In addition to the IF-THEN-ELSE blocks, TOON supports direct test-and-branch logic with a an `IF-GOTO` syntax that is made easier to read by using familiar boolean operators.The `GOTO` token in the `IF` statement is
+optional and can be omitted. 
+<pre>
 if r9 >=0 goto save_range
-if r9 gez save_range
-if r9 jgez goto save_range
-```
-Of course the choice of condition operators is limited to those directly supported by FXCore branch
-instructions, so the only allowed operators are:
-* <code>=0</code> The register is zero
-* <code><>0</code> or <code>!=0</code> The regsiter is not equal to zero
-* <code>>=0</code> The register is greater than or equal to zero
-* <code><0</code> The register is less than zero (e.g.negative)
-* <code>!=acc32.sign</code> The register does not have the same sign as ACC32
-  
-Note the operators are single glyphs (tokens) and must be space/tab separated from surrounding text. The following will not
-be understood by TOON and will cause an error to be flagged:
-```
-if r9>=0 goto label ; Need space between register and operator
-if r9 >= 0 goto label ; Operator must have no embedded spaces
-```
-(Future versions may relax some of these syntatic requirements).
+if acc32 = 0 goto alldone
+</pre>
 
+The choice of condition operators is limited to those directly supported by FXCore branch
+instructions, so the only allowed operators are:
+* <code>= 0</code> The register is zero
+* <code><> 0</code> or <code>!= 0</code> The regsiter is not equal to zero
+* <code>>= 0</code> The register is greater than or equal to zero
+* <code><0 </code> The register is less than zero (e.g.negative)
+* <code>!= acc32.sign</code> The register does not have the same sign as ACC32
+  
 Using this familiar IF statement coding syntax makes it easy to spot key code branching points without lots of comments,
 blank lines, or indentation to visually highlight the code flow.
 
