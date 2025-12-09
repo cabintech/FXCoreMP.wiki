@@ -264,10 +264,7 @@ MACHD (infers MACHRD or MACHID)
 |}
 
 === Conditional Branching ===
-There are 3 basic forms of writing branch ("IF" logic) in TOON. The simplest is the unconditional <code>GOTO</code> which is just a synonym for the FXCore assembler <code>JMP</code> instruction. Conditional branching can be done in an <code>IF ... GOTO</code> form which is much more readable form of the FXCore test-and-branch instructions, or a more high level language-like form of <code>IF ... THEN ... ELSE... ENDIF</code> blocks which formulate all the FXCore testing, branching, and
-labels to build a complete IF-THEN-ELSE style of code. Such blocks can be nested to any level.
-
-Note that the conditions supported by TOON are only those that can be implemented in a single FXCore branch instruction as indicated in the Notes column below.
+The 3 basic forms of writing conditional execution logic in TOON are described in the table below - unconditional <code>GOTO</code> statements, conditional branching with <code>IF ... GOTO</code> statements, and <code>IF ... THEN ... ELSE... ENDIF</code> code blocks. Only <code>IF...THEN</code> style conditionals (must) be terminated with an <code>ENDIF</code> statement. See if [https://github.com/cabintech/FXCoreMP/wiki/TOON-Alternative-Assembler-Syntax#branching Conditional Branching] for more information on TOON conditional execution statements.
 
 {|
 ! Syntax !! Examples !! Notes !! Generated
@@ -296,12 +293,12 @@ if r2 != acc32.sign mylabel
 </pre>
 | 
 <u>Conditions</u>
-* <code>=</code> 0
-* <code><></code> 0
-* <code>!=</code> 0
-* <code>!=</code> acc32.sign
-* <code>>=</code> 0
-* <code><</code> 0
+* <code>= 0</code>
+* <code><> 0</code>
+* <code>!= 0</code>
+* <code>!= ACC32.SIGN</code>
+* <code>>= 0</code>
+* <code>< 0</code>
 | 
 <pre>
 jz
@@ -316,7 +313,7 @@ jzc
 <pre>
 IF <cr> <cond> 0|ACC32.SIGN [THEN]
     ; Do this if <cond> is true
-ELSE
+[ELSE]
     ; Do this if <cond> is false
 ENDIF
 </pre>
@@ -340,12 +337,12 @@ endif
 </pre>
 | 
 <u>Conditions</u>
-* <code>=</code> 0
-* <code><></code> 0
-* <code>!=</code> 0
-* <code>!=</code> acc32.sign
-* <code>>=</code> 0
-* <code><</code> 0
+* <code>= 0</code>
+* <code><> 0</code>
+* <code>!= 0</code>
+* <code>!= ACC32.SIGN</code>
+* <code>>= 0</code>
+* <code>< 0</code>
 | 
 <pre>
 jz
