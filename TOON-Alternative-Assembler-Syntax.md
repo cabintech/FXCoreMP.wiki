@@ -10,7 +10,7 @@
       + [64/32 Bit Assignments](#6432-bit-assignments)
    * [32-Bit Math, Shift, Logic functions](#32-bit-math-shift-logic-functions)
    * [64-Bit Summation Operations](#64-bit-summation-operations)
-   * [Branching](#branching)
+   * [Conditional Branching](#conditional-branching)
    * [Inferred Instructions](#inferred-instructions)
       + [Inferred Instructions in Macros](#inferred-instructions-in-macros)
    * [Other Assembler Instructions](#other-assembler-instructions)
@@ -206,7 +206,7 @@ TOON to implement a multiply operation on the 2 operands. TOON infers the proper
 the proper assembly instruction (`multrr` in this case because both operands are core registers). There are several
 such generic TOON operators to reduce the distracting detail in the code. See the [TOON Syntax Reference](Toon-Syntax-Reference) for other
 inferred instructions.
-* The conditional branch on line 14 is written as a familier "if" statement. (See [Conditional Branching](#Conditional_Branching) section below).
+* The conditional branch on line 14 is written as a familier "if" statement. (See [Conditional Branching](#conditional-branching) section below).
 
 Many of these features are described in the following sections.
 
