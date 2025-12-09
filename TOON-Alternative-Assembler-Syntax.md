@@ -4,7 +4,7 @@
 - [Target Of Operations Notation (TOON)](#target-of-operations-notation-toon)
    * [Target of an instruction](#target-of-an-instruction)
    * [Readability of TOON statements](#readability-of-toon-statements)
-   * [Assignment statements](#assignment-statements)
+   * [Assignment statements](#assignment-statements)f
       + [Delay Memory Assignments](#delay-memory-assignments)
       + [Memory Register Assignments](#memory-register-assignments)
       + [64/32 Bit Assignments](#6432-bit-assignments)
@@ -38,7 +38,7 @@ processor, but it can also be run as a stand alone tool.
 We found that re-formatting our existing FXCore assembly code into TOON statements has
 improved our ability to modify, maintain, and develop new code features with
 fewer errors and less
-time consulting the FXCore instruction set documentation. Data movement and code
+time consulting the FXCore instruction set documentation. Data movement and conditional
 branching become more apparent which makes the code easier to understand (especially when coming
 back to FXCore development after being away from it for a while).
 
@@ -206,7 +206,7 @@ TOON to implement a multiply operation on the 2 operands. TOON infers the proper
 the proper assembly instruction (`multrr` in this case because both operands are core registers). There are several
 such generic TOON operators to reduce the distracting detail in the code. See the [TOON Syntax Reference](Toon-Syntax-Reference) for other
 inferred instructions.
-* The conditional branch on line 14 is written as a familier "if" statement. (See [Branching](#Branching) section below).
+* The conditional branch on line 14 is written as a familier "if" statement. (See [Conditional Branching](#Conditional_Branching) section below).
 
 Many of these features are described in the following sections.
 
@@ -342,7 +342,7 @@ statement above, TOON will generate the immediate instruction `macri`.
 
 See the [Syntax Reference](Syntax#64bit) for all the 64 bit operation statements.
 
-## Branching
+## Conditional Branching
 
 Basic FXCore assembler syntax for branching uses the same syntax as all other statements making it difficult to quickly see and understand what code is conditionally executed.
 
