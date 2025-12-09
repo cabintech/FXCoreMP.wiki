@@ -264,7 +264,7 @@ MACHD (infers MACHRD or MACHID)
 |}
 
 === Conditional Branching ===
-There are 3 basic forms of writing conditional branches in TOON. The simplest is the (un)conditional GOTO which is just a synonym for the FXCore assembler JMP instruction. Conditional branching can be done in an IF ... GOTO form which is much more readable form of the FXCore test-and-branch instructions, or a more high level language-like form of IF ... THEN ... ELSE... ENDIF blocks which formulate all the FXCore testing, branching, and
+There are 3 basic forms of writing branch ("IF" logic) in TOON. The simplest is the unconditional <code>GOTO</code> which is just a synonym for the FXCore assembler <code>JMP</code> instruction. Conditional branching can be done in an <code>IF ... GOTO</code> form which is much more readable form of the FXCore test-and-branch instructions, or a more high level language-like form of <code>IF ... THEN ... ELSE... ENDIF</code> blocks which formulate all the FXCore testing, branching, and
 labels to build a complete IF-THEN-ELSE style of code. Such blocks can be nested to any level.
 
 Note that the conditions supported by TOON are only those that can be implemented in a single FXCore branch instruction as indicated in the Notes column below.
@@ -285,7 +285,7 @@ Unconditional branch.<br>JMP and GOTO are synonyms.
 | <pre>jmp</pre>
 
 |-
-| <pre>IF <cr> <cond> 0|acc32.sign [GOTO] <label></pre>
+| <pre>IF <cr> <cond> 0|ACC32.SIGN [GOTO] <label></pre>
 | 
 <pre>
 if r7 >= 0 goto mylabel
@@ -356,19 +356,73 @@ jzc
 </pre>
 |}
 
+=== Effects Instructions ===
+{|
+! Syntax !! Examples !! Generated
+
+|-
+| 
+<u>'''Chorus'''</u><br>
+General form:<br>
+<code>ACC32,R15 = ACC32 CHORUS <depth>, LFO[0|1|2|3], [+|-]SIN|COS, (const-addr)</code>
+<br>
+''depth'' may be CR, MR, or constant
+<br>
+| 
+<pre>
+acc32,r15 = acc32 chorus 128, lfo2, -cos, (membuff)
+acc32,r15 = acc32 chorus r4, lfo1, sin, (200)
+</pre>
+| 
+<pre>
+chr
+</pre>
+
+|-
+| 
+<u>'''All-Pass Filter'''</u><br>
+General form:<br>
+<code>ACC32,R15 = ACC32 ALLPASS <coeff>, <head>, <tail></code>
+<br>
+<br>
+Specific forms:<br>
+<pre>
+ACC32,R15 = ACC32 ALLPASS <cont-coeff>, (<head-addr>),    (<tail-addr>)
+ACC32,R15 = ACC32 ALLPASS <cr-coeff>,   (<head-addr>),    (<tail-addr>)
+ACC32,R15 = ACC32 ALLPASS <cr-coeff>,   (<CR-addr-head>), (<CR-addr-tail>) 
+ACC32,R15 = ACC32 ALLPASS <cr-coeff>,   <MR> 
+</pre>
+| 
+Constant head/tail addresses:<br>
+<pre>
+acc32,r15 = acc32 allpass 0.44, (200), (300)
+acc32,r15 = acc32 allpass r12, (membuff), (membuff#)
+</pre>
+Indirect head/tail addresses via CRs:<br>
+<pre>
+acc32,r15 = acc32 allpass r12, (r0), (r1)
+</pre>
+Single delay element in MR:<br>
+<pre>
+acc32,r15 = acc32 allpass r12, mr110
+</pre>
+| 
+<pre>
+apa
+apb
+apra
+aprb
+aprra
+aprrb
+apma
+apmb
+</pre>
+|}
+
 === Other Instructions ===
 There are not currently TOON statements for the remainder of the FXCore instruction
 set. The following instructions should be coded in regular FXCore assembler format.
 <pre>
-apa -0.1, 200
-apb 0.1, 0
-apra r0, 200
-aprb r0, 0
-aprra r0, r1
-aprrb r0, r1
-apma r0, mr10
-apmb r0, mr10
-chr lfo0|SIN, 200
 pitch rmp0|L4096, 4096
 set user0|15, r0
 </pre>
