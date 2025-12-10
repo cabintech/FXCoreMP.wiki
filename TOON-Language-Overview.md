@@ -208,7 +208,7 @@ TOON to implement a multiply operation on the 2 operands. TOON infers the proper
 the proper assembly instruction (`multrr` in this case because both operands are core registers). There are several
 such generic TOON operators to reduce the distracting detail in the code. See the [TOON Syntax Reference](Toon-Syntax-Reference) for other
 inferred instructions.
-* The conditional branch on line 14 is written as a familier "if" statement. (See [Conditional Branching](#conditional-branching) section below).
+* The conditional branch on line 14 is written as a familiar "if-then" statement block. (See [Conditional Branching](#conditional-branching) section below).
 
 Many of these features are described in the following sections.
 
