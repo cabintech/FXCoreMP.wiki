@@ -304,7 +304,7 @@ acc32 = r4 xor r9
 acc32 = acc32 sl r8 ; Correct instruction will be inferred
 acc32 = r0 andi 0xF
 ```
-This gives move of a high level programming expression syntax to these instructions. The function between the 2 operands can be any of the 
+This gives more of a high level programming expression syntax to these instructions. The function between the 2 operands can be any of the 
 FXCore 32-bit math or logic instruction nmemonics. TOON extends some mnemonics to make them generic, and then generates a correct mnemonic
 by inferrence from the operand types. For example the 2nd statement above shows the "SL" instruction but the right side is a register
 so the correct mnemonic should be "SLR". TOON recognizes "SL" as a inferrable instruction and substitutes the correct mnemonic. The
