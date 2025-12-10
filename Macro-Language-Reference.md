@@ -559,8 +559,11 @@ extra debug code for development builds, but exclude that code when assembling f
 might also be used to include or exclude optional feature or experimental code.
 
 These statements operate on macro 'environment' variables defined either by `$setenv` statements or values passed
-on the command line. (These variables should not be confused with operating system environment variables, these are
-specific to the macro processor and are not related to operating system environment variables). 
+on the command line. 
+>[!NOTE]
+>These variables should not be confused with operating system environment variables. These variables are
+>specific to the macro processor and are not related to any operating system concept of 'environment' variables. 
+
 Macro environment variables have a name and value. If a variable has not been defined
 (e.g. no `$setenv` statement has created it, and it was not specified on the command line) then it's value
 is assumed to be an empty string. Macro environment names and values are *case-insensitive*.
