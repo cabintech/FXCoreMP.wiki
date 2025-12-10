@@ -183,12 +183,12 @@ That same block of code in TOON format:
 11. acc32          = temp mult temp1
 12. scaleFactorMax = acc32
 13. acc32          = scaleFactorMax subs scaleFactorMin
-14. if acc32 >=0 goto save_range
-15. temp           = scaleFactorMax
-16. scaleFactorMax = scaleFactorMin
-17. scaleFactorMin = temp 
-18. acc32          = abs acc32
-19. save_range: 
+14. if acc32 < 0 then
+15.     temp           = scaleFactorMax
+16.     scaleFactorMax = scaleFactorMin
+17.     scaleFactorMin = temp 
+18.     acc32          = abs acc32
+19. endif
 20. scaleFactorRange = acc32
 ```
 
