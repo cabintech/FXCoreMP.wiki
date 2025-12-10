@@ -360,16 +360,24 @@ jzc
 |-
 | 
 '''See [https://github.com/cabintech/FXCoreMP/wiki/TOON-Language-Overview#chorus-instruction Chorus Instruction]'''
-<br>
+<br><br>
 General form:<br>
-<code>ACC32,R15 = ACC32 CHORUS <depth>, LFO[0|1|2|3], [+|-]SIN|COS, (const-addr)</code>
+<code>ACC32,R15 = CHORUS <depth>, LFO[0|1|2|3], [+|-]SIN|COS, (const-addr)</code>
 <br>
-''depth'' may be CR, MR, or constant
-<br>
+* ''depth'' may be CR, MR, or constant<br>
+* <code>R15</code> is omitted from left side when ''depth'' is <code>R15</code>
+
+Specific forms:<br>
+<pre>
+ACC32,R15 = CHORUS <depthCR>, <LFOn>, [+|-]<SIN|COS>, (<const-addr>)
+ACC32,R15 = CHORUS <depthMR>, <LFOn>, [+|-]<SIN|COS>, (<const-addr>)
+ACC32,R15 = CHORUS <depthConst>, <LFOn>, [+|-]<SIN|COS>, (<const-addr>)
+ACC32 = CHORUS r15, <LFOn>, [+|-]<SIN|COS>, (<const-addr>)
+</pre>
 | 
 <pre>
-acc32,r15 = acc32 chorus 128, lfo2, -cos, (membuff)
-acc32,r15 = acc32 chorus r4, lfo1, sin, (200)
+acc32,r15 = chorus 128, lfo2, -cos, (membuff)
+acc32,r15 = chorus r4, lfo1, sin, (200)
 </pre>
 | 
 <pre>
@@ -379,7 +387,7 @@ chr
 |-
 | 
 '''See [https://github.com/cabintech/FXCoreMP/wiki/TOON-Language-Overview#all-pass-filter-instructions All Pass Filter Instruction]'''
-<br>
+<br><br>
 General form:<br>
 <code>ACC32,R15 = ACC32 ALLPASS <coeff>, <head>, <tail></code>
 <br>
