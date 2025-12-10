@@ -13,6 +13,7 @@
    * [Conditional Branching](#conditional-branching)
    * [Inferred Instructions](#inferred-instructions)
       + [Inferred Instructions in Macros](#inferred-instructions-in-macros)
+   * [All Pass Filter Instructions](#all-pass-filter-instructions)
    * [Other Assembler Instructions](#other-assembler-instructions)
    * [Code Generation](#code-generation)
    * [Standalone execution](#standalone-execution)
@@ -469,7 +470,7 @@ $CALCX(r1, r4, r0)
 In either case, the first argument is OR'ed with ACC32 with the proper instruction. This can make macros
 more flexible.
 
-## All Pass Filters
+## All Pass Filter Instructions
 FXCore implements all-pass filters using a pair of 2 instructions. It requires
 careful reading of the FXCore manual to use the instruction pair properly as some things are somewhat counter-intuitive
 and there are side effects not apparent from the assembler mnemonics. To support multiple address modes and
@@ -478,6 +479,25 @@ coefficient sources there are 4 pairs of instructions for a total of 8 assembler
 TOON simplifies all-pass filter coding by encapsulating all of the options in a single assignment statement. This assignment
 follows the TOON convention in that it fully expresses the target of the operation and all the sources. It also follows the
 convention of enclosing indirect addressing in parenthesis.
+
+**Note:** It is highly recommended to read the FXCore Application Note #8 to understand the all-pass filter concepts. However that document does not describe how to code the filter instructions.
+
+The general form of the TOON all-pass filter statement is:
+
+`ACC32,R15 = ACC32 ALLPASS <coeff>, <head>, <tail>`
+
+The left side of the assignment is ACC32 and R15, both of which are overwritten (thus are targets) of the all-pass filter instructions. Note that R15 is used as a temporary value, but since it is overwritten it appears on the left side of the assignment as a reminder that the value of this register is replaced by the operation. 
+
+The right side starts with ACC32 ALLPASS followed by a comma-separated list of the filter coefficient, the address of the head of the block, and the address of the tail of the block. The coefficient can be
+* a constant value such as `0.45`, or
+* name of a CR which contains the coefficient value.
+
+The head / tail addresses can be
+* constant values enclosed in parens denoting an indirect delay memory address, or
+* names of CR enclosed in parens denoting indirect addressing by values in the CRs, or
+* an MR that contains a single delay value (only one MR should be specified, it will be both the head and the tail)
+
+This TOON statement will generate both of the instructions required to implement the filter operation. The exact instructions generated is determined by the types of the coefficient and types of head/tail addresses. Not all combinations of coefficient types and address types are allowed, see the [TOON Syntax Reference](#effects-instructions) for all possible forms.
 
 ## Other Assembler Instructions
 At this time there are some FXCore instructions for which no TOON syntax has been defined. These instructions should
