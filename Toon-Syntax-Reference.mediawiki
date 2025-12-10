@@ -359,7 +359,8 @@ jzc
 
 |-
 | 
-<u>'''Chorus'''</u><br>
+'''See [https://github.com/cabintech/FXCoreMP/wiki/TOON-Language-Overview#chorus-instruction Chorus Instruction]'''
+<br>
 General form:<br>
 <code>ACC32,R15 = ACC32 CHORUS <depth>, LFO[0|1|2|3], [+|-]SIN|COS, (const-addr)</code>
 <br>
@@ -377,7 +378,8 @@ chr
 
 |-
 | 
-<u>'''All-Pass Filter'''</u><br>
+'''See [https://github.com/cabintech/FXCoreMP/wiki/TOON-Language-Overview#all-pass-filter-instructions All Pass Filter Instruction]'''
+<br>
 General form:<br>
 <code>ACC32,R15 = ACC32 ALLPASS <coeff>, <head>, <tail></code>
 <br>
