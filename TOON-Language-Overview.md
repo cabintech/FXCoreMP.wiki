@@ -513,9 +513,9 @@ The TOON `ALLPASS` statement will generate both of the instructions required to 
 The FXCore chorus instruction (`CHR`) has some specific requirements for the use of R15 and how the sample depth must be set in that register. To simplify the use of this instruction, TOON provides a statement that encapsulates the loading of R15 and execution of the CHR instruction. This insures that R15 is loaded properly immediately before executing the chorus instruction. As with other assembler instructions, TOON also simplifies the syntax and makes the side effects (targets and sources) explicit.
 
 The general form of the TOON chorus instruction is:<br>
-`ACC32,R15 = ACC32 CHORUS <depth>, LFO[0|1|2|3], [+|-]SIN|COS, (const-addr)`
+`ACC32,R15 = CHORUS <depth>, LFO[0|1|2|3], [+|-]SIN|COS, (const-addr)`
 
-TOON will generate 2 instructions for each CHORUS statement. First, TOON will generate code to load the `<depth>` value into R15, then the `CHR` instruction is generated. There is a special case, if depth is given as R15, then no code is generated to load it.
+TOON will generate 2 instructions for each CHORUS statement. First, TOON will generate code to load the `<depth>` value into R15, then the `CHR` instruction is generated. In the special case of when depth is `R15`, no code is generated to load it and `,R15` is omitted from the left side of the assignment.
 
 The `<depth>` value may be
 * a constant, in which case TOON generates code to load the 16-bit constant into the upper half of R15
@@ -533,10 +533,10 @@ Examples:
 <pre>
 .mem membuff1 512
 
-acc32,r15 = acc32 chorus 128, lfo1, -cos, (membuff1)
+acc32,r15 = chorus 128, lfo1, -cos, (membuff1)
 </pre>
 
-It may seem odd to see both ACC32 and R15 on the left side of this assignment, but this is a visual reminder that both of these registers will be overwritten (ACC32 with the chorus result, R15 with the `<depth>` value as required by the CHR instruction).
+It may seem odd to see both ACC32 and R15 on the left side of this assignment, but this is a visual reminder that both of these registers will be overwritten (ACC32 with the chorus result, R15 with the `<depth>` value as required by the CHR instruction). If the depth is `R15` then no code is generated to modify it, thus in that case `R15` does not appear on the left side of the assignment.
 
 
 
