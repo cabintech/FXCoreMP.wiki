@@ -6,7 +6,7 @@
 
 ### [Example Macros](Example-Macros)
 
-### [TOON Alternative Syntax](https://github.com/cabintech/FXCoreMP/wiki/TOON-Alternative-Assembler-Syntax)
+### [The TOON Alternative Syntax](https://github.com/cabintech/FXCoreMP/wiki/TOON-Alternative-Assembler-Syntax)
 
 ### [TOON Syntax Reference](Toon-Syntax-Reference)
 
