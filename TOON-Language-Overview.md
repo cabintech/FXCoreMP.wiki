@@ -497,21 +497,21 @@ The head / tail addresses can be
 * names of CR enclosed in parens denoting indirect addressing by values in the CRs, or
 * an MR that contains a single delay value (only one MR should be specified, it will be both the head and the tail)
 
-This TOON statement will generate both of the instructions required to implement the filter operation. The exact instructions generated is determined by the types of the coefficient and types of head/tail addresses. Not all combinations of coefficient types and address types are allowed, see the [TOON Syntax Reference](https://github.com/cabintech/FXCoreMP/wiki/Toon-Syntax-Reference#effects-instructions) for all possible forms.
+Examples:
+<pre>
+acc32,r15 = ac32 allpass 0.45, (membuff1), (membuff1#) ; Constant coeff and memory addresses
+
+acc32,r15 = acc32 allpass r11, mr101 ; Filter a single value in a MR
+
+acc32,r15 = acc32 allpass r11, (r0), (r1) ; Coeff in R11, memory addresses in R0 and R1
+</pre>
+
+The TOON `ALLPASS` statement will generate both of the instructions required to implement the filter operation. The exact instructions generated is determined by the types of the coefficient and types of head/tail addresses. Not all combinations of coefficient types and address types are allowed, see the [TOON Syntax Reference](https://github.com/cabintech/FXCoreMP/wiki/Toon-Syntax-Reference#effects-instructions) for all possible forms.
 
 ## Other Assembler Instructions
 At this time there are some FXCore instructions for which no TOON syntax has been defined. These instructions should
 be written as FXCore assembler statements:
 ```
-apa
-apb
-apra
-aprb
-aprra
-aprrb
-apma
-apmb
-chr
 pitch
 set
 ```
@@ -519,8 +519,7 @@ A future version may define a TOON syntax for these instructions.
 
 ## Code Generation
 
-The TOON processor translates TOON to FXCore assembler statements one-for-one. Each TOON statement generates exactly
-one assembler statement. The goal is to improve the development experience and ease-of-understanding for FXCore
+In general the TOON processor translates TOON statements to FXCore assembler statements one-for-one (a few TOON statements generate multiple FXCore instructions). The goal is to improve the development experience and ease-of-understanding for FXCore
 assembler code, not to actually implement a higher level language. Even within the confines of assembler
 and the FXCore instruction set, TOON provides a (subjectively) better experience for software development.
 
