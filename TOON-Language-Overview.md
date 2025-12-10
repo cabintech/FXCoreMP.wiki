@@ -4,7 +4,7 @@
 - [Target Of Operations Notation (TOON)](#target-of-operations-notation-toon)
    * [Target of an instruction](#target-of-an-instruction)
    * [Readability of TOON statements](#readability-of-toon-statements)
-   * [Assignment statements](#assignment-statements)f
+   * [Assignment statements](#assignment-statements)
       + [Delay Memory Assignments](#delay-memory-assignments)
       + [Memory Register Assignments](#memory-register-assignments)
       + [64/32 Bit Assignments](#6432-bit-assignments)
