@@ -497,7 +497,7 @@ The head / tail addresses can be
 * names of CR enclosed in parens denoting indirect addressing by values in the CRs, or
 * an MR that contains a single delay value (only one MR should be specified, it will be both the head and the tail)
 
-This TOON statement will generate both of the instructions required to implement the filter operation. The exact instructions generated is determined by the types of the coefficient and types of head/tail addresses. Not all combinations of coefficient types and address types are allowed, see the [TOON Syntax Reference](#effects-instructions) for all possible forms.
+This TOON statement will generate both of the instructions required to implement the filter operation. The exact instructions generated is determined by the types of the coefficient and types of head/tail addresses. Not all combinations of coefficient types and address types are allowed, see the [TOON Syntax Reference](https://github.com/cabintech/FXCoreMP/wiki/Toon-Syntax-Reference#effects-instructions) for all possible forms.
 
 ## Other Assembler Instructions
 At this time there are some FXCore instructions for which no TOON syntax has been defined. These instructions should
