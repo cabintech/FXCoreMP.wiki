@@ -14,6 +14,7 @@
    * [Inferred Instructions](#inferred-instructions)
       + [Inferred Instructions in Macros](#inferred-instructions-in-macros)
    * [All Pass Filter Instructions](#all-pass-filter-instructions)
+   * [Chorus Instruction](#chorus-instruction)
    * [Other Assembler Instructions](#other-assembler-instructions)
    * [Code Generation](#code-generation)
    * [Standalone execution](#standalone-execution)
@@ -507,6 +508,37 @@ acc32,r15 = acc32 allpass r11, (r0), (r1) ; Coeff in R11, memory addresses in R0
 </pre>
 
 The TOON `ALLPASS` statement will generate both of the instructions required to implement the filter operation. The exact instructions generated is inferred by the types of the coefficient and types of head/tail addresses. Not all combinations of coefficient types and address types are allowed, see the [TOON Syntax Reference](https://github.com/cabintech/FXCoreMP/wiki/Toon-Syntax-Reference#effects-instructions) for all possible forms.
+
+## Chorus Instruction
+The FXCore chorus instruction (`CHR`) has some specific requirements for the use of R15 and how the sample depth must be set in that register. To simplify the use of this instruction, TOON provides a statement that encapsulates the loading of R15 and execution of the CHR instruction. This insures that R15 is loaded properly immediately before executing the chorus instruction. As with other assembler instructions, TOON also simplifies the syntax and makes the side effects (targets and sources) explicit.
+
+The general form of the TOON chorus instruction is:<br>
+`ACC32,R15 = ACC32 CHORUS <depth>, LFO[0|1|2|3], [+|-]SIN|COS, (const-addr)`
+
+TOON will generate 2 instructions for each CHORUS statement. First, TOON will generate code to load the `<depth>` value into R15, then the `CHR` instruction is generated. There is a special case, if depth is given as R15, then no code is generated to load it.
+
+The `<depth>` value may be
+* a constant, in which case TOON generates code to load the 16-bit constant into the upper half of R15
+* a CR, in which case TOON generates code to copy the CR to R15. Note the CR must have the depth in the upper 16 bits.
+* an MR, in which case TOON generates the code to copy the MR to R15. Note the MR must have the depth in the upper 16 bits.
+* R15 in which case TOON does not generate any code to load R15, it is assumed R15 contains the depth in the upper 16 bits.
+
+The `LFOx` value must be one of `LFO0`, `LFO1`, `LFO2`, `LFO3` as defined by the FXCore instruction set documentation.
+
+The 3rd value must be either `SIN` or `COS` and may optionally be prefixed with a `+` or `-` symbol. If no symbol is given then `+` is assumed.
+
+The `const-addr` must be a delay memory address constant enclosed in parens.
+
+Examples:
+<pre>
+.mem membuff1 512
+
+acc32,r15 = acc32 chorus 128, lfo1, -cos, (membuff1)
+</pre>
+
+It may seem odd to see both ACC32 and R15 on the left side of this assignment, but this is a visual reminder that both of these registers will be overwritten (ACC32 with the chorus result, R15 with the `<depth>` value as required by the CHR instruction).
+
+
 
 ## Other Assembler Instructions
 At this time there are some FXCore instructions for which no TOON syntax has been defined. These instructions should
