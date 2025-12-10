@@ -469,6 +469,16 @@ $CALCX(r1, r4, r0)
 In either case, the first argument is OR'ed with ACC32 with the proper instruction. This can make macros
 more flexible.
 
+## All Pass Filters
+FXCore implements all-pass filters using a pair of 2 instructions. It requires
+careful reading of the FXCore manual to use the instruction pair properly as some things are somewhat counter-intuitive
+and there are side effects not apparent from the assembler mnemonics. To support multiple address modes and
+coefficient sources there are 4 pairs of instructions for a total of 8 assembler mnemonics.
+
+TOON simplifies all-pass filter coding by encapsulating all of the options in a single assignment statement. This assignment
+follows the TOON convention in that it fully expresses the target of the operation and all the sources. It also follows the
+convention of enclosing indirect addressing in parenthesis.
+
 ## Other Assembler Instructions
 At this time there are some FXCore instructions for which no TOON syntax has been defined. These instructions should
 be written as FXCore assembler statements:
