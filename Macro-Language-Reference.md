@@ -20,7 +20,7 @@
    * [$_count()](#_count)
       + [Non-Integer Counters ](#non-integer-counters)
    * [$_log()](#_log)
-- [SET/IF Conditional Processing](#setif-conditional-processing)
+- [SETENV/IFENV Conditional Processing](#setif-conditional-processing)
 - [INCLUDE Statement](#include-statement)
 - [Limitations](#limitations)
 
@@ -34,9 +34,9 @@ a modified version of the input. Modifications are made by the processing of mac
 file. The FXCoreMP processor is a textual substitution system, it does not generally evaluate mathematical expressions or
 perform higher level functions (although the [_eval()](#_eval) predefined macro can be used to explicitly perform mathematical 
 and string expression evaluation). Although the macro nesting and arguments can be elaborate, ultimately it results
-in text substitution. There is some limited conditional processing (see `$set` and `$if` statements).
+in text substitution. There is also conditional processing capabilities (see `$setenv` and `$ifenv` statements).
 
-FXCoreMP treats macro names, argument names, and if-conditions, as *case-insensitive*.
+FXCoreMP treats macro names, argument names, and ifenv-conditions, as *case-insensitive*.
  
 The FXCoreMP macro language supports the following statements: <!-- https://www.tablesgenerator.com/markdown_tables -->
 | Description                                         | Macro Syntax           |
@@ -45,8 +45,8 @@ The FXCoreMP macro language supports the following statements: <!-- https://www.
 | [Macro invocation](#macro-invocation-evaluation)       | ```$<name>(val1,val2,...)```<br>```$<name>(arg1=val1,arg2=val2,...)```  |
 | [Expression evaluation](#_eval)  | ```$_eval(expression)```  |
 | [Embed a file](#include-statement)           | ```$include <filename>``` |
-| [Set env value](#setif-conditional-processing)          | ```$set <envparm>=<value>```                           |
-| [Conditional processing](#setif-conditional-processing) | ```$if (<envparm>=<value>)```<br>```$if (<envparm>!=<value>)```<br>```$endif```     |
+| [Set env value](#setif-conditional-processing)          | ```$setenv <envparm>=<value>```                           |
+| [Conditional processing](#setif-conditional-processing) | ```$ifenv <envparm>=<value>```<br>```$ifenv <envparm>!=<value>```<br>```$endenv```     |
 
 Each of these are described in the following sections.
 
@@ -538,41 +538,42 @@ to be written to the console (after substitution of any embedded macros). Note t
 ```
 $_log(Current value of mycounter is: $_count(mycounter,get,))
 
-$if(debug=true)
+$ifenv debug=true
 $_log(Building DEBUG)
-$endif
+$endenv
 
-$if(debug!=true)
+$ifenv debug!=true
 $_log(Building PROD)
-$endif
+$endenv
 ```
 
 
 <!-- TOC --><a name="setif-conditional-processing"></a>
-# SET/IF Conditional Processing
+# SETENV/IFENV Conditional Processing
 
-The `$set` and `$if` statements (along with command-line parameters) allow for conditional inclusion/exclusion of
+The `$setenv` and `$ifenv` statements (along with command-line parameters) allow for conditional inclusion/exclusion of
 blocks of lines from the source file. There are
 multiple use cases but a common use is to conditionally include (or exclude) code based on some
 value passed into the preprocessor at compile time. For example, it might be useful to include
 extra debug code for development builds, but exclude that code when assembling for production distribution. They
 might also be used to include or exclude optional feature or experimental code.
 
-These statements operate on macro 'environment' variables defined either by `$set` statements or values passed
-on the command line. (Not to be confused with operating system environment variables, these are
-specific to the macro processing system). Macro environment variables have a name and value. If a variable has not been defined
-(e.g. no `$set` statement has created it, and it was not specified on the command line) then it's value
+These statements operate on macro 'environment' variables defined either by `$setenv` statements or values passed
+on the command line. (These variables should not be confused with operating system environment variables, these are
+specific to the macro processor and are not related to operating system environment variables). 
+Macro environment variables have a name and value. If a variable has not been defined
+(e.g. no `$setenv` statement has created it, and it was not specified on the command line) then it's value
 is assumed to be an empty string. Macro environment names and values are *case-insensitive*.
 
-The `$set` statement has the following syntax:
+The `$setenv` statement has the following syntax:
 
 ```
-$set <name>=<value>
+$setenv <name>=<value>
 ```
 
 The environment variable of the given name will be assigned the value on the right side of the "=". The
 value will be trimmed of leading and trailing whitespace, and includes everything up to a comment
-or the end of the line.
+or the end of the line. The name cannot include blanks, parens, or the `=` character.
 
 This is a simple text assignment, the value is not interpreted in any way (it cannot be a macro invocation).
 Alternatively, an environment variable may be assigned a value by passing an argument on the end of the command
@@ -582,26 +583,28 @@ line when starting the processor. Values assigned on the command line must be si
 java ... -Ename1=value1 -Ename2=value2
 ```
 
-The `$if` and `$endif` statements enclose a block of code to be included or omitted from the output
-source file. Note that the `$if` must be immediately followed by an open parenthesis, no white space, e.g.
-`$if(x=y)`.
+A block of code to be conditionally included is enclosed by the `$ifenv` and `$endenv` statement. If the
+condition on the `$ifenv` statement is _true_ then the code block is included, otherwise it is omitted. There
+are two forms of the `$ifenv` statement:
+`$ifenv varname = value`
+`$ifenv varname != value'
 
 In the following example, a macro is defined one of two ways depending on a macro environment variable:
 
 ```
-$if(debug=true)
+$ifenv debug=true
 $macro GENERATE_DEBUG_DATA(fromLoc, length) ++
 ;
 ; ... code to generate some debug info ...
 ;
 $endmacro
-$endif
+$endenv
 
-$if(debug!=true)
+$ifenv debug != true
 $macro GENERATE_DEBUG_DATA(fromLoc, length) ++
 ; Do nothing
 $endmacro
-$endif
+$endenv
 ```
 
 When this macro is evaluated it will either create the debug generation code, or just a comment line depending on
@@ -613,11 +616,11 @@ java ... -Edebug=true
 
 will cause the macro to expand to the debug code, otherwise it will expand to a single comment line.
 
-Currently, nested `$if` statements are not supported.
+Currently, nested `$ifenv` statements are not supported.
 
-Note that when `$if/$end` is inside a macro definition it is evaluated only once when the macro definition is
+Note that when `$ifenv/$endenv` is inside a macro definition it is evaluated only once when the macro definition is
 first read, it is not evaluated each time the macro is expanded. So if a block is included or excluded by the
-`$if`, it will be included or excluded every time the macro is used (expanded).
+`$ifenv`, it will be included or excluded every time the macro is used (expanded).
 
 <!-- TOC --><a name="include-statement"></a>
 # INCLUDE Statement
@@ -651,4 +654,4 @@ macro output. Single line comments using those delimiters will appear in the exp
 2. Macro definitions may not appear inside other macro definitions. 
 3. Macro invocations may be nested to any level
 but must not be recursive (e.g. a macro must not invoke itself directly or or indirectly through other macros).
-4. Nested `$if` statements are not supported.
+4. Nested `$ifenv` statements are not supported.
