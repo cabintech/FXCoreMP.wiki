@@ -506,7 +506,7 @@ acc32,r15 = acc32 allpass r11, mr101 ; Filter a single value in a MR
 acc32,r15 = acc32 allpass r11, (r0), (r1) ; Coeff in R11, memory addresses in R0 and R1
 </pre>
 
-The TOON `ALLPASS` statement will generate both of the instructions required to implement the filter operation. The exact instructions generated is determined by the types of the coefficient and types of head/tail addresses. Not all combinations of coefficient types and address types are allowed, see the [TOON Syntax Reference](https://github.com/cabintech/FXCoreMP/wiki/Toon-Syntax-Reference#effects-instructions) for all possible forms.
+The TOON `ALLPASS` statement will generate both of the instructions required to implement the filter operation. The exact instructions generated is inferred by the types of the coefficient and types of head/tail addresses. Not all combinations of coefficient types and address types are allowed, see the [TOON Syntax Reference](https://github.com/cabintech/FXCoreMP/wiki/Toon-Syntax-Reference#effects-instructions) for all possible forms.
 
 ## Other Assembler Instructions
 At this time there are some FXCore instructions for which no TOON syntax has been defined. These instructions should
