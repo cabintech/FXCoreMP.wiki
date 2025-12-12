@@ -264,7 +264,7 @@ MACHD (infers MACHRD or MACHID)
 |}
 
 === Conditional Branching ===
-The 3 basic forms of writing conditional execution logic in TOON are described in the table below - unconditional <code>GOTO</code> statements, conditional branching with <code>IF ... GOTO</code> statements, and <code>IF ... THEN ... ELSE... ENDIF</code> code blocks. Only <code>IF...THEN</code> style conditionals (must) be terminated with an <code>ENDIF</code> statement. See [https://github.com/cabintech/FXCoreMP/wiki/TOON-Alternative-Assembler-Syntax#branching Conditional Branching] for more information on TOON conditional execution statements.
+The 3 basic forms of writing conditional execution logic in TOON are described in the table below - unconditional <code>GOTO</code> statements, conditional branching with <code>IF ... GOTO</code> statements, and <code>IF ... THEN ... ELSE... ENDIF</code> code blocks. Only <code>IF...THEN</code> style conditionals (must) be terminated with an <code>ENDIF</code> statement. See https://github.com/cabintech/FXCoreMP/wiki/TOON-Language-Overview#conditional-branching Conditional Branching] for more information on TOON conditional execution statements.
 
 {|
 ! Syntax !! Examples !! Notes !! Generated
