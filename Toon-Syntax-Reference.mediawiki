@@ -332,7 +332,9 @@ if acc32 = 0
     else r1 = r11
 endif
 
-if r2 > 0 then r2 = r2 sr 1
+if r2 > 0 then
+    acc32 = r2 sr 1
+    out1 = acc32
 endif
 </pre>
 | 
@@ -351,6 +353,18 @@ jgez
 jneg
 jzc
 </pre>
+
+|-
+| 
+<pre>
+IF <cr> <cond>  0|ACC32.SIGN THEN <stmt>
+</pre>
+|
+<pre>
+if acc32 < 0 then acc32 = 0
+</pre>
+|
+Special form of single line IF-THEN-stmt has no ELSE and no ENDIF.
 |}
 
 === Effects Instructions ===
