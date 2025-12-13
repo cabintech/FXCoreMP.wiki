@@ -57,7 +57,7 @@ cpy_sc
 | <pre><cr>.U = <const></pre>
 | 
 <code>r0.u = 0xFF</code>
-| Copy 16 bit immediate value to upper half of CR
+| Copy 16 bit immediate value to upper half of CR<br>and zero lower half
 | <pre>wrdld</pre>
 
 |-
