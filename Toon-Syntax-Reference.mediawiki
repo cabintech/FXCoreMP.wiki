@@ -149,30 +149,64 @@ interp
 |}
 
 === 32 Bit Operations ===
-The following are assignment statements that update the ACC32 Core Register by application of a function (FXCore instruction) to 2 operands. FXCore has a wide range of 32-bit functions including bitwise logic, shifting, add, subtract, and multiply. Some functions have different variations depending on the type (constant or register) of the operations. If the function names OR, AND, XOR, SL, SR, or MULT are used, TOON will examine the operand types and automatically infer the correct FXCore instruction (see [https://github.com/cabintech/FXCoreMP/wiki/TOON-Alternative-Assembler-Syntax#inferred-instructions Inferred Instructions]).
+The following are assignment statements that update the ACC32 Core Register by application of a function (FXCore instruction) to 2 operands. FXCore has a range of 32-bit functions including bitwise logic, shifting, add, subtract, and multiply. Some functions have different variations depending on the operand type (constant or register), and variations for logical versus arithmetic/saturating functions. In all there are 22 different FXCore mnemonics for 7 basic functions (add, subtract, multiply, and, or, xor, shift).
+
+TOON simplifies the 32-bit functions with common programming symbols like <code>+</code> for ADD, <code>*</code> for multiply, etc. TOON will examine the operand types and automatically infer the correct FXCore instruction variation (see [https://github.com/cabintech/FXCoreMP/wiki/TOON-Alternative-Assembler-Syntax#inferred-instructions Inferred Instructions]). Using the symbols instead of FXCore assembler mnemonics reduces the amount of detail required (e.g. ADD vs ADDI vs ADDS vs ADDSI) making the source code simpler and more intuitive to read (and don't have to remember all those similar-but-different mnemonics).
+
+Although use of the symbols is recommended, these assignment statements allow direct use of any valid FXCore 32-bit operation mnemonic as the function if that form is preferred. 
 {|
 ! Syntax !! Examples !! Notes
 
 |-
-| <pre>ACC32 = <op1> <instr> <op2></pre>
+| <pre>ACC32 = <op1> <function> <op2></pre>
 | 
+<u>Symbol Examples</u>
 <pre>
-ACC32 = r0 xor r0
-ACC32 = r0 and r1
-ACC32 = r0 andi 0x7
-ACC32 = r10 and 5 + 2
-ACC32 = r1 multri 0.4
-ACC32 = r1 mult r2
+ACC32 = R0 & 0x04
+ACC32 = R0 >> 2
+ACC32 = R0 <<< R1
+ACC32 = R0 + R1
+ACC32 = R0 -- R1
+ACC32 = ACC32 ^ 0xF0
+ACC32 = ACC32 * 0.1
+</pre>
+
+<u>Mnemonic Examples</u>
+<pre>
+ACC32 = r0 xori 0x04
+ACC32 = R0 sr 2
+ACC32 = R0 slsr R1
+ACC32 = R0 add R1
+ACC32 = R0 subs R1
+ACC32 = ACC32 xori 0xF0
+ACC32 = ACC32 multri 0.1
 </pre>
 ----
 Immediate or Register inferred<br>
 by operand type
 <pre>
-ACC32 = r0 or 0x7
-ACC32 = r0 sl r7
+ACC32 = r0 | 0x7
+ACC32 = r0 | r7
 </pre>
 | 
-<u>Math instructions</u>
+
+<u>Symbol Functions</u>
+<pre>
++   : Add
+++  : Add arithmetic
+-   : Subtract
+--  : Subtract arithmetic
+*   : Multiply
+|   : Bitwise OR
+&   : Bitwise AND
+^   : Bitwise XOR
+<<  : Shift left logical
+<<< : Shift left saturating
+>>  : Shift right logical
+>>> : Shirt right arithmetic
+</pre>
+
+<u>Mnemonic Functions</u><br>
 <pre>
 ADDI
 ADD
@@ -182,9 +216,6 @@ SUB
 SUBS
 MULTRR
 MULTRI
-</pre>
-<u>Shift instructions</u>
-<pre>
 SL
 SLR
 SLS
@@ -193,9 +224,6 @@ SR
 SRR
 SRA
 SRAR
-</pre>
-<u>Logic instructions</u>
-<pre>
 OR
 ORI
 AND
@@ -203,17 +231,6 @@ ANDI
 XOR
 XORI
 </pre>
-<u>''Inferred''</u>
-<pre>
-OR
-AND
-XOR
-SL
-SR
-MULT
-</pre>
-
-
 
 |-
 | <pre>ACC32 = <instr> <cr></pre>
