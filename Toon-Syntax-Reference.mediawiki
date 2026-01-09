@@ -342,7 +342,7 @@ endif
 * <code>= 0</code>
 * <code><> 0</code>
 * <code>!= 0</code>
-* <code>!= ACC32.SIGN</code>
+* <code>= ACC32.SIGN</code>
 * <code>>= 0</code>
 * <code>< 0</code>
 | 
