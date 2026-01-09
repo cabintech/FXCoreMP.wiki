@@ -292,13 +292,13 @@ if r0 != 0 goto mylabel
 if r2 != acc32.sign mylabel
 </pre>
 | 
-<u>Conditions</u>
-* <code>= 0</code>
-* <code><> 0</code>
-* <code>!= 0</code>
-* <code>!= ACC32.SIGN</code>
-* <code>>= 0</code>
-* <code>< 0</code>
+<u>Conditions</u><br>
+&bull; <code>= 0</code><br>
+&bull; <code><> 0</code><br>
+&bull; <code>!= 0</code><br>
+&bull; <code>!= ACC32.SIGN</code><br>
+&bull; <code>>= 0</code><br>
+&bull; <code>< 0</code><br>
 | 
 <pre>
 jz
@@ -338,13 +338,13 @@ if r2 > 0 then
 endif
 </pre>
 | 
-<u>Conditions</u>
-* <code>= 0</code>
-* <code><> 0</code>
-* <code>!= 0</code>
-* <code>= ACC32.SIGN</code>
-* <code>>= 0</code>
-* <code>< 0</code>
+<u>Conditions</u><br>
+&bull; <code>= 0</code><br>
+&bull; <code><> 0</code><br>
+&bull; <code>!= 0</code><br>
+&bull; <code>= ACC32.SIGN</code><br>
+&bull; <code>>= 0</code><br>
+&bull;* <code>< 0</code><br>
 | 
 <pre>
 jz
