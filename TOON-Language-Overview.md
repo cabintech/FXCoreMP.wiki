@@ -307,7 +307,7 @@ acc32 = r0 + 0xF     ; Generates an add-immediate (ADDI) instruction
 ```
 This syntax gives more of a high level programming feel to these instructions. The function between the 2 operands can be any of the 
 FXCore 32-bit math or logic instruction nmemonics or any of the TOON symbols:
-'''
+```
 +   : Add
 ++  : Add arithmetic
 -   : Subtract
@@ -320,7 +320,7 @@ FXCore 32-bit math or logic instruction nmemonics or any of the TOON symbols:
 <<< : Shift left saturating
 >>  : Shift right logical
 >>> : Shirt right arithmetic
-'''
+```
 
 TOON extends some mnemonics to make them generic, and then generates a correct mnemonic
 by inferrence from the operand types. For example the 2nd statement above shows the "SL" instruction but the right side is a register
