@@ -306,21 +306,27 @@ acc32 = acc32 sl r8  ; Correct instruction "SLR" will be inferred
 acc32 = r0 + 0xF     ; Generates an add-immediate (ADDI) instruction
 ```
 This syntax gives more of a high level programming feel to these instructions. The function between the 2 operands can be any of the 
-FXCore 32-bit math or logic instruction nmemonics or any of the TOON symbols:
+FXCore 32-bit math or logic instruction mnemonics or any of the TOON symbols:
 ```
-+   : Add
-++  : Add arithmetic
--   : Subtract
---  : Subtract arithmetic
-*   : Multiply
++   : Add (signed)
+++  : Add (signed, saturated)
++u  : Add (unsigned)
+-   : Subtract (signed, saturated)
+--  : Subtract (signed, saturated)
+-u  : Subtract (unsigned)
+*   : Multiply (saturated)
+**  : Multiply (saturated)
 |   : Bitwise OR
 &   : Bitwise AND
 ^   : Bitwise XOR
 <<  : Shift left logical
-<<< : Shift left saturating
+<<< : Shift left arithmetic (saturated)
 >>  : Shift right logical
->>> : Shirt right arithmetic
+>>> : Shift right arithmetic
 ```
+For the math operators, the symbol is doubled to indicate a saturation operation, and has a "u" postfix to indicate an unsigned operation. Note the FXCore does not support all combinations of operators, sign, and saturation. For example there is no unsigned subtraction and there is no un-saturated multiplication.
+```
+ACC32 = R1 +u R2 ; Unsigned addition of two registers
 
 TOON extends some mnemonics to make them generic, and then generates a correct mnemonic
 by inferrence from the operand types. For example the 2nd statement above shows the "SL" instruction but the right side is a register
