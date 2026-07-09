@@ -297,7 +297,9 @@ Data manipulation makes up the bulk of most FXCore assembler programs, so improv
 semantics from the source code is very useful.
 
 TOON provides a more readable and intuitive syntax for the FXCore 32-bit data operations such as math functions, bitwise functions, and logic functions.
-These statements are written as assignments with functional expressions because they both modify data and move (copy) it to a specific location (ACC32). To perform an addition the assembler statement would be of the form "add a,b". TOON changes this implicit assignment of ACC32 into a more familiar and intuitive high level syntax of "acc32 = a + b". TOON recognizes a number of common math, shift, and logic symbols and infers the proper FXCore mnemonic (see the TOON syntax reference page). It is also possible to use the mnemonic in the TOON expression if that is preferred, e.g. "acc32 = a add b".
+These statements are written as assignments with functional expressions because they both modify data and move (copy) it to a specific location (ACC32). 
+
+For example, to perform an addition the assembler statement would be of the form "add a,b". TOON changes this implicit assignment of ACC32 into a more familiar and intuitive high level syntax of "acc32 = a + b". TOON recognizes a number of common math, shift, and logic symbols and infers the proper FXCore mnemonic (see the TOON syntax reference page). It is also possible to use the mnemonic in the TOON expression if that is preferred, e.g. "acc32 = a add b".
 ```
 acc32 = r4 ^ r9      ; R4 is XORed with R9 and the result placed in ACC32
 acc32 = acc32 sl r8  ; Correct instruction "SLR" will be inferred
