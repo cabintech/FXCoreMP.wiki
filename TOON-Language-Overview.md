@@ -297,15 +297,30 @@ Data manipulation makes up the bulk of most FXCore assembler programs, so improv
 semantics from the source code is very useful.
 
 TOON provides a more readable and intuitive syntax for the FXCore 32-bit data operations such as math functions, bitwise functions, and logic functions.
-These statements are written as assignments with functional expressions because they both modify data and move (copy) it to a specific location (ACC32). The statement
-syntax makes this implicit copy operation explicit in the assignment syntax. They also place the instruction (function) between the operands like:
+These statements are written as assignments with functional expressions because they both modify data and move (copy) it to a specific location (ACC32). To perform an addition the assembler statement would be of the form "add a,b". TOON changes this implicit assignment of ACC32 into a more familiar and intuitive high level syntax of "acc32 = a + b". TOON recognizes a number of common math, shift, and logic symbols and infers the proper FXCore mnemonic (see the TOON syntax reference page). It is also possible to use the mnemonic in the TOON expression if that is preferred, e.g. "acc32 = a add b".
 ```
-acc32 = r4 xor r9
-acc32 = acc32 sl r8 ; Correct instruction will be inferred
-acc32 = r0 andi 0xF
+acc32 = r4 ^ r9      ; R4 is XORed with R9 and the result placed in ACC32
+acc32 = acc32 sl r8  ; Correct instruction "SLR" will be inferred
+acc32 = r0 + 0xF     ; Generates an add-immediate (ADDI) instruction
 ```
-This gives more of a high level programming expression syntax to these instructions. The function between the 2 operands can be any of the 
-FXCore 32-bit math or logic instruction nmemonics. TOON extends some mnemonics to make them generic, and then generates a correct mnemonic
+This syntax gives more of a high level programming feel to these instructions. The function between the 2 operands can be any of the 
+FXCore 32-bit math or logic instruction nmemonics or any of the TOON symbols:
+'''
++   : Add
+++  : Add arithmetic
+-   : Subtract
+--  : Subtract arithmetic
+*   : Multiply
+|   : Bitwise OR
+&   : Bitwise AND
+^   : Bitwise XOR
+<<  : Shift left logical
+<<< : Shift left saturating
+>>  : Shift right logical
+>>> : Shirt right arithmetic
+'''
+
+TOON extends some mnemonics to make them generic, and then generates a correct mnemonic
 by inferrence from the operand types. For example the 2nd statement above shows the "SL" instruction but the right side is a register
 so the correct mnemonic should be "SLR". TOON recognizes "SL" as a inferrable instruction and substitutes the correct mnemonic. The
 32-bit data instructions that TOON can infer are:
@@ -318,7 +333,6 @@ SR
 MULT
 ```
 See the [Syntax Reference](Syntax#32bit) for all the 32 bit operation statements.
-(Note a future version may support symbols `+ & | * << >>` for common operations like ADD, AND, OR, MULT, SHIFT, etc).
 
 ## 64-Bit Summation Operations
 
