@@ -324,12 +324,16 @@ FXCore 32-bit math or logic instruction mnemonics or any of the TOON symbols:
 >>  : Shift right logical
 >>> : Shift right arithmetic
 ```
-For the math operators, the symbol is doubled to indicate a saturation operation, and has a "u" postfix to indicate an unsigned operation. Note the FXCore does not support all combinations of operators, sign, and saturation. For example there is no unsigned subtraction and there is no un-saturated multiplication.
+For the math operators, the symbol is doubled to indicate a saturation operation, and has a "u" postfix to indicate an unsigned operation. Note the FXCore does not support all combinations of operators, sign, and saturation. For example there is no unsigned subtraction and there is no un-saturated multiplication. Example:
 ```
 ACC32 = R1 +u R2 ; Unsigned addition of two registers
-
+```
 TOON extends some mnemonics to make them generic, and then generates a correct mnemonic
-by inferrence from the operand types. For example the 2nd statement above shows the "SL" instruction but the right side is a register
+by inferrence from the operand types. For example:
+```
+acc32 = acc32 sl r8  ; Correct instruction "SLR" will be inferred
+```
+This shows the "SL" instruction but the right side is a register
 so the correct mnemonic should be "SLR". TOON recognizes "SL" as a inferrable instruction and substitutes the correct mnemonic. The
 32-bit data instructions that TOON can infer are:
 ```
