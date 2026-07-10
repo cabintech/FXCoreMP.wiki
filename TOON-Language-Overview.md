@@ -102,8 +102,10 @@ has many benefits for readability of the program source.
 
 Since its inception, TOON has expanded to improve the readability of many FXCore
 assembly instructions by recasting them into forms similar to high level
-languages. It should be noted that TOON is a 1:1 translator, each TOON statement
-is translated into exactly one FXCore assembly instruction. Although the syntax may
+languages. Initially TOON was a 1:1 translator, each TOON statement
+was translated into exactly one FXCore assembly instruction. As TOON has evolved this is
+no longer true, some TOON statements generate more than one instructions, and some may
+generate none at all or non-executable assembler directives and labels. Although the syntax may
 be easier to understand, a through understanding of FXCore instructions is still required.
 
 ## Readability of TOON statements
