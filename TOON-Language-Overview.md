@@ -112,7 +112,10 @@ be easier to understand, a through understanding of FXCore instructions is still
 
 TOON formated code can be (subjectively) easier to read and understand-at-a-glance. TOON seeks to make
 the semantics of assembler code expicit, clear, and intuitive for progammers. Traditional assembler code
-uses the same basic `opcode operand,operand` format for all statements no matter what they do. 
+uses the same basic format for all statements no matter what they do:
+```
+opcode operand1,operand2
+```
 There is no visual distinction between assignments, data operations, conditional branches, etc. In higher
 level languages those constructs have very different syntax. This helps with intuitive 
 understanding of the code structure. Not having that syntactic visual aid makes assembler harder
