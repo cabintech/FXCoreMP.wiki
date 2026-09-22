@@ -9,7 +9,6 @@
       + [${:unique}](#unique)
       + [${:sourcefile}](#sourcefile)
       + [${:sourcefile_root}](#sourcefile_root)
-      + [${:outputfile}](#outputfile)
 - [Macro Invocation (Evaluation) <a id="macro-invocation"></a>](#macro-invocation-evaluation)
    * [Positional and Named Argument Values <a id="named-args"></a>](#positional-and-named-argument-values)
 - [Predefined Macros](#predefined-macros)
@@ -196,11 +195,6 @@ created. This is only the file name and does not include the path.
 ### ${:sourcefile_root}
 This substitutes the name of root source file being processed (e.g. the
 first file on the command line). This is only the file name and does not include the path.
-
-<!-- TOC --><a name="outputfile"></a>
-### ${:outputfile}
-This substitutes the name of the output file (e.g. the
-second file on the command line). This is only the file name and does not include the path.
 
 <!-- TOC --><a name="macro-invocation-evaluation"></a>
 # Macro Invocation (Evaluation) <a id="macro-invocation"></a>
