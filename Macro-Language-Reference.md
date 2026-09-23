@@ -433,7 +433,7 @@ is used as-is (it is presumed to be a number 0-127).
 
 The IF() expression function and other string functions can be used to build some programming logic into the generation of source code.
 
-**Compatibility Notes**
+**Compatibility Notes:**
 For best compatibility of your source code, when writing expressions note the following:
 * When using IF() expressions that test for equality use the "==" operator, do not use a single "=" which can sometimes be incorrectly interpreted as an attempt to make an assignment.
 * Use only lower-case function names, e.g. str_length(), ceiling(), etc. See the reference below for all possible functions.
